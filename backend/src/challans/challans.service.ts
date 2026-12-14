@@ -500,6 +500,20 @@ export class ChallansService {
     }
   }
 
+  /** Clear the public-lookup cache — one vehicle, or all when no vehicle given. */
+  async clearPublicCache(vehicleNumber?: string): Promise<{ cleared: number }> {
+    if (vehicleNumber) {
+      const key = `challan:public:${this.normalize(vehicleNumber)}`;
+      await this.redis.del(key);
+      this.logger.log(`[CACHE CLEAR] ${key}`);
+      return { cleared: 1 };
+    }
+    const keys = await this.redis.client.keys('challan:public:*');
+    if (keys.length) await this.redis.client.del(...keys);
+    this.logger.log(`[CACHE CLEAR] all public keys (${keys.length})`);
+    return { cleared: keys.length };
+  }
+
   // ─── Scraper-health monitoring + Telegram alert ────────────────────────────
   //
   // Fires a Telegram alert when the provider throws repeated *contract* errors

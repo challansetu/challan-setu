@@ -6,6 +6,7 @@ import { ApiTags, ApiBearerAuth, ApiOperation } from '@nestjs/swagger';
 import { AdminService } from './admin.service';
 import { PricingService } from '../pricing/pricing.service';
 import { QrScansService } from '../qr-scans/qr-scans.service';
+import { ChallansService } from '../challans/challans.service';
 import { AdminJwtGuard } from './auth/admin-jwt.guard';
 import { AdminRolesGuard, AdminRoles } from './auth/admin-roles.guard';
 import { LawyerScopeGuard, LawyerAllowed } from './auth/lawyer-scope.guard';
@@ -58,7 +59,16 @@ export class AdminController {
     private readonly adminService: AdminService,
     private readonly pricingService: PricingService,
     private readonly qrScansService: QrScansService,
+    private readonly challansService: ChallansService,
   ) {}
+
+  @Delete('challans/cache')
+  @AdminRoles(AdminRole.ADMIN, AdminRole.SUPER_ADMIN)
+  @ApiOperation({ summary: 'Clear the public challan lookup cache (one vehicle via ?vehicle=, or all)' })
+  async clearChallanCache(@Query('vehicle') vehicle?: string) {
+    const result = await this.challansService.clearPublicCache(vehicle);
+    return { ok: true, ...result };
+  }
 
   private lawyerContext(req: any): { id: string; vehiclePrefixes: string[] } | undefined {
     if (req?.user?.role !== 'LAWYER') return undefined;
