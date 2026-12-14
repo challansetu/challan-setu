@@ -203,7 +203,7 @@ function ViolationCard({ challan, onClick }: { challan: ChallanEntry; onClick: (
         </div>
         {location && (
           <p className="mt-3 flex items-start gap-2 text-[13px] leading-relaxed text-gray-500">
-            <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gray-400" />
+            <MapPin className="mt-[3px] h-3.5 w-3.5 shrink-0 text-gray-400" />
             <span className="line-clamp-2">{location}</span>
           </p>
         )}
