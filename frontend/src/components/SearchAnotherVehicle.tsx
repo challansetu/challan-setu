@@ -35,9 +35,11 @@ function formatVehicleNumber(val: string) {
 
 interface VehicleInfoCardProps {
   vehicleNumber: string;
+  /** 'card' = full card (default). 'header' = compact inline display for the navbar. */
+  variant?: 'card' | 'header';
 }
 
-export function VehicleInfoCard({ vehicleNumber }: VehicleInfoCardProps) {
+export function VehicleInfoCard({ vehicleNumber, variant = 'card' }: VehicleInfoCardProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [showOverlay, setShowOverlay] = useState(false);
   const [overlayVehicle, setOverlayVehicle] = useState('');
@@ -167,31 +169,52 @@ export function VehicleInfoCard({ vehicleNumber }: VehicleInfoCardProps) {
 
   return (
     <>
-      {/* Vehicle info card */}
-      <div className="overflow-hidden rounded-2xl bg-white shadow-sm">
-        <div className="flex">
-          <div className="w-1 flex-shrink-0" style={{ background: "#f5c842" }} />
-          <div className="flex-1 px-5 py-5 flex items-center justify-between gap-3">
-            <div>
-              <p className="text-[10px] font-black tracking-[0.22em] text-[#b8941c] uppercase mb-2">
-                Vehicle Information
-              </p>
-              <p className="text-2xl font-black leading-none tracking-widest text-gray-900 break-all">
-                {vehicleNumber || '—'}
-              </p>
+      {variant === 'header' ? (
+        /* Compact inline display for the navbar (replaces the logo) */
+        <button
+          type="button"
+          onClick={openOverlay}
+          aria-label="Search another vehicle"
+          title="Search another vehicle"
+          className="group block text-left"
+        >
+          <span className="block text-[9px] font-black tracking-[0.18em] text-[#b8941c] uppercase mb-1">
+            Vehicle
+          </span>
+          <span className="flex items-center gap-2">
+            <span className="text-lg font-black leading-none tracking-wider text-gray-900 break-all">
+              {vehicleNumber || '—'}
+            </span>
+            <Pencil className="w-3.5 h-3.5 shrink-0 text-gray-400 group-hover:text-amber-600 transition-colors" />
+          </span>
+        </button>
+      ) : (
+        /* Full vehicle info card */
+        <div className="overflow-hidden rounded-2xl bg-white shadow-sm">
+          <div className="flex">
+            <div className="w-1 flex-shrink-0" style={{ background: "#f5c842" }} />
+            <div className="flex-1 px-5 py-5 flex items-center justify-between gap-3">
+              <div>
+                <p className="text-[10px] font-black tracking-[0.22em] text-[#b8941c] uppercase mb-2">
+                  Vehicle Information
+                </p>
+                <p className="text-2xl font-black leading-none tracking-widest text-gray-900 break-all">
+                  {vehicleNumber || '—'}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={openOverlay}
+                aria-label="Search another vehicle"
+                title="Search another vehicle"
+                className="flex-shrink-0 text-gray-400 hover:text-amber-600 transition-colors p-1"
+              >
+                <Pencil className="w-4 h-4" />
+              </button>
             </div>
-            <button
-              type="button"
-              onClick={openOverlay}
-              aria-label="Search another vehicle"
-              title="Search another vehicle"
-              className="flex-shrink-0 text-gray-400 hover:text-amber-600 transition-colors p-1"
-            >
-              <Pencil className="w-4 h-4" />
-            </button>
           </div>
         </div>
-      </div>
+      )}
 
       {/* Search overlay */}
       {showOverlay && createPortal(

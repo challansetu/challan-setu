@@ -28,8 +28,8 @@ export class ChallansController {
     if (!vehicle) return { challans: [] };
     const vn = vehicle.toUpperCase().replace(/[\s\-]/g, '');
     try {
-      const result = await this.challanProvider.fetchChallans(vn);
-      return { challans: result.result ?? [] };
+      const result = await this.challansService.getPublicCached(vn);
+      return { challans: result.challans, paidCount: result.paidCount };
     } catch (e: any) {
       // An empty list must only ever mean "no challans". When the lookup itself
       // fails, say so — otherwise an outage is indistinguishable from a clean vehicle.

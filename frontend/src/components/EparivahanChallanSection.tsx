@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { CheckCircle2, Loader2, Calendar, MapPin, ShieldCheck, ArrowRight, X, Hash, ChevronRight } from 'lucide-react';
+import { CheckCircle2, Loader2, Calendar, MapPin, ShieldCheck, ArrowRight, X, Hash, ChevronRight, Clock, Lock, AlertTriangle } from 'lucide-react';
 import { challansApi, type ChallanEntry } from '@/lib/api';
 
 interface Props {
@@ -45,14 +45,6 @@ function formatDate(raw: string) {
   return new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }).format(d);
 }
 
-function formatAmountShort(amount: number) {
-  if (amount >= 1000) {
-    const k = amount / 1000;
-    return `₹${k % 1 === 0 ? k : k.toFixed(1)}K`;
-  }
-  return `₹${amount.toLocaleString('en-IN')}`;
-}
-
 function ChallanDetailSheet({ challan, onClose }: { challan: ChallanEntry; onClose: () => void }) {
   const isPaid = challan.status?.toUpperCase() === 'PAID';
   const amount = Number(challan.amountChallan) || 0;
@@ -91,8 +83,8 @@ function ChallanDetailSheet({ challan, onClose }: { challan: ChallanEntry; onClo
               </p>
               <p className="text-xs text-gray-400 mt-1.5">Fine Amount</p>
             </div>
-            <span className={`text-xs font-bold ${isPaid ? "text-emerald-600" : "text-red-500"}`}>
-              {isPaid ? 'PAID' : 'UNPAID'}
+            <span className={`text-sm font-semibold ${isPaid ? "text-emerald-600" : "text-red-500"}`}>
+              {isPaid ? 'Paid' : 'Pending'}
             </span>
           </div>
 
@@ -110,7 +102,7 @@ function ChallanDetailSheet({ challan, onClose }: { challan: ChallanEntry; onClo
             <div className="flex items-center gap-3 px-4 py-3.5">
               <Calendar className="h-4 w-4 text-gray-400 flex-shrink-0" />
               <div>
-                <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Date</p>
+                <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Issued On</p>
                 <p className="text-sm font-semibold text-gray-800">{formatDate(challan.dateChallan)}</p>
               </div>
             </div>
@@ -174,10 +166,108 @@ function ChallanDetailSheet({ challan, onClose }: { challan: ChallanEntry; onClo
   );
 }
 
-function ChallanResults({ challans, confirmed }: { challans: ChallanEntry[]; confirmed: boolean }) {
-  const [selected, setSelected] = useState<ChallanEntry | null>(null);
+function titleCase(s: string) {
+  return s.toLowerCase().replace(/\b([a-z])/g, (_, c: string) => c.toUpperCase());
+}
 
-  if (challans.length === 0) {
+/** Scraped offence text is ALL-CAPS and sometimes doubled ("ABC ABC"); tidy it. */
+function cleanOffence(raw?: string) {
+  let s = (raw || 'Traffic Violation').replace(/\s+/g, ' ').trim();
+  const words = s.split(' ');
+  if (words.length >= 2 && words.length % 2 === 0) {
+    const h = words.length / 2;
+    if (words.slice(0, h).join(' ').toLowerCase() === words.slice(h).join(' ').toLowerCase()) {
+      s = words.slice(0, h).join(' ');
+    }
+  }
+  return titleCase(s);
+}
+
+function ViolationCard({ challan, onClick }: { challan: ChallanEntry; onClick: () => void }) {
+  const offence = cleanOffence(challan.detailsViolation?.[0]?.offence);
+  const amount = Number(challan.amountChallan) || 0;
+  const location = challan.locationChallan;
+  const isPaid = challan.status?.toUpperCase() === 'PAID';
+
+  return (
+    <button
+      onClick={onClick}
+      className="group block w-full overflow-hidden rounded-2xl border border-gray-300/70 bg-white text-left shadow-sm transition-all hover:-translate-y-0.5 hover:border-gray-300 hover:shadow-md"
+    >
+      <div className="px-5 pt-5 pb-5">
+        <div className="flex items-start justify-between gap-4">
+          <p className="min-w-0 text-[15px] font-semibold leading-snug text-gray-900">{offence}</p>
+          <span className="whitespace-nowrap text-[18px] font-extrabold tracking-tight text-gray-900">
+            ₹{amount.toLocaleString('en-IN')}
+          </span>
+        </div>
+        {location && (
+          <p className="mt-3 flex items-start gap-2 text-[13px] leading-relaxed text-gray-500">
+            <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gray-400" />
+            <span className="line-clamp-2">{location}</span>
+          </p>
+        )}
+      </div>
+
+      {/* Footer: status/date on the left, CTA on the right */}
+      <div className="flex items-center justify-between gap-2 border-t border-gray-100 bg-gray-50/60 px-5 py-3 transition-colors group-hover:bg-amber-50/70">
+        <span className="inline-flex items-center gap-1.5 text-xs text-gray-400">
+          <Clock className="h-3.5 w-3.5" />
+          {isPaid ? (
+            'Paid'
+          ) : (
+            <>Pending since <span className="font-semibold text-gray-600">{formatDate(challan.dateChallan)}</span></>
+          )}
+        </span>
+        <span className="inline-flex items-center gap-1 text-xs font-bold text-amber-600">
+          Challan details
+          <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+        </span>
+      </div>
+
+      {/* Warning strip */}
+      {!isPaid && challan.court_status_desc && (
+        <div className="flex items-center gap-1.5 border-t border-red-100 bg-red-50/70 px-5 py-2.5 text-[11px] font-semibold text-red-600">
+          <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
+          <span>{challan.court_status_desc}</span>
+        </div>
+      )}
+    </button>
+  );
+}
+
+function ChallanGroup({
+  title,
+  challans,
+  onSelect,
+}: {
+  title: string;
+  challans: ChallanEntry[];
+  onSelect: (c: ChallanEntry) => void;
+}) {
+  if (challans.length === 0) return null;
+  return (
+    <div>
+      <div className="mb-3 flex items-center gap-2 px-0.5">
+        <h3 className="text-[17px] font-bold tracking-tight text-gray-900">{title}</h3>
+        <span className="rounded-full bg-gray-100 px-2.5 py-0.5 text-[15px] font-bold text-gray-500">
+          {challans.length}
+        </span>
+      </div>
+      <div className="space-y-3">
+        {challans.map((c, i) => (
+          <ViolationCard key={`${title}-${i}`} challan={c} onClick={() => onSelect(c)} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function ChallanResults({ challans, confirmed, paidCount = 0 }: { challans: ChallanEntry[]; confirmed: boolean; paidCount?: number }) {
+  const [selected, setSelected] = useState<ChallanEntry | null>(null);
+  const [tab, setTab] = useState<'pending' | 'paid'>('pending');
+
+  if (challans.length === 0 && paidCount === 0) {
     if (!confirmed) {
       // Scraper returned empty but didn't get explicit confirmation from eparivahan
       return (
@@ -199,73 +289,100 @@ function ChallanResults({ challans, confirmed }: { challans: ChallanEntry[]; con
         </div>
         <div>
           <p className="text-sm font-bold text-gray-800">No pending challans found</p>
-          <p className="text-xs text-gray-400 mt-0.5">eparivahan confirmed your vehicle has a clean record.</p>
+          <p className="text-xs text-gray-400 mt-0.5">Your vehicle has a clean record.</p>
         </div>
       </div>
     );
   }
 
-  const unpaid = challans.filter((c) => c.status?.toUpperCase() !== 'PAID');
-  const unpaidAmount = unpaid.reduce((s, c) => s + (Number(c.amountChallan) || 0), 0);
+  const pending = challans.filter((c) => c.status?.toUpperCase() !== 'PAID');
+  const paid = challans.filter((c) => c.status?.toUpperCase() === 'PAID');
+  const dueAmount = pending.reduce((s, c) => s + (Number(c.amountChallan) || 0), 0);
+  const active = tab === 'pending' ? pending : paid;
+  // Paid details are often login-gated by the provider, so the reported count
+  // can exceed the number of paid line-items we actually have.
+  const paidTabCount = Math.max(paid.length, paidCount);
+  const paidGated = tab === 'paid' && paid.length === 0 && paidTabCount > 0;
+
+  const tabs = [
+    { key: 'pending' as const, label: 'Pending', count: pending.length },
+    { key: 'paid' as const, label: 'Paid', count: paidTabCount },
+  ];
 
   return (
-    <div className="space-y-3">
-      <div className="relative overflow-hidden rounded-2xl px-5 py-5 shadow-md" style={{ background: "#f5c842" }}>
-        <div className="absolute -top-6 -right-6 h-24 w-24 rounded-full bg-white/10" />
-        <div className="absolute -bottom-4 -left-4 h-16 w-16 rounded-full bg-white/10" />
+    <div className="space-y-4">
+      {/* Summary header */}
+      <div
+        className="relative overflow-hidden rounded-2xl px-6 py-5 shadow-lg"
+        style={{ background: 'linear-gradient(135deg, #1c1c24 0%, #2a2733 55%, #1a1a22 100%)' }}
+      >
+        {/* Warm glow accents */}
+        <div className="pointer-events-none absolute -top-10 -right-8 h-40 w-40 rounded-full bg-yellow-400/20 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-12 -left-6 h-32 w-32 rounded-full bg-amber-500/10 blur-3xl" />
         <div className="relative">
-          <h2 className="text-2xl font-black uppercase tracking-wide" style={{ color: "#1c1c24" }}>Challan Alert 🚨</h2>
-          <p className="mt-1 text-sm text-gray-800/80">
-            {challans.length} violation{challans.length > 1 ? 's' : ''} found on your vehicle
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-amber-300/80">Total outstanding</p>
+          <p className="mt-1.5 text-[34px] font-black leading-none tracking-tight" style={{ color: '#f5c842' }}>
+            ₹{dueAmount.toLocaleString('en-IN')}
           </p>
         </div>
       </div>
 
-      <div className="rounded-2xl bg-white shadow-sm flex divide-x divide-gray-100">
-        <div className="flex-1 px-4 py-3 text-center">
-          <p className="text-lg font-black text-red-500 leading-none">{formatAmountShort(unpaidAmount)}</p>
-          <p className="mt-1 text-[10px] font-bold tracking-[0.15em] text-gray-400 uppercase">Total Due</p>
-        </div>
-        <div className="flex-1 px-4 py-3 text-center">
-          <p className="text-lg font-black text-gray-800 leading-none">{challans.length}</p>
-          <p className="mt-1 text-[10px] font-bold tracking-[0.15em] text-gray-400 uppercase">Violations</p>
-        </div>
-      </div>
-
-      <p className="text-[10px] font-black tracking-[0.22em] text-gray-400 uppercase px-1 pt-1">Violations</p>
-
-      <div className="space-y-2.5">
-        {challans.map((c, i) => {
-          const isPaid = c.status?.toUpperCase() === 'PAID';
-          const offense = c.detailsViolation?.[0]?.offence || 'Traffic Violation';
-          const amount = Number(c.amountChallan) || 0;
+      {/* Pending / Paid tabs */}
+      <div className="flex items-center justify-center gap-48 border-b border-gray-200">
+        {tabs.map((t) => {
+          const isActive = tab === t.key;
           return (
-            <button key={i} onClick={() => setSelected(c)} className="w-full rounded-2xl bg-white shadow-sm text-left active:scale-[0.98] transition-transform px-4 py-3 flex items-center justify-between gap-3">
-              <div className="min-w-0">
-                <p className="text-sm font-bold text-gray-900 leading-snug truncate">{offense}</p>
-                <div className="flex items-center gap-2 mt-0.5 text-xs text-gray-400">
-                  <span className="inline-flex items-center gap-1">
-                    <Calendar className="h-3 w-3" />
-                    {formatDate(c.dateChallan)}
-                  </span>
-                  {c.locationChallan && (
-                    <span className="inline-flex items-center gap-1 truncate max-w-[90px]">
-                      <MapPin className="h-3 w-3 flex-shrink-0" />
-                      <span className="truncate">{c.locationChallan}</span>
-                    </span>
-                  )}
-                </div>
-              </div>
-              <div className="flex items-center gap-1 flex-shrink-0">
-                <p className={`text-sm font-black ${isPaid ? 'text-emerald-500' : 'text-red-500'}`}>
-                  ₹{amount.toLocaleString('en-IN')}
-                </p>
-                <ChevronRight className="h-4 w-4 text-gray-300" />
-              </div>
+            <button
+              key={t.key}
+              onClick={() => setTab(t.key)}
+              className={`relative -mb-px px-1 pb-3 text-[15px] font-semibold transition-colors ${isActive ? 'text-gray-900' : 'text-gray-400 hover:text-gray-600'}`}
+            >
+              {t.label}
+              <span className={`ml-1.5 text-[13px] font-semibold ${isActive ? 'text-gray-500' : 'text-gray-300'}`}>{t.count}</span>
+              {isActive && <span className="absolute inset-x-0 -bottom-px h-[2px] rounded-full" style={{ background: '#f5c842' }} />}
             </button>
           );
         })}
       </div>
+
+      {/* Active list */}
+      {paidGated ? (
+        <div className="rounded-2xl border border-gray-200/70 bg-white px-5 py-10 text-center">
+          <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-amber-50">
+            <Lock className="h-5 w-5 text-amber-500" />
+          </div>
+          <p className="text-sm font-semibold text-gray-800">
+            {paidTabCount} paid challan{paidTabCount > 1 ? 's' : ''} found
+          </p>
+          <p className="mt-1 text-[13px] text-gray-400">
+            Details of paid challans are available after verification.
+          </p>
+        </div>
+      ) : active.length > 0 ? (
+        <div className="space-y-6">
+          <ChallanGroup
+            title="Online Challans"
+            challans={active.filter((c) => c.challanType?.toLowerCase() !== 'court')}
+            onSelect={setSelected}
+          />
+          <ChallanGroup
+            title="Court Challans"
+            challans={active.filter((c) => c.challanType?.toLowerCase() === 'court')}
+            onSelect={setSelected}
+          />
+        </div>
+      ) : (
+        <div className="rounded-2xl border border-gray-200/70 bg-white px-5 py-10 text-center">
+          <p className="text-sm font-semibold text-gray-700">
+            {tab === 'pending' ? 'No pending challans' : 'No paid challans to show'}
+          </p>
+          <p className="mt-1 text-[13px] text-gray-400">
+            {tab === 'pending'
+              ? 'This vehicle has no pending challans right now.'
+              : 'Paid challan history will appear here once available.'}
+          </p>
+        </div>
+      )}
 
       {selected && <ChallanDetailSheet challan={selected} onClose={() => setSelected(null)} />}
     </div>
@@ -275,10 +392,11 @@ function ChallanResults({ challans, confirmed }: { challans: ChallanEntry[]; con
 export function PublicChallanSection({ vehicleNumber }: Props) {
   const [status, setStatus] = useState<'loading' | 'done' | 'error'>('loading');
   const [challans, setChallans] = useState<ChallanEntry[]>([]);
+  const [paidCount, setPaidCount] = useState(0);
 
   useEffect(() => {
     challansApi.getPublic(vehicleNumber)
-      .then(res => { setChallans(res.data.challans ?? []); setStatus('done'); })
+      .then(res => { setChallans(res.data.challans ?? []); setPaidCount(res.data.paidCount ?? 0); setStatus('done'); })
       .catch(() => setStatus('error'));
   }, [vehicleNumber]);
 
@@ -308,7 +426,7 @@ export function PublicChallanSection({ vehicleNumber }: Props) {
     );
   }
 
-  return <ChallanResults challans={challans} confirmed={true} />;
+  return <ChallanResults challans={challans} confirmed={true} paidCount={paidCount} />;
 }
 
 export function EparivahanChallanSection({ vehicleNumber }: Props) {

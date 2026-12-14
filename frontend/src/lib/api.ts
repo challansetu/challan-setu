@@ -36,7 +36,7 @@ function trackChallanResults(challans: ChallanEntry[] | undefined, extra: Record
 export const challansApi = {
   getPublic: (vehicleNumber: string) => {
     trackEvent('challan_search_started', { method: 'public' });
-    const req = api.get<{ challans: ChallanEntry[] }>('/challans/public', {
+    const req = api.get<{ challans: ChallanEntry[]; paidCount?: number }>('/challans/public', {
       params: { vehicle: vehicleNumber },
       timeout: 35000,
     });
@@ -81,6 +81,10 @@ export interface ChallanEntry {
   locationChallan: string;
   detailsViolation: { offence: string; penalty: string | number | null }[];
   challan_search_source: string;
+  /** 'Online' | 'Court' — the kind of challan, when the provider reports it. */
+  challanType?: string;
+  /** Provider status message, e.g. "Challan may go to court soon". */
+  court_status_desc?: string;
 }
 
 // ─── Leads ──────────────────────────────────────────

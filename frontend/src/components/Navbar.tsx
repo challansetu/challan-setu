@@ -4,9 +4,15 @@ import { useState, useCallback } from 'react';
 import Link from 'next/link';
 import { Menu, X, HelpCircle, Info, BookOpen, ShieldCheck, MapPin } from 'lucide-react';
 import { Logo } from '@/components/Logo';
+import { VehicleInfoCard } from '@/components/SearchAnotherVehicle';
 import { Button } from './ui/Button';
 
-export function Navbar() {
+interface NavbarProps {
+  /** When set, the logo slot shows this vehicle (with edit) instead of the logo. */
+  vehicleNumber?: string;
+}
+
+export function Navbar({ vehicleNumber }: NavbarProps = {}) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const closeMobile = useCallback(() => setMobileOpen(false), []);
@@ -15,10 +21,16 @@ export function Navbar() {
     <nav className="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-100/80">
       <div className="container-app">
         <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <Link href="/" className="flex-shrink-0 flex items-center" onClick={closeMobile}>
-            <Logo scheme="dark" height={38} />
-          </Link>
+          {/* Logo, or vehicle info on the thank-you page */}
+          {vehicleNumber ? (
+            <div className="flex-shrink-0 flex items-center">
+              <VehicleInfoCard vehicleNumber={vehicleNumber} variant="header" />
+            </div>
+          ) : (
+            <Link href="/" className="flex-shrink-0 flex items-center" onClick={closeMobile}>
+              <Logo scheme="dark" height={38} />
+            </Link>
+          )}
 
           {/* Desktop Nav */}
           <div className="hidden sm:flex items-center gap-1">

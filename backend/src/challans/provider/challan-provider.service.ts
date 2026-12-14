@@ -6,6 +6,8 @@ export interface ProviderChallanResponse {
   code: number;
   message: string;
   result: ProviderChallan[] | null;
+  /** Paid-challan count reported by the provider (details may be login-gated). */
+  paidCount?: number;
 }
 
 export interface ProviderChallan {
@@ -129,6 +131,7 @@ export class ChallanProviderService {
       const response = await axios.post<{
         success: boolean;
         challans: ProviderChallan[];
+        counts?: { pending?: number; paid?: number };
         error?: string;
       }>(
         `${this.scraperApiUrl}/search`,
@@ -136,7 +139,7 @@ export class ChallanProviderService {
         { timeout: SCRAPER_TIMEOUT_MS },
       );
 
-      const { success, challans, error } = response.data;
+      const { success, challans, counts, error } = response.data;
 
       // Defensive: an older scraper build may still signal failure in-band with HTTP 200
       if (success === false) {
@@ -149,6 +152,7 @@ export class ChallanProviderService {
         code: 200,
         message: challans?.length ? 'Data Found Successfully.' : 'No challans found.',
         result: challans?.length ? challans : null,
+        paidCount: counts?.paid ?? 0,
       };
     } catch (error) {
       if (error instanceof ScraperUnavailableError) throw error;

@@ -8,6 +8,7 @@ FastAPI HTTP server exposing two scrapers:
 """
 from __future__ import annotations
 
+import asyncio
 import logging
 import os
 import sys
@@ -30,6 +31,11 @@ log = logging.getLogger("scraper_api")
 
 app = FastAPI(title="Challan Scraper API")
 _eparivahan = EparivahanScraper()
+
+# Cap concurrent outbound scrapes so a traffic spike can't hammer CarInfo (which
+# would get our IP rate-limited/blocked). Excess requests wait for a slot.
+_MAX_CONCURRENCY = int(os.environ.get("SCRAPER_MAX_CONCURRENCY", "8"))
+_carinfo_sem = asyncio.Semaphore(_MAX_CONCURRENCY)
 
 
 # ── Models ────────────────────────────────────────────────────────────────────
@@ -60,9 +66,11 @@ async def search_challans(req: SearchRequest):
     vn = req.vehicleNumber.upper().replace(" ", "").replace("-", "")
     log.info("CarInfo: scraping %s", vn)
     try:
-        async with CarInfoScraper() as scraper:
-            challans = await scraper.search_all_challans(vn)
-        return {"success": True, "vehicleNumber": vn, "challans": challans, "source": "CarInfo"}
+        async with _carinfo_sem:
+            async with CarInfoScraper() as scraper:
+                challans = await scraper.search_all_challans(vn)
+                counts = scraper.counts
+        return {"success": True, "vehicleNumber": vn, "challans": challans, "counts": counts, "source": "CarInfo"}
     except ScraperUnavailableError as exc:
         log.error("CarInfo unavailable for %s: %s", vn, exc)
         raise HTTPException(status_code=503, detail=str(exc) or "CarInfo upstream unavailable")

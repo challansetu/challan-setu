@@ -7,27 +7,11 @@ export const metadata: Metadata = {
 import { ArrowRight, ShieldCheck } from 'lucide-react';
 import { Navbar } from '@/components/Navbar';
 import { Button } from '@/components/ui/Button';
-import { EparivahanChallanSection, PublicChallanSection } from '@/components/EparivahanChallanSection';
+import { PublicChallanSection } from '@/components/EparivahanChallanSection';
 import { ConfettiEffect } from '@/components/ConfettiEffect';
-import { VehicleInfoCard } from '@/components/SearchAnotherVehicle';
 import { RenewalBanner } from '@/app/motor-insurance/components/RenewalBanner';
 
 const WA_NUMBER = '918796323876';
-
-const nextSteps = [
-  {
-    title: 'Request submitted',
-    description: 'Your details have been received successfully.',
-  },
-  {
-    title: 'Verification in progress',
-    description: "We're checking your challan request and eligibility.",
-  },
-  {
-    title: 'Next update shared',
-    description: "You'll receive the next step shortly.",
-  },
-];
 
 function formatRequestId(leadId?: string) {
   if (!leadId) return 'CS-PENDING';
@@ -78,47 +62,13 @@ export default function ThankYouPage({
   return (
     <>
       <ConfettiEffect />
-      <Navbar />
+      <Navbar vehicleNumber={vehicleNumber || undefined} />
 
       <main className="relative min-h-screen bg-[#F2F4F8]">
 
-        {/* ── Hero ── */}
-        {/* Mobile: fixed behind cards. Desktop: normal flow, taller */}
-        <div className="fixed top-16 inset-x-0 z-0 overflow-hidden px-6 pt-8 pb-6 text-center h-[190px] sm:relative sm:top-auto sm:inset-x-auto sm:z-auto sm:h-auto sm:py-16" style={{ background: 'linear-gradient(145deg, #1c1c24 0%, #252530 50%, #1a1a22 100%)' }}>
-          <div className="absolute top-0 right-0 w-[250px] h-[250px] bg-yellow-400/15 rounded-full blur-2xl -translate-y-1/4 translate-x-1/4" />
-          <div className="absolute bottom-0 left-0 w-[200px] h-[200px] bg-yellow-400/10 rounded-full blur-2xl translate-y-1/4 -translate-x-1/4" />
-          <div className="relative">
-            <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full border-2 sm:h-14 sm:w-14" style={{ borderColor: '#f5c842', background: 'transparent' }}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 sm:h-7 sm:w-7" style={{ color: '#f5c842' }}>
-                <polyline points="20 6 9 17 4 12" />
-              </svg>
-            </div>
-            <h1 className="text-2xl font-black tracking-tight sm:text-4xl" style={{ color: '#f5c842' }}>Request Received</h1>
-            <p className="mt-1 text-xs text-white/60 sm:text-sm sm:mt-2">No payment is required at this stage</p>
-          </div>
-        </div>
-
-        {/* Mobile-only spacer */}
-        <div className="h-[190px] sm:hidden" />
-
         {/* ── Content area ── */}
-        {/* Mobile: cards slide over fixed hero. Desktop: normal flow on gray bg */}
-        <div className="relative z-10 rounded-t-3xl bg-[#F2F4F8] -mt-6 sm:mt-0 sm:rounded-none sm:shadow-none">
-          <div className="px-4 pt-5 pb-28 max-w-lg mx-auto sm:max-w-6xl sm:px-10 sm:pt-10 sm:pb-20">
-
-            {/* Status banner — desktop only, above grid */}
-            <div className="hidden sm:block rounded-2xl border border-amber-100 shadow-sm overflow-hidden mb-6 bg-gradient-to-br from-amber-50 to-orange-50">
-              <div className="flex items-center gap-2 bg-green-50 border-b border-green-100 px-5 py-2.5">
-                <span className="h-2 w-2 rounded-full bg-green-500 animate-pulse flex-shrink-0" />
-                <span className="text-xs font-semibold text-green-700">Agent assigned · Response within 30 min</span>
-              </div>
-              <div className="px-5 py-4 flex items-start justify-between gap-4">
-                <div>
-                  <p className="text-sm font-bold text-amber-900">Our team will contact you shortly</p>
-                  <p className="mt-1 text-xs text-amber-600/90 leading-relaxed">You'll receive a call or WhatsApp message within 30 minutes</p>
-                </div>
-              </div>
-            </div>
+        <div className="relative z-10 bg-[#F2F4F8]">
+          <div className="px-4 pt-6 pb-28 max-w-lg mx-auto sm:max-w-6xl sm:px-10 sm:pt-10 sm:pb-20">
 
             {/* ── Desktop two-column grid ── */}
             <div className="sm:grid sm:grid-cols-[3fr_2fr] sm:gap-8 sm:items-start space-y-4 sm:space-y-0">
@@ -126,26 +76,9 @@ export default function ThankYouPage({
               {/* Left column */}
               <div className="space-y-4">
 
-                {/* Vehicle info card with change vehicle */}
-                <VehicleInfoCard vehicleNumber={vehicleNumber} />
-
-                {/* Status banner — mobile only */}
-                <div className="sm:hidden flex items-center gap-2 bg-green-50 border border-green-100 rounded-2xl px-4 py-3">
-                  <span className="h-2 w-2 rounded-full bg-green-500 animate-pulse flex-shrink-0" />
-                  <span className="text-xs font-semibold text-green-700">Agent assigned · Response within 30 min</span>
-                </div>
-
                 {/* Challan sections */}
                 {vehicleNumber && (
-                  <>
-                    {/* Heading for scraped public data */}
-                    <div>
-                      <p className="text-sm font-bold text-gray-700">Reported Challans</p>
-                      <p className="text-xs text-gray-400 mt-0.5">From publicly available traffic records. May not reflect the latest status.</p>
-                    </div>
-                    <PublicChallanSection vehicleNumber={vehicleNumber} />
-                    {/* <EparivahanChallanSection vehicleNumber={vehicleNumber} /> */}
-                  </>
+                  <PublicChallanSection vehicleNumber={vehicleNumber} />
                 )}
 
                 {/* Insurance FOMO */}
@@ -165,30 +98,6 @@ export default function ThankYouPage({
 
               {/* Right column — sticky on desktop */}
               <div className="space-y-4 sm:sticky sm:top-24 sm:self-start">
-
-                {/* What happens next */}
-                <div className="rounded-2xl bg-white shadow-sm px-5 py-5">
-                  <div className="flex items-center gap-2 mb-4">
-                    <ShieldCheck className="h-4 w-4 text-amber-500" />
-                    <h2 className="text-xs font-black tracking-[0.2em] text-gray-500 uppercase">What happens next</h2>
-                  </div>
-                  <div className="space-y-4">
-                    {nextSteps.map((step, index) => (
-                      <div
-                        key={step.title}
-                        className={`flex gap-3 ${index < nextSteps.length - 1 ? 'pb-4 border-b border-gray-50' : ''}`}
-                      >
-                        <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-amber-50 text-xs font-black text-amber-700">
-                          {index + 1}
-                        </div>
-                        <div>
-                          <p className="text-sm font-semibold text-gray-900">{step.title}</p>
-                          <p className="mt-0.5 text-xs text-gray-500">{step.description}</p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
 
                 {/* Action buttons — desktop only, in right col */}
                 <div className="hidden sm:flex flex-col gap-3">

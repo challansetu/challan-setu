@@ -439,4 +439,124 @@ export class ChallansService {
     ]);
     return { searches, total, page, limit };
   }
+
+  // ─── Public (anonymous) cached lookup ──────────────────────────────────────
+  //
+  // Used by the thank-you page. Caches successful results in Redis and
+  // deduplicates concurrent identical lookups so repeat/parallel traffic never
+  // re-hits the provider. Failures are never cached — they propagate so the
+  // caller surfaces an outage (and feed the scraper-health alerter below).
+
+  private readonly publicInFlight = new Map<string, Promise<{ challans: any[]; paidCount: number }>>();
+
+  async getPublicCached(
+    vehicleNumber: string,
+  ): Promise<{ challans: any[]; paidCount: number; cached: boolean }> {
+    const vn = this.normalize(vehicleNumber);
+    const key = `challan:public:${vn}`;
+
+    // 1) Redis cache
+    try {
+      const cached = await this.redis.get(key);
+      if (cached) {
+        const entry = JSON.parse(cached) as { challans: any[]; paidCount: number };
+        return { ...entry, cached: true };
+      }
+    } catch (e) {
+      this.logger.warn(`public cache read failed for ${vn}: ${(e as Error)?.message}`);
+    }
+
+    // 2) In-flight dedup — concurrent identical lookups share one provider call
+    const inflight = this.publicInFlight.get(vn);
+    if (inflight) return { ...(await inflight), cached: false };
+
+    // 3) Fetch from provider; cache on success only
+    const fetchPromise = (async () => {
+      let result;
+      try {
+        result = await this.provider.fetchChallans(vn);
+      } catch (e) {
+        this.recordScraperFailure((e as Error)?.message || String(e));
+        throw e;
+      }
+      const payload = { challans: result.result ?? [], paidCount: result.paidCount ?? 0 };
+      const ttl = payload.challans.length
+        ? CHALLAN_CACHE_TTL_FOUND_SECONDS
+        : CHALLAN_CACHE_TTL_NOT_FOUND_SECONDS;
+      try {
+        await this.redis.set(key, JSON.stringify(payload), ttl);
+      } catch (e) {
+        this.logger.warn(`public cache write failed for ${vn}: ${(e as Error)?.message}`);
+      }
+      return payload;
+    })();
+
+    this.publicInFlight.set(vn, fetchPromise);
+    try {
+      const payload = await fetchPromise;
+      return { ...payload, cached: false };
+    } finally {
+      this.publicInFlight.delete(vn);
+    }
+  }
+
+  // ─── Scraper-health monitoring + Telegram alert ────────────────────────────
+  //
+  // Fires a Telegram alert when the provider throws repeated *contract* errors
+  // (shape/endpoint changes) in a short window — i.e. CarInfo likely changed
+  // their API and the scraper needs a fix. Transient outages (network/429/5xx,
+  // "still processing") are ignored so we only alert on real breakage.
+
+  private scraperFailures: number[] = [];
+  private lastScraperAlertAt = 0;
+
+  private isContractError(message: string): boolean {
+    const m = (message || '').toLowerCase();
+    return [
+      'shape changed',
+      'no typed sections',
+      'not json',
+      'decrypt',
+      'buildid',
+      'http 4',
+      'http 3',
+    ].some((s) => m.includes(s));
+  }
+
+  private recordScraperFailure(message: string): void {
+    if (!this.isContractError(message)) return;
+    const now = Date.now();
+    const WINDOW_MS = 5 * 60 * 1000;
+    const THRESHOLD = 5;
+    const COOLDOWN_MS = 30 * 60 * 1000;
+
+    this.scraperFailures = this.scraperFailures.filter((t) => now - t < WINDOW_MS);
+    this.scraperFailures.push(now);
+
+    if (this.scraperFailures.length >= THRESHOLD && now - this.lastScraperAlertAt > COOLDOWN_MS) {
+      this.lastScraperAlertAt = now;
+      this.scraperFailures = [];
+      void this.sendScraperAlert(message);
+    }
+  }
+
+  private async sendScraperAlert(sample: string): Promise<void> {
+    const token = process.env.TELEGRAM_BOT_TOKEN;
+    const chatId = process.env.TELEGRAM_CHAT_ID;
+    this.logger.error(`[SCRAPER ALERT] Repeated challan-scraper contract errors. Sample: ${sample}`);
+    if (!token || !chatId) return;
+    const text =
+      `🚨 <b>Challan scraper failing</b>\n` +
+      `Repeated contract/shape errors in the last 5 min — CarInfo may have changed their API. ` +
+      `Challan lookups are degraded.\n\n<code>${sample.slice(0, 300)}</code>`;
+    try {
+      await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ chat_id: chatId, text, parse_mode: 'HTML' }),
+      });
+    } catch (e) {
+      this.logger.error(`Failed to send scraper alert: ${(e as Error)?.message}`);
+    }
+  }
 }
