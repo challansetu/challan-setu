@@ -250,9 +250,7 @@ function ChallanGroup({
     <div>
       <div className="mb-3 flex items-center gap-2 px-0.5">
         <h3 className="text-[17px] font-bold tracking-tight text-gray-900">{title}</h3>
-        <span className="rounded-full bg-gray-100 px-2.5 py-0.5 text-[15px] font-bold text-gray-500">
-          {challans.length}
-        </span>
+        <span className="text-[17px] font-bold text-gray-400">{challans.length}</span>
       </div>
       <div className="space-y-3">
         {challans.map((c, i) => (
