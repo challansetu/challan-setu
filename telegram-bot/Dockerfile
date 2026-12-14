@@ -10,8 +10,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 WORKDIR /app
 
 # Install only scraper API deps (not bot/test deps)
+# curl_cffi is REQUIRED — it gives the CarInfo scraper a real Chrome TLS
+# fingerprint. Without it the scraper falls back to plain httpx and CarInfo's
+# bot-protection blocks/mis-serves the request.
 RUN pip install --no-cache-dir \
     httpx>=0.27.0 \
+    "curl_cffi>=0.7.0" \
     python-dotenv==1.0.1 \
     fastapi==0.111.0 \
     "uvicorn[standard]==0.30.1" \
