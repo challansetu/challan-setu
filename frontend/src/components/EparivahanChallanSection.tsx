@@ -74,24 +74,24 @@ function ChallanDetailSheet({ challan, onClose }: { challan: ChallanEntry; onClo
         </div>
 
         {/* Scrollable content */}
-        <div className="flex-1 overflow-y-auto overscroll-contain px-5 pt-4 pb-10">
+        <div className="flex-1 overflow-y-auto overscroll-contain px-4 pt-3.5 pb-6">
           {/* Amount hero */}
-          <div className={`rounded-2xl px-5 py-5 mb-5 flex items-center justify-between ${isPaid ? 'bg-emerald-50' : 'bg-red-50'}`}>
+          <div className={`rounded-2xl px-4 py-3.5 mb-3 flex items-center justify-between ${isPaid ? 'bg-emerald-50' : 'bg-rose-50'}`}>
             <div>
-              <p className={`text-3xl font-black leading-none ${isPaid ? 'text-emerald-600' : 'text-red-500'}`}>
+              <p className={`text-[26px] font-black leading-none ${isPaid ? 'text-emerald-600' : 'text-rose-600'}`}>
                 ₹{amount.toLocaleString('en-IN')}
               </p>
-              <p className="text-xs text-gray-400 mt-1.5">Fine Amount</p>
+              <p className="text-[11px] text-gray-400 mt-1">Fine Amount</p>
             </div>
-            <span className={`text-sm font-semibold ${isPaid ? "text-emerald-600" : "text-red-500"}`}>
+            <span className={`text-sm font-bold ${isPaid ? "text-emerald-600" : "text-rose-600"}`}>
               {isPaid ? 'Paid' : 'Pending'}
             </span>
           </div>
 
           {/* Details rows */}
-          <div className="rounded-2xl bg-gray-50 divide-y divide-gray-100 overflow-hidden mb-5">
+          <div className="rounded-2xl bg-gray-50 divide-y divide-gray-100 overflow-hidden mb-3">
             {challan.challanNo && (
-              <div className="flex items-center gap-3 px-4 py-3.5">
+              <div className="flex items-center gap-3 px-4 py-2.5">
                 <Hash className="h-4 w-4 text-gray-400 flex-shrink-0" />
                 <div className="flex-1 min-w-0">
                   <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Challan No</p>
@@ -99,7 +99,7 @@ function ChallanDetailSheet({ challan, onClose }: { challan: ChallanEntry; onClo
                 </div>
               </div>
             )}
-            <div className="flex items-center gap-3 px-4 py-3.5">
+            <div className="flex items-center gap-3 px-4 py-2.5">
               <Calendar className="h-4 w-4 text-gray-400 flex-shrink-0" />
               <div>
                 <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Issued On</p>
@@ -107,15 +107,15 @@ function ChallanDetailSheet({ challan, onClose }: { challan: ChallanEntry; onClo
               </div>
             </div>
             {challan.locationChallan && (
-              <div className="flex items-center gap-3 px-4 py-3.5">
-                <MapPin className="h-4 w-4 text-gray-400 flex-shrink-0" />
+              <div className="flex items-start gap-3 px-4 py-2.5">
+                <MapPin className="mt-0.5 h-4 w-4 text-gray-400 flex-shrink-0" />
                 <div className="flex-1 min-w-0">
                   <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Location</p>
-                  <p className="text-sm font-semibold text-gray-800">{challan.locationChallan}</p>
+                  <p className="text-sm font-semibold text-gray-800 leading-snug">{challan.locationChallan}</p>
                 </div>
               </div>
             )}
-            <div className="flex items-center gap-3 px-4 py-3.5">
+            <div className="flex items-center gap-3 px-4 py-2.5">
               <ShieldCheck className="h-4 w-4 text-gray-400 flex-shrink-0" />
               <div>
                 <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Source</p>
@@ -130,11 +130,11 @@ function ChallanDetailSheet({ challan, onClose }: { challan: ChallanEntry; onClo
               <p className="text-[10px] font-black tracking-[0.2em] text-gray-400 uppercase mb-2 px-0.5">Violations</p>
               <div className="space-y-2">
                 {challan.detailsViolation.map((v, i) => (
-                  <div key={i} className="rounded-xl bg-gray-50 px-4 py-3.5 flex items-start gap-3">
+                  <div key={i} className="rounded-xl bg-gray-50 px-3.5 py-2.5 flex items-start gap-3">
                     <div className="mt-0.5 h-5 w-5 rounded-full flex items-center justify-center flex-shrink-0" style={{ background: "rgba(245,200,66,0.2)" }}>
                       <span className="text-[10px] font-black" style={{ color: "#b8941c" }}>{i + 1}</span>
                     </div>
-                    <p className="text-sm font-medium text-gray-800 leading-snug">{v.offence}</p>
+                    <p className="text-sm font-medium text-gray-800 leading-snug">{cleanOffence(v.offence)}</p>
                   </div>
                 ))}
               </div>
@@ -143,17 +143,17 @@ function ChallanDetailSheet({ challan, onClose }: { challan: ChallanEntry; onClo
 
           {/* FOMO warning — only for unpaid */}
           {!isPaid && (
-            <div className="mt-5 rounded-2xl bg-red-50 border border-red-100 px-4 py-4">
-              <p className="text-xs font-black text-red-600 uppercase tracking-wider mb-2">⚠️ Don't ignore this</p>
-              <ul className="space-y-1.5">
+            <div className="mt-3 rounded-2xl bg-rose-50 border border-rose-100 px-4 py-3">
+              <p className="text-[11px] font-black text-rose-600 uppercase tracking-wider mb-1.5">⚠️ Don't ignore this</p>
+              <ul className="space-y-1">
                 {[
                   'Unpaid challans can lead to driving licence suspension',
                   'Vehicle registration renewal may be blocked',
                   'Penalties increase over time with court notices',
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2">
-                    <span className="mt-0.5 h-1.5 w-1.5 rounded-full bg-red-400 flex-shrink-0" />
-                    <p className="text-xs text-red-700 leading-snug">{item}</p>
+                    <span className="mt-[6px] h-1.5 w-1.5 rounded-full bg-rose-400 flex-shrink-0" />
+                    <p className="text-[12px] text-rose-700 leading-snug">{item}</p>
                   </li>
                 ))}
               </ul>
