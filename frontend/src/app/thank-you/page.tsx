@@ -4,7 +4,7 @@ import Link from 'next/link';
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
-import { ArrowRight, ShieldCheck } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Navbar } from '@/components/Navbar';
 import { Button } from '@/components/ui/Button';
 import { PublicChallanSection } from '@/components/EparivahanChallanSection';
@@ -115,11 +115,7 @@ export default function ThankYouPage({
                   </a>
                 </div>
 
-                {/* Trust note — desktop only */}
-                <div className="hidden sm:flex items-center gap-2 px-1">
-                  <ShieldCheck className="h-3.5 w-3.5 text-gray-400 flex-shrink-0" />
-                  <p className="text-xs text-gray-400">We never ask for OTP, UPI PIN, or bank details.</p>
-                </div>
+                {/* Back to homepage — desktop only */}
                 <div className="hidden sm:block px-1">
                   <Link href="/" className="text-xs font-medium text-amber-600 hover:text-amber-700 transition-colors">
                     ← Back to homepage
@@ -129,12 +125,8 @@ export default function ThankYouPage({
               </div>
             </div>
 
-            {/* Trust + back link — mobile only */}
+            {/* Back link — mobile only */}
             <div className="sm:hidden mt-4 space-y-2">
-              <div className="flex items-center gap-2 px-1">
-                <ShieldCheck className="h-3.5 w-3.5 text-gray-400 flex-shrink-0" />
-                <p className="text-xs text-gray-400">We never ask for OTP, UPI PIN, or bank details.</p>
-              </div>
               <div className="px-1">
                 <Link href="/" className="text-xs font-medium text-amber-600 hover:text-amber-700 transition-colors">
                   ← Back to homepage
