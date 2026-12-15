@@ -5,6 +5,7 @@ import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import { Public } from '../common/decorators/public.decorator';
 import { CreateOrderDto } from './dto/create-order.dto';
+import { CreateChallanOrderDto } from './dto/create-challan-order.dto';
 import { VerifyPaymentDto } from './dto/verify-payment.dto';
 import { PaymentsService } from './payments.service';
 
@@ -24,6 +25,15 @@ export class PaymentsController {
   }
 
   @Public()
+  @Post('challan-order')
+  @HttpCode(HttpStatus.CREATED)
+  @Throttle({ default: { limit: 6, ttl: 60_000 } })
+  @ApiOperation({ summary: 'Create a Razorpay order for selected challans (amount computed server-side)' })
+  async createChallanOrder(@Body() dto: CreateChallanOrderDto) {
+    return this.paymentsService.createChallanOrder(dto);
+  }
+
+  @Public()
   @Post('verify')
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Verify a Razorpay checkout signature' })
@@ -38,6 +48,15 @@ export class PaymentsController {
   @ApiOperation({ summary: 'Get the current status of a payment order (self-heals if pending)' })
   async getStatus(@Param('orderId') orderId: string) {
     return this.paymentsService.getStatus(orderId);
+  }
+
+  @Public()
+  @Get('invoice/:orderId')
+  @HttpCode(HttpStatus.OK)
+  @Throttle({ default: { limit: 20, ttl: 60_000 } })
+  @ApiOperation({ summary: 'Invoice data for a paid order' })
+  async getInvoice(@Param('orderId') orderId: string) {
+    return this.paymentsService.getInvoice(orderId);
   }
 
   @Public()

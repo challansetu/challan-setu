@@ -137,24 +137,6 @@ export default function ThankYouPage({
           </div>
         </div>
       </main>
-
-      {/* Fixed bottom action bar — mobile only */}
-      <div className="sm:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-t border-gray-100 shadow-[0_-4px_24px_rgba(0,0,0,0.08)] px-4 py-3">
-        <div className="flex gap-3">
-          <a href={whatsappMessage} target="_blank" rel="noopener noreferrer" className="flex-1">
-            <Button variant="success" size="md" className="w-full rounded-xl whitespace-nowrap text-sm font-bold py-3">
-              WhatsApp Us
-              <WhatsAppIcon className="w-4 h-4 flex-shrink-0" />
-            </Button>
-          </a>
-          <a href={screenshotMessage} target="_blank" rel="noopener noreferrer" className="flex-1">
-            <Button variant="outline" size="md" className="w-full rounded-xl whitespace-nowrap text-sm font-bold py-3">
-              Share Challan
-              <ArrowRight className="w-4 h-4 flex-shrink-0" />
-            </Button>
-          </a>
-        </div>
-      </div>
     </>
   );
 }

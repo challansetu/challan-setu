@@ -8,6 +8,7 @@ import { Logo } from '@/components/Logo';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import api, { generateIdempotencyKey, leadsApi } from '@/lib/api';
+import { loginAfterLead, getSessionUser } from '@/lib/auth';
 import { NAME_MAX_LENGTH, NAME_MIN_LENGTH, PHONE_MAX_DIGITS, PHONE_REGEX } from '@/lib/constants';
 import messages from '@/data/messages.json';
 
@@ -56,16 +57,19 @@ export function LeadCaptureModal({
   const [mobileNumber, setMobileNumber] = useState('');
   const [submitState, setSubmitState] = useState<SubmitState>('idle');
   const [errorMessage, setErrorMessage] = useState('');
+  const [prefilling, setPrefilling] = useState(false);
+  const autoSubmitRef = useRef(false);
   const [touched, setTouched] = useState<TouchedState>({
     fullName: false,
     mobileNumber: false,
   });
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      autoSubmitRef.current = false;
+      return;
+    }
 
-    setFullName('');
-    setMobileNumber('');
     setSubmitState('idle');
     setErrorMessage('');
     setTouched({
@@ -73,6 +77,21 @@ export function LeadCaptureModal({
       mobileNumber: false,
     });
     idempotencyKeyRef.current = generateIdempotencyKey();
+
+    // Already logged in (within the 7-day session)? Skip asking for name/phone —
+    // prefill from the session and submit automatically.
+    const session = getSessionUser();
+    if (session?.phone && session?.name) {
+      setFullName(session.name);
+      setMobileNumber(session.phone);
+      autoSubmitRef.current = true;
+      setPrefilling(true);
+    } else {
+      setFullName('');
+      setMobileNumber('');
+      autoSubmitRef.current = false;
+      setPrefilling(false);
+    }
 
     // Warm up the backend while the user fills in the form so cold starts
     // don't hit during the actual submission.
@@ -143,8 +162,8 @@ export function LeadCaptureModal({
     [onClose, submitState],
   );
 
-  const handleSubmit = useCallback(async (event: React.FormEvent) => {
-    event.preventDefault();
+  const handleSubmit = useCallback(async (event?: React.FormEvent) => {
+    event?.preventDefault();
 
     if (!isFormValid) {
       setTouched({
@@ -181,6 +200,7 @@ export function LeadCaptureModal({
           'We could not submit your request right now. Please try again.';
         setErrorMessage(Array.isArray(message) ? message[0] : message);
         setSubmitState('error');
+        setPrefilling(false);
         return;
       }
     }
@@ -189,6 +209,8 @@ export function LeadCaptureModal({
     try {
       localStorage.setItem('challan_user_info', JSON.stringify({ fullName: normalizedName, mobileNumber }));
     } catch {}
+    // Log the user in (passwordless, 7-day session) — fire-and-forget.
+    void loginAfterLead(mobileNumber, normalizedName);
     const leadId = response?.data?.leadId;
     const leadStatus = response?.data?.leadStatus;
     const createdAt = response?.data?.createdAt;
@@ -204,9 +226,18 @@ export function LeadCaptureModal({
     }, 700);
   }, [city, isFormValid, mobileNumber, normalizedName, onClose, router, source, vehicleNumber]);
 
+  // Logged-in user: once the session values are prefilled and valid, submit
+  // automatically (no form shown).
+  useEffect(() => {
+    if (open && autoSubmitRef.current && submitState === 'idle' && isFormValid) {
+      autoSubmitRef.current = false;
+      void handleSubmit();
+    }
+  }, [open, submitState, isFormValid, handleSubmit]);
+
   if (!open) return null;
 
-  if (submitState === 'success') {
+  if (submitState === 'success' || (prefilling && submitState !== 'error')) {
     return createPortal(
       <div className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-white">
         <Logo scheme="dark" height={44} />
@@ -218,7 +249,7 @@ export function LeadCaptureModal({
             </svg>
           </div>
         </div>
-        <p className="mt-8 text-xl font-bold text-gray-900">Checking your eligibility…</p>
+        <p className="mt-8 text-xl font-bold text-gray-900">Checking your challan details…</p>
         <p className="mt-2 text-sm font-medium text-gray-400">Vehicle: {vehicleNumber}</p>
       </div>,
       document.body,

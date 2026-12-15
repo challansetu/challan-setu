@@ -453,6 +453,17 @@ model Payment {
   customerEmail String?
   note          String?
 
+  // ─── Challan settlement context (server-computed breakdown, all paise) ─────
+  vehicleNumber  String?
+  challanCount   Int?
+  challanAmount  Int? // fines portion, remitted to govt
+  convenienceFee Int? // our fee (pre-GST)
+  gstAmount      Int?
+  gatewayFee     Int?
+  challansJson   Json? // snapshot of the selected challans at order time
+  // Idempotency: the same selection (vehicle + challans + total) reuses the order
+  dedupeKey      String? @unique
+
   // How the payment moved to PAID — "callback" (checkout handler), "webhook", or "reconciliation"
   verifiedVia   String?
   failureReason String?

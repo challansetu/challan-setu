@@ -2,8 +2,11 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { CheckCircle2, Loader2, Calendar, MapPin, ShieldCheck, ArrowRight, X, Hash, ChevronRight, Clock, Lock, AlertTriangle } from 'lucide-react';
-import { challansApi, type ChallanEntry } from '@/lib/api';
+import { CheckCircle2, Loader2, Calendar, MapPin, ShieldCheck, ArrowRight, X, Hash, ChevronRight, Clock, Lock, AlertTriangle, ChevronUp, Check, Phone, Download, Info } from 'lucide-react';
+import { challansApi, paymentsApi, type ChallanEntry } from '@/lib/api';
+import { downloadInvoicePdf, SUPPORT_PHONE, SUPPORT_PHONE_RAW } from '@/lib/invoice';
+import { computePricing, formatINR, CONVENIENCE_FEE_PER_CHALLAN, GATEWAY_FEE_PERCENT } from '@/lib/pricing';
+import { useChallanCheckout, type CheckoutStatus, type CheckoutResult } from '@/lib/useChallanCheckout';
 
 interface Props {
   vehicleNumber: string;
@@ -183,30 +186,68 @@ function cleanOffence(raw?: string) {
   return titleCase(s);
 }
 
-function ViolationCard({ challan, onClick }: { challan: ChallanEntry; onClick: () => void }) {
+function ViolationCard({
+  challan,
+  onClick,
+  selectable = false,
+  checked = false,
+  onToggle,
+  comingSoon = false,
+}: {
+  challan: ChallanEntry;
+  onClick?: () => void;
+  selectable?: boolean;
+  checked?: boolean;
+  onToggle?: () => void;
+  comingSoon?: boolean;
+}) {
   const offence = cleanOffence(challan.detailsViolation?.[0]?.offence);
   const amount = Number(challan.amountChallan) || 0;
   const location = challan.locationChallan;
   const isPaid = challan.status?.toUpperCase() === 'PAID';
+  const clickable = !!onClick && !comingSoon;
 
   return (
-    <button
-      onClick={onClick}
-      className="group block w-full overflow-hidden rounded-2xl border border-gray-300/70 bg-white text-left shadow-sm transition-all hover:-translate-y-0.5 hover:border-gray-300 hover:shadow-md"
+    <div
+      onClick={clickable ? onClick : undefined}
+      className={`group block w-full overflow-hidden rounded-2xl border bg-white shadow-sm transition-all ${
+        comingSoon ? 'border-gray-200 opacity-80' : 'border-gray-300/70'
+      } ${clickable ? 'cursor-pointer hover:-translate-y-0.5 hover:border-gray-300 hover:shadow-md' : ''} ${
+        selectable && checked ? 'border-amber-300 ring-1 ring-amber-300' : ''
+      }`}
     >
-      <div className="px-5 pt-5 pb-5">
-        <div className="flex items-start justify-between gap-4">
-          <p className="min-w-0 text-[15px] font-semibold leading-snug text-gray-900">{offence}</p>
-          <span className="whitespace-nowrap text-[18px] font-extrabold tracking-tight text-gray-900">
-            ₹{amount.toLocaleString('en-IN')}
-          </span>
+      <div className="px-4 pt-4 pb-4 sm:px-5">
+        <div className="flex items-start gap-3">
+          {selectable && (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onToggle?.();
+              }}
+              aria-label={checked ? 'Deselect challan' : 'Select challan'}
+              className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-2 transition-colors ${
+                checked ? 'border-amber-400 bg-amber-400 text-white' : 'border-gray-300 bg-white hover:border-amber-300'
+              }`}
+            >
+              {checked && <Check className="h-3.5 w-3.5" strokeWidth={3} />}
+            </button>
+          )}
+          <div className="min-w-0 flex-1">
+            <div className="flex items-start justify-between gap-4">
+              <p className="min-w-0 text-[15px] font-semibold leading-snug text-gray-900">{offence}</p>
+              <span className="whitespace-nowrap text-[18px] font-extrabold tracking-tight text-gray-900">
+                ₹{amount.toLocaleString('en-IN')}
+              </span>
+            </div>
+            {location && (
+              <p className="mt-2.5 flex items-start gap-2 text-[13px] leading-relaxed text-gray-500">
+                <MapPin className="mt-[3px] h-3.5 w-3.5 shrink-0 text-gray-400" />
+                <span className="line-clamp-2">{location}</span>
+              </p>
+            )}
+          </div>
         </div>
-        {location && (
-          <p className="mt-3 flex items-start gap-2 text-[13px] leading-relaxed text-gray-500">
-            <MapPin className="mt-[3px] h-3.5 w-3.5 shrink-0 text-gray-400" />
-            <span className="line-clamp-2">{location}</span>
-          </p>
-        )}
       </div>
 
       {/* Footer: status/date on the left, CTA on the right */}
@@ -219,10 +260,16 @@ function ViolationCard({ challan, onClick }: { challan: ChallanEntry; onClick: (
             <>Pending since <span className="font-semibold text-gray-600">{formatDate(challan.dateChallan)}</span></>
           )}
         </span>
-        <span className="inline-flex items-center gap-1 text-xs font-bold text-amber-600">
-          Challan details
-          <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-        </span>
+        {comingSoon ? (
+          <span className="inline-flex items-center gap-1 text-xs font-bold text-amber-600">
+            <Clock className="h-3.5 w-3.5" /> Coming soon
+          </span>
+        ) : (
+          <span className="inline-flex items-center gap-1 text-xs font-bold text-amber-600">
+            Challan details
+            <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+          </span>
+        )}
       </div>
 
       {/* Warning strip */}
@@ -232,7 +279,7 @@ function ViolationCard({ challan, onClick }: { challan: ChallanEntry; onClick: (
           <span>{challan.court_status_desc}</span>
         </div>
       )}
-    </button>
+    </div>
   );
 }
 
@@ -261,9 +308,21 @@ function ChallanGroup({
   );
 }
 
-function ChallanResults({ challans, confirmed, paidCount = 0 }: { challans: ChallanEntry[]; confirmed: boolean; paidCount?: number }) {
+function ChallanResults({ challans, confirmed, paidCount = 0, vehicleNumber = '' }: { challans: ChallanEntry[]; confirmed: boolean; paidCount?: number; vehicleNumber?: string }) {
   const [selected, setSelected] = useState<ChallanEntry | null>(null);
   const [tab, setTab] = useState<'pending' | 'paid'>('pending');
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const checkout = useChallanCheckout();
+  // Indices (within the online-pending list) the user has selected to pay.
+  const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
+
+  // Default: all online challans selected. Court challans are never selectable.
+  useEffect(() => {
+    const onlineCount = challans.filter(
+      (c) => c.status?.toUpperCase() !== 'PAID' && c.challanType?.toLowerCase() !== 'court',
+    ).length;
+    setSelectedIds(new Set(Array.from({ length: onlineCount }, (_, i) => i)));
+  }, [challans]);
 
   if (challans.length === 0 && paidCount === 0) {
     if (!confirmed) {
@@ -296,6 +355,20 @@ function ChallanResults({ challans, confirmed, paidCount = 0 }: { challans: Chal
   const pending = challans.filter((c) => c.status?.toUpperCase() !== 'PAID');
   const paid = challans.filter((c) => c.status?.toUpperCase() === 'PAID');
   const dueAmount = pending.reduce((s, c) => s + (Number(c.amountChallan) || 0), 0);
+  const onlinePending = pending.filter((c) => c.challanType?.toLowerCase() !== 'court');
+  const courtPending = pending.filter((c) => c.challanType?.toLowerCase() === 'court');
+  // Only selected ONLINE challans are payable (court challans are display-only).
+  const selectedChallans = onlinePending.filter((_, i) => selectedIds.has(i));
+  const pricing = computePricing(selectedChallans.map((c) => Number(c.amountChallan) || 0));
+  const toggleSelect = (i: number) =>
+    setSelectedIds((prev) => {
+      const next = new Set(prev);
+      next.has(i) ? next.delete(i) : next.add(i);
+      return next;
+    });
+  const allSelected = onlinePending.length > 0 && selectedIds.size === onlinePending.length;
+  const toggleSelectAll = () =>
+    setSelectedIds(allSelected ? new Set() : new Set(onlinePending.map((_, i) => i)));
   const active = tab === 'pending' ? pending : paid;
   // Paid details are often login-gated by the provider, so the reported count
   // can exceed the number of paid line-items we actually have.
@@ -356,19 +429,62 @@ function ChallanResults({ challans, confirmed, paidCount = 0 }: { challans: Chal
             Details of paid challans are available after verification.
           </p>
         </div>
-      ) : active.length > 0 ? (
+      ) : tab === 'pending' && pending.length > 0 ? (
         <div className="space-y-6">
-          <ChallanGroup
-            title="Online Challans"
-            challans={active.filter((c) => c.challanType?.toLowerCase() !== 'court')}
-            onSelect={setSelected}
-          />
-          <ChallanGroup
-            title="Court Challans"
-            challans={active.filter((c) => c.challanType?.toLowerCase() === 'court')}
-            onSelect={setSelected}
-          />
+          {/* Online challans — selectable, payable */}
+          {onlinePending.length > 0 && (
+            <div>
+              <div className="mb-3 flex items-center justify-between px-0.5">
+                <div className="flex items-center gap-2">
+                  <h3 className="text-[17px] font-bold tracking-tight text-gray-900">Online Challans</h3>
+                  <span className="text-[17px] font-bold text-gray-400">{onlinePending.length}</span>
+                </div>
+                <button
+                  onClick={toggleSelectAll}
+                  className="text-[13px] font-bold text-amber-600 hover:text-amber-700 transition-colors"
+                >
+                  {allSelected ? 'Deselect all' : 'Select all'}
+                </button>
+              </div>
+              <div className="space-y-3">
+                {onlinePending.map((c, i) => (
+                  <ViolationCard
+                    key={`online-${i}`}
+                    challan={c}
+                    onClick={() => setSelected(c)}
+                    selectable
+                    checked={selectedIds.has(i)}
+                    onToggle={() => toggleSelect(i)}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Court challans — display only, coming soon */}
+          {courtPending.length > 0 && (
+            <div>
+              <div className="mb-3 flex items-center gap-2 px-0.5">
+                <h3 className="text-[17px] font-bold tracking-tight text-gray-900">Court Challans</h3>
+                <span className="text-[17px] font-bold text-gray-400">{courtPending.length}</span>
+              </div>
+              <div className="mb-3 flex items-start gap-2 rounded-xl border border-amber-100 bg-amber-50 px-4 py-2.5 text-[12px] leading-snug text-amber-700">
+                <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                <span>
+                  Online payment for court challans is <span className="font-bold">coming soon</span> — we&apos;re working on it.
+                  For now these are shown for your reference and can&apos;t be paid here yet.
+                </span>
+              </div>
+              <div className="space-y-3">
+                {courtPending.map((c, i) => (
+                  <ViolationCard key={`court-${i}`} challan={c} comingSoon />
+                ))}
+              </div>
+            </div>
+          )}
         </div>
+      ) : active.length > 0 ? (
+        <ChallanGroup title="Paid Challans" challans={paid} onSelect={setSelected} />
       ) : (
         <div className="rounded-2xl border border-gray-200/70 bg-white px-5 py-10 text-center">
           <p className="text-sm font-semibold text-gray-700">
@@ -383,7 +499,276 @@ function ChallanResults({ challans, confirmed, paidCount = 0 }: { challans: Chal
       )}
 
       {selected && <ChallanDetailSheet challan={selected} onClose={() => setSelected(null)} />}
+
+      {onlinePending.length > 0 && (
+        <PayBar
+          pricing={pricing}
+          onOpen={() => setSheetOpen(true)}
+          onPay={() => checkout.pay({ vehicleNumber, challans: selectedChallans })}
+          paying={checkout.status === 'starting' || checkout.status === 'processing' || checkout.status === 'confirming'}
+        />
+      )}
+      {sheetOpen && pricing.count > 0 && (
+        <PriceBreakdownSheet
+          pricing={pricing}
+          onClose={() => setSheetOpen(false)}
+          onPay={() => {
+            setSheetOpen(false);
+            checkout.pay({ vehicleNumber, challans: selectedChallans });
+          }}
+        />
+      )}
+
+      {checkout.status !== 'idle' && (
+        <CheckoutOverlay status={checkout.status} result={checkout.result} onClose={checkout.reset} />
+      )}
     </div>
+  );
+}
+
+function PayBar({
+  pricing,
+  onOpen,
+  onPay,
+  paying,
+}: {
+  pricing: ReturnType<typeof computePricing>;
+  onOpen: () => void;
+  onPay: () => void;
+  paying: boolean;
+}) {
+  const none = pricing.count === 0;
+  return (
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-gray-200 bg-white/95 backdrop-blur-md shadow-[0_-4px_24px_rgba(0,0,0,0.08)]">
+      <div className="mx-auto flex max-w-lg items-center justify-between gap-3 px-4 py-3">
+        <button onClick={none ? undefined : onOpen} disabled={none} className="min-w-0 text-left disabled:cursor-default">
+          <p className="text-[11px] font-medium uppercase tracking-wide text-gray-400">Total payable</p>
+          <p className="text-xl font-black leading-none text-gray-900">{formatINR(pricing.total)}</p>
+          <span className="mt-0.5 inline-flex items-center gap-0.5 text-[11px] font-bold text-amber-600">
+            {none ? 'Select challans to pay' : (<>View price breakdown <ChevronUp className="h-3 w-3" /></>)}
+          </span>
+        </button>
+        <button
+          onClick={onPay}
+          disabled={none || paying}
+          className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#f5c842] px-6 py-3 text-sm font-bold text-[#1c1c24] transition-colors hover:bg-amber-300 disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          {paying ? (<><Loader2 className="h-4 w-4 animate-spin" /> Please wait…</>) : 'Proceed to Pay'}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function PriceBreakdownSheet({ pricing, onClose, onPay }: { pricing: ReturnType<typeof computePricing>; onClose: () => void; onPay: () => void }) {
+  useEffect(() => {
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = ''; };
+  }, []);
+
+  const Row = ({ label, value, sub }: { label: string; value: string; sub?: string }) => (
+    <div className="flex items-start justify-between gap-4 py-2.5">
+      <div>
+        <p className="text-sm text-gray-600">{label}</p>
+        {sub && <p className="text-[11px] text-gray-400">{sub}</p>}
+      </div>
+      <p className="whitespace-nowrap text-sm font-semibold text-gray-900">{value}</p>
+    </div>
+  );
+
+  return createPortal(
+    <div className="fixed inset-0 z-[9999] flex items-end sm:items-center sm:justify-center sm:p-6" onClick={onClose}>
+      <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" />
+      <div
+        className="relative w-full rounded-t-[28px] bg-white shadow-2xl sm:max-w-md sm:rounded-[28px]"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-center justify-between border-b-2 px-5 pt-4 pb-3" style={{ borderColor: '#f5c842' }}>
+          <p className="text-xs font-black uppercase tracking-[0.18em] text-gray-900">Price Breakdown</p>
+          <button onClick={onClose} className="flex h-8 w-8 items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 transition-colors">
+            <X className="h-4 w-4 text-gray-500" />
+          </button>
+        </div>
+
+        <div className="px-5 py-4">
+          <div className="divide-y divide-gray-100">
+            <Row
+              label="Challan amount"
+              sub={`${pricing.count} ${pricing.count === 1 ? 'challan' : 'challans'}`}
+              value={formatINR(pricing.challanTotal)}
+            />
+            <Row
+              label="Convenience fee"
+              sub={`₹${CONVENIENCE_FEE_PER_CHALLAN} × ${pricing.count}`}
+              value={formatINR(pricing.convenienceFee)}
+            />
+            <Row label="GST (18%)" value={formatINR(pricing.gst)} />
+            {pricing.gatewayFee > 0 && (
+              <Row label={`Payment gateway (${GATEWAY_FEE_PERCENT}%)`} value={formatINR(pricing.gatewayFee)} />
+            )}
+          </div>
+
+          <div className="mt-2 flex items-center justify-between border-t-2 border-gray-100 pt-3">
+            <p className="text-sm font-black uppercase tracking-wide text-gray-900">Total payable</p>
+            <p className="text-xl font-black text-gray-900">{formatINR(pricing.total)}</p>
+          </div>
+
+          <button
+            onClick={onPay}
+            className="mt-4 w-full rounded-xl bg-[#f5c842] py-3.5 text-base font-bold text-[#1c1c24] transition-colors hover:bg-amber-300"
+          >
+            Proceed to Pay {formatINR(pricing.total)}
+          </button>
+          <p className="mt-2 text-center text-[11px] text-gray-400">
+            Challan amount is paid to the government. Convenience fee is our service charge (incl. GST).
+          </p>
+        </div>
+      </div>
+    </div>,
+    document.body,
+  );
+}
+
+function SuccessCard({ result, onClose }: { result: CheckoutResult | null; onClose: () => void }) {
+  const [downloading, setDownloading] = useState(false);
+  const [dlError, setDlError] = useState('');
+
+  const handleDownload = async () => {
+    if (!result?.orderId) return;
+    setDlError('');
+    setDownloading(true);
+    try {
+      const { data } = await paymentsApi.getInvoice(result.orderId);
+      downloadInvoicePdf(data);
+    } catch {
+      setDlError('Could not generate the invoice. Please try again or contact support.');
+    } finally {
+      setDownloading(false);
+    }
+  };
+
+  return (
+    <div className="w-full max-w-md">
+      <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+        {/* Header */}
+        <div className="flex flex-col items-center px-6 pt-8 pb-6 text-center">
+          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100">
+            <Check className="h-8 w-8 text-emerald-600" strokeWidth={3} />
+          </div>
+          <h2 className="mt-4 text-2xl font-black tracking-tight text-gray-900">Payment successful</h2>
+          {result?.amountPaise != null && (
+            <p className="mt-1 text-lg font-bold text-gray-900">{formatINR(result.amountPaise / 100)} paid</p>
+          )}
+          {result?.paymentId && <p className="mt-1 font-mono text-[11px] text-gray-400">{result.paymentId}</p>}
+        </div>
+
+        {/* OTP / contact note */}
+        <div className="mx-5 mb-4 flex items-start gap-2.5 rounded-xl border border-amber-100 bg-amber-50 px-4 py-3">
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
+          <p className="text-[13px] leading-relaxed text-amber-800">
+            If an <span className="font-semibold">OTP is required</span> to settle your challan, our team will contact
+            you on your registered mobile number. Nothing more is needed from you right now.
+          </p>
+        </div>
+
+        {/* Support */}
+        <div className="mx-5 mb-5 flex items-center justify-between gap-3 rounded-xl bg-gray-50 px-4 py-3">
+          <div className="min-w-0">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-gray-400">Need help?</p>
+            <p className="text-sm font-bold text-gray-900">{SUPPORT_PHONE}</p>
+          </div>
+          <a
+            href={`https://wa.me/${SUPPORT_PHONE_RAW}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs font-bold text-gray-700 hover:bg-gray-100"
+          >
+            <Phone className="h-3.5 w-3.5" /> Contact support
+          </a>
+        </div>
+
+        {/* Actions */}
+        <div className="flex flex-col gap-2.5 border-t border-gray-100 bg-gray-50/50 px-5 py-4">
+          {dlError && <p className="text-xs font-medium text-red-600">{dlError}</p>}
+          <button
+            onClick={handleDownload}
+            disabled={downloading}
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-gray-300 bg-white py-3 text-sm font-bold text-gray-800 transition-colors hover:bg-gray-50 disabled:opacity-50"
+          >
+            {downloading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
+            {downloading ? 'Preparing invoice…' : 'Download Invoice (PDF)'}
+          </button>
+          <button onClick={onClose} className="w-full rounded-xl bg-[#f5c842] py-3 text-sm font-bold text-[#1c1c24] transition-colors hover:bg-amber-300">
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function CheckoutOverlay({
+  status,
+  result,
+  onClose,
+}: {
+  status: CheckoutStatus;
+  result: CheckoutResult | null;
+  onClose: () => void;
+}) {
+  // While Razorpay's own sheet is open, don't cover it.
+  if (status === 'processing' || status === 'idle') return null;
+
+  const loading = status === 'starting' || status === 'confirming';
+
+  return createPortal(
+    <div className="fixed inset-0 z-[10000] flex items-center justify-center overflow-y-auto bg-[#F2F4F8] px-5 py-8">
+      {loading ? (
+        <div className="text-center">
+          <div className="mx-auto h-14 w-14 animate-spin rounded-full border-4 border-amber-200 border-t-amber-500" />
+          <p className="mt-6 text-lg font-bold text-gray-900">
+            {status === 'confirming' ? 'Confirming your payment…' : 'Starting secure payment…'}
+          </p>
+          <p className="mt-1 text-sm text-gray-400">Please don&apos;t close or refresh this page.</p>
+        </div>
+      ) : status === 'success' ? (
+        <SuccessCard result={result} onClose={onClose} />
+      ) : status === 'pending' ? (
+        <div className="w-full max-w-md rounded-2xl border border-gray-200 bg-white px-6 py-8 text-center shadow-sm">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-amber-100">
+            <Clock className="h-8 w-8 text-amber-500" />
+          </div>
+          <h2 className="mt-5 text-2xl font-black text-gray-900">Confirming your payment</h2>
+          <p className="mt-2 text-sm text-gray-500">
+            This can take a moment. If money was debited, it&apos;s safe — we&apos;ll confirm it shortly.
+          </p>
+          {result?.orderId && <p className="mt-2 font-mono text-xs text-gray-400">{result.orderId}</p>}
+          <p className="mt-4 text-[13px] text-gray-500">
+            Need help? <span className="font-bold text-gray-900">{SUPPORT_PHONE}</span>
+          </p>
+          <button onClick={onClose} className="mt-5 w-full rounded-xl bg-gray-900 py-3 font-bold text-white">
+            Close
+          </button>
+        </div>
+      ) : (
+        <div className="w-full max-w-md rounded-2xl border border-gray-200 bg-white px-6 py-8 text-center shadow-sm">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-red-100">
+            <X className="h-8 w-8 text-red-500" />
+          </div>
+          <h2 className="mt-5 text-2xl font-black text-gray-900">Payment not completed</h2>
+          <p className="mt-2 text-sm text-gray-500">
+            {result?.error || 'Something went wrong. Any amount debited is auto-refunded.'}
+          </p>
+          <p className="mt-4 text-[13px] text-gray-500">
+            Need help? <span className="font-bold text-gray-900">{SUPPORT_PHONE}</span>
+          </p>
+          <button onClick={onClose} className="mt-5 w-full rounded-xl bg-[#f5c842] py-3 font-bold text-[#1c1c24]">
+            Try again
+          </button>
+        </div>
+      )}
+    </div>,
+    document.body,
   );
 }
 
@@ -424,7 +809,7 @@ export function PublicChallanSection({ vehicleNumber }: Props) {
     );
   }
 
-  return <ChallanResults challans={challans} confirmed={true} paidCount={paidCount} />;
+  return <ChallanResults challans={challans} confirmed={true} paidCount={paidCount} vehicleNumber={vehicleNumber} />;
 }
 
 export function EparivahanChallanSection({ vehicleNumber }: Props) {
@@ -600,5 +985,5 @@ export function EparivahanChallanSection({ vehicleNumber }: Props) {
   }
 
   // done
-  return <ChallanResults challans={stage.challans} confirmed={stage.confirmed} />;
+  return <ChallanResults challans={stage.challans} confirmed={stage.confirmed} vehicleNumber={vehicleNumber} />;
 }

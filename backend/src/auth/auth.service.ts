@@ -52,27 +52,45 @@ export class AuthService {
     // Delete used OTP
     await this.redisService.del(`otp:${phone}`);
 
-    // Find or create user
+    const { accessToken, isNewUser } = await this.loginByPhone(phone, name);
+    return { accessToken, isNewUser };
+  }
+
+  /**
+   * Passwordless, OTP-less login used by the public "Check Challan" flow.
+   * Finds or creates a user by phone and issues a JWT (7-day expiry via
+   * JWT_EXPIRY). Phone ownership is NOT verified here — that verification is
+   * deferred to the payment step. Keep this behind rate limiting.
+   */
+  async loginByPhone(
+    phone: string,
+    name?: string,
+  ): Promise<{
+    accessToken: string;
+    user: { id: string; phone: string; name: string | null };
+    isNewUser: boolean;
+  }> {
     let isNewUser = false;
     let user = await this.usersService.findByPhone(phone);
 
     if (!user) {
-      // For new users, name is required
       if (!name || name.trim().length === 0) {
         throw new UnauthorizedException('Name is required for new users');
       }
       user = await this.usersService.create({ phone, name: name.trim() });
       isNewUser = true;
     } else if (name && name.trim().length > 0 && !user.name) {
-      // Update existing user if they don't have a name yet
       user = await this.usersService.update(user.id, { name: name.trim() });
     }
 
-    // Generate JWT
     const payload = { sub: user.id, phone: user.phone, role: user.role };
     const accessToken = this.jwtService.sign(payload);
 
-    return { accessToken, isNewUser };
+    return {
+      accessToken,
+      user: { id: user.id, phone: user.phone, name: user.name ?? null },
+      isNewUser,
+    };
   }
 
   async validateUser(userId: string) {

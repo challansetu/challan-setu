@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, NotFoundException, ConflictException } from '@nestjs/common';
 import { PrismaService } from '../config/prisma.service';
 import { UpdateUserDto } from './dto/update-user.dto';
 
@@ -24,6 +24,14 @@ export class UsersService {
   async update(id: string, dto: UpdateUserDto) {
     const user = await this.prisma.user.findUnique({ where: { id } });
     if (!user) throw new NotFoundException('User not found');
+
+    // Phone is unique — block taking a number linked to another account.
+    if (dto.phone && dto.phone !== user.phone) {
+      const existing = await this.prisma.user.findUnique({ where: { phone: dto.phone } });
+      if (existing && existing.id !== id) {
+        throw new ConflictException('This mobile number is already linked to another account.');
+      }
+    }
 
     return this.prisma.user.update({
       where: { id },

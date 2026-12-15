@@ -1,11 +1,14 @@
 import { BadRequestException, Injectable, InternalServerErrorException, Logger, NotFoundException } from '@nestjs/common';
 import { Cron, CronExpression } from '@nestjs/schedule';
 import { PaymentStatus, Prisma } from '@prisma/client';
-import { createHmac, timingSafeEqual } from 'crypto';
+import { createHmac, createHash, timingSafeEqual } from 'crypto';
 import Razorpay = require('razorpay');
 import { PrismaService } from '../config/prisma.service';
+import { ChallansService } from '../challans/challans.service';
 import { CreateOrderDto } from './dto/create-order.dto';
+import { CreateChallanOrderDto } from './dto/create-challan-order.dto';
 import { VerifyPaymentDto } from './dto/verify-payment.dto';
+import { ChallanPricing, computeChallanPricing } from './challan-pricing';
 
 // A CREATED/AUTHORIZED payment is "stuck" if it's older than this and still not
 // final — the reconciliation job re-queries Razorpay for it.
@@ -17,7 +20,10 @@ export class PaymentsService {
   private readonly logger = new Logger(PaymentsService.name);
   private client: Razorpay | null = null;
 
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly challansService: ChallansService,
+  ) {}
 
   // ─── Config ────────────────────────────────────────────────────────────────────
   private get keyId(): string { return process.env.RAZORPAY_KEY_ID ?? ''; }
@@ -121,6 +127,178 @@ export class PaymentsService {
       name: dto.name,
       phone: dto.phone,
       email: dto.email ?? null,
+    };
+  }
+
+  // ─── Challan settlement order (server-computed, validated, idempotent) ───────────
+  // The amount is NEVER taken from the client: we re-fetch the authoritative
+  // (cached) challans for the vehicle, verify each selected challan is a real
+  // ONLINE pending one, then compute ₹49/challan + 18% GST (+ optional gateway fee)
+  // server-side. Court challans are rejected. The same selection reuses its order.
+  async createChallanOrder(dto: CreateChallanOrderDto) {
+    const client = this.getClient();
+    const vehicle = dto.vehicleNumber.toUpperCase().replace(/[\s-]/g, '');
+
+    // 1. Authoritative challans for this vehicle (Redis-cached scraper result).
+    let fetched: Array<Record<string, any>>;
+    try {
+      const res = await this.challansService.getPublicCached(vehicle);
+      fetched = res.challans ?? [];
+    } catch {
+      throw new BadRequestException('Could not verify challans right now. Please try again.');
+    }
+
+    // 2. Multiset of matchable ONLINE pending challans (amount|date).
+    const makeKey = (amount: any, date?: any) =>
+      `${Math.round(Number(amount) || 0)}|${String(date ?? '').trim()}`;
+    const available = new Map<string, number>();
+    for (const c of fetched) {
+      const isPaid = String(c.status ?? '').toUpperCase() === 'PAID';
+      const isCourt = String(c.challanType ?? '').toLowerCase() === 'court';
+      if (isPaid || isCourt) continue;
+      const k = makeKey(c.amountChallan, c.dateChallan);
+      available.set(k, (available.get(k) ?? 0) + 1);
+    }
+
+    // 3. Validate each selected challan — online only, must exist in the live set.
+    for (const sel of dto.challans) {
+      if (String(sel.challanType ?? '').toLowerCase() === 'court') {
+        throw new BadRequestException('Court challans cannot be paid online yet.');
+      }
+      const k = makeKey(sel.amount, sel.dateChallan);
+      if ((available.get(k) ?? 0) > 0) {
+        available.set(k, (available.get(k) ?? 0) - 1);
+        continue;
+      }
+      // Fallback: match by amount alone (date formatting can differ).
+      const amtMatch = [...available.entries()].find(
+        ([kk, n]) => n > 0 && kk.startsWith(`${Math.round(sel.amount)}|`),
+      );
+      if (!amtMatch) {
+        throw new BadRequestException('Your challan list has changed. Please refresh and try again.');
+      }
+      available.set(amtMatch[0], amtMatch[1] - 1);
+    }
+
+    // 4. Server-authoritative total.
+    const amountsPaise = dto.challans.map((c) => Math.round(c.amount * 100));
+    const pricing = computeChallanPricing(amountsPaise);
+
+    // 5. Idempotency — same vehicle + selection + total reuses an in-flight order.
+    const dedupeKey = createHash('sha256')
+      .update(`${vehicle}|${[...amountsPaise].sort((a, b) => a - b).join(',')}|${pricing.total}`)
+      .digest('hex');
+
+    const existing = await this.prisma.payment.findUnique({ where: { dedupeKey } });
+    if (
+      existing &&
+      (existing.status === 'CREATED' || existing.status === 'AUTHORIZED') &&
+      existing.amount === pricing.total &&
+      Date.now() - existing.createdAt.getTime() < 20 * 60 * 1000
+    ) {
+      this.logger.log(`Reusing in-flight challan order ${existing.razorpayOrderId} for ${vehicle}`);
+      return this.challanOrderResponse(existing.razorpayOrderId, pricing, dto);
+    }
+
+    // 6. Create the Razorpay order + persist the full breakdown.
+    let order: { id: string };
+    try {
+      order = (await client.orders.create({
+        amount: pricing.total,
+        currency: 'INR',
+        receipt: `chln_${Date.now()}`,
+        notes: { vehicle, name: dto.name, phone: dto.phone, challans: String(pricing.count) },
+      })) as any;
+    } catch (err: any) {
+      this.logger.error(`Razorpay challan order create failed: ${err?.message ?? err}`);
+      throw new InternalServerErrorException('Could not start payment. Please try again.');
+    }
+
+    try {
+      await this.prisma.payment.create({
+        data: {
+          razorpayOrderId: order.id,
+          amount: pricing.total,
+          currency: 'INR',
+          status: 'CREATED',
+          customerName: dto.name,
+          customerPhone: dto.phone,
+          customerEmail: dto.email ?? null,
+          vehicleNumber: vehicle,
+          challanCount: pricing.count,
+          challanAmount: pricing.challanAmount,
+          convenienceFee: pricing.convenienceFee,
+          gstAmount: pricing.gst,
+          gatewayFee: pricing.gatewayFee,
+          challansJson: dto.challans as unknown as Prisma.InputJsonValue,
+          dedupeKey,
+          note: `Challan settlement · ${vehicle} · ${pricing.count} challan(s)`,
+        },
+      });
+    } catch (err: any) {
+      // Concurrent request created the same dedupeKey — reuse it.
+      if (err?.code === 'P2002') {
+        const dup = await this.prisma.payment.findUnique({ where: { dedupeKey } });
+        if (dup) return this.challanOrderResponse(dup.razorpayOrderId, pricing, dto);
+      }
+      throw err;
+    }
+
+    this.logger.log(
+      `Created challan order ${order.id} for ${vehicle} — ₹${pricing.total / 100} (${pricing.count} challans)`,
+    );
+    return this.challanOrderResponse(order.id, pricing, dto);
+  }
+
+  private challanOrderResponse(orderId: string, pricing: ChallanPricing, dto: CreateChallanOrderDto) {
+    return {
+      keyId: this.keyId,
+      orderId,
+      amount: pricing.total,
+      currency: 'INR',
+      name: dto.name,
+      phone: dto.phone,
+      email: dto.email ?? null,
+      breakdown: {
+        count: pricing.count,
+        challanAmount: pricing.challanAmount,
+        convenienceFee: pricing.convenienceFee,
+        gst: pricing.gst,
+        gatewayFee: pricing.gatewayFee,
+        total: pricing.total,
+      },
+    };
+  }
+
+  // ─── Invoice (available once PAID) ───────────────────────────────────────────────
+  async getInvoice(orderId: string) {
+    const payment = await this.prisma.payment.findUnique({ where: { razorpayOrderId: orderId } });
+    if (!payment) throw new NotFoundException('Invoice not found.');
+    if (payment.status !== 'PAID') {
+      throw new BadRequestException('Invoice is available once your payment is confirmed.');
+    }
+    return {
+      invoiceNo: `CS-${payment.id.slice(-8).toUpperCase()}`,
+      date: payment.createdAt,
+      orderId: payment.razorpayOrderId,
+      paymentId: payment.razorpayPaymentId,
+      status: payment.status,
+      currency: payment.currency,
+      customer: {
+        name: payment.customerName,
+        phone: payment.customerPhone,
+        email: payment.customerEmail,
+      },
+      vehicleNumber: payment.vehicleNumber,
+      challans: payment.challansJson ?? [],
+      breakdown: {
+        count: payment.challanCount ?? 0,
+        challanAmount: payment.challanAmount ?? 0,
+        convenienceFee: payment.convenienceFee ?? 0,
+        gst: payment.gstAmount ?? 0,
+        gatewayFee: payment.gatewayFee ?? 0,
+        total: payment.amount,
+      },
     };
   }
 

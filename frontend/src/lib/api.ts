@@ -9,6 +9,39 @@ const api = axios.create({
   timeout: 30000, // 30-second timeout for all requests
 });
 
+// Attach the logged-in user's JWT to every request, when present.
+api.interceptors.request.use((config) => {
+  if (typeof window !== 'undefined') {
+    const token = localStorage.getItem('challan_token');
+    if (token) config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
+
+// ─── Auth (passwordless, no-OTP) ─────────────────────
+export const authApi = {
+  login: (phone: string, name?: string) =>
+    api.post<{
+      accessToken: string;
+      user: { id: string; phone: string; name: string | null };
+      isNewUser: boolean;
+    }>('/auth/login', { phone, name }),
+};
+
+// ─── User profile ────────────────────────────────────
+export interface UserProfile {
+  id: string;
+  name: string | null;
+  phone: string;
+  email: string | null;
+}
+
+export const usersApi = {
+  getMe: () => api.get<UserProfile>('/users/me'),
+  updateMe: (data: { name?: string; email?: string; phone?: string }) =>
+    api.put<UserProfile>('/users/me', data),
+};
+
 /**
  * A key stable across retries of the SAME submission attempt (generate once
  * before the first try, reuse it on the retry) so the backend can dedupe a
@@ -138,6 +171,15 @@ export interface CreateOrderResponse {
   email: string | null;
 }
 
+export interface ChallanOrderBreakdown {
+  count: number;
+  challanAmount: number; // paise
+  convenienceFee: number; // paise
+  gst: number; // paise
+  gatewayFee: number; // paise
+  total: number; // paise
+}
+
 export const paymentsApi = {
   createOrder: (data: {
     amount: number; // rupees
@@ -147,6 +189,20 @@ export const paymentsApi = {
     note?: string;
   }) => api.post<CreateOrderResponse>('/payments/order', data, { timeout: 25000 }),
 
+  // Server computes & validates the amount from the selected challans.
+  createChallanOrder: (data: {
+    vehicleNumber: string;
+    name: string;
+    phone: string;
+    email?: string;
+    challans: Array<{ amount: number; challanType?: string; dateChallan?: string; offence?: string }>;
+  }) =>
+    api.post<CreateOrderResponse & { breakdown: ChallanOrderBreakdown }>(
+      '/payments/challan-order',
+      data,
+      { timeout: 30000 },
+    ),
+
   verify: (data: {
     razorpayOrderId: string;
     razorpayPaymentId: string;
@@ -155,7 +211,30 @@ export const paymentsApi = {
 
   getStatus: (orderId: string) =>
     api.get<{ orderId: string; status: PaymentStatusValue; amount: number }>(`/payments/status/${orderId}`, { timeout: 20000 }),
+
+  getInvoice: (orderId: string) =>
+    api.get<InvoiceData>(`/payments/invoice/${orderId}`, { timeout: 20000 }),
 };
+
+export interface InvoiceData {
+  invoiceNo: string;
+  date: string;
+  orderId: string;
+  paymentId: string | null;
+  status: string;
+  currency: string;
+  customer: { name: string | null; phone: string | null; email: string | null };
+  vehicleNumber: string | null;
+  challans: Array<{ amount: number; challanType?: string; dateChallan?: string; offence?: string }>;
+  breakdown: {
+    count: number;
+    challanAmount: number;
+    convenienceFee: number;
+    gst: number;
+    gatewayFee: number;
+    total: number;
+  };
+}
 
 export type PaymentStatusValue =
   | 'CREATED'
