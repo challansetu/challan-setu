@@ -1,6 +1,8 @@
-import { Controller, Post, Get, Body, Query, UseGuards, HttpCode, HttpStatus, BadRequestException, InternalServerErrorException, Logger, ServiceUnavailableException } from '@nestjs/common';
+import { Controller, Post, Get, Body, Query, Req, Ip, UseGuards, HttpCode, HttpStatus, BadRequestException, InternalServerErrorException, Logger, ServiceUnavailableException } from '@nestjs/common';
 import { ApiTags, ApiBearerAuth, ApiOperation } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
+import { JwtService } from '@nestjs/jwt';
+import type { Request } from 'express';
 import { ChallansService } from './challans.service';
 import { ChallanProviderService, ScraperUnavailableError } from './provider/challan-provider.service';
 import { SearchChallanDto } from './dto/search-challan.dto';
@@ -18,15 +20,43 @@ export class ChallansController {
   constructor(
     private readonly challansService: ChallansService,
     private readonly challanProvider: ChallanProviderService,
+    private readonly jwt: JwtService,
   ) {}
+
+  /**
+   * Best-effort user id from a bearer token, WITHOUT requiring auth. Used so the
+   * per-account search quota applies on the public endpoint when the visitor is
+   * logged in. Returns null for missing/invalid tokens — never throws.
+   */
+  private optionalUserId(req: Request): string | null {
+    const header = req?.headers?.authorization;
+    if (!header || !header.startsWith('Bearer ')) return null;
+    try {
+      const payload = this.jwt.verify<{ sub?: string }>(header.slice(7));
+      return payload?.sub ?? null;
+    } catch {
+      return null;
+    }
+  }
 
   @Public()
   @Get('public')
   @Throttle({ default: { ttl: 60000, limit: 10 } })
   @ApiOperation({ summary: 'Public challan lookup by vehicle number (no auth)' })
-  async getPublicChallans(@Query('vehicle') vehicle: string) {
+  async getPublicChallans(
+    @Query('vehicle') vehicle: string,
+    @Req() req: Request,
+    @Ip() ip: string,
+  ) {
     if (!vehicle) return { challans: [] };
     const vn = vehicle.toUpperCase().replace(/[\s\-]/g, '');
+    // Daily distinct-vehicle quota (per account + per IP). Throws 429 for a new
+    // vehicle beyond the cap; already-checked vehicles still pass (served from
+    // cache). Runs before the lookup so blocked attempts don't hit the scraper.
+    await this.challansService.enforceSearchQuota(vn, {
+      userId: this.optionalUserId(req),
+      ip,
+    });
     try {
       const result = await this.challansService.getPublicCached(vn);
       return { challans: result.challans, paidCount: result.paidCount };
@@ -96,7 +126,9 @@ export class ChallansController {
   async searchChallans(
     @CurrentUser('id') userId: string,
     @Body() dto: SearchChallanDto,
+    @Ip() ip: string,
   ) {
+    await this.challansService.enforceSearchQuota(dto?.vehicleNumber, { userId, ip });
     try {
       return await this.challansService.searchChallans(userId, dto);
     } catch (e: any) {

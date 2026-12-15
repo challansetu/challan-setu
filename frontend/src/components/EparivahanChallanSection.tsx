@@ -773,15 +773,42 @@ function CheckoutOverlay({
 }
 
 export function PublicChallanSection({ vehicleNumber }: Props) {
-  const [status, setStatus] = useState<'loading' | 'done' | 'error'>('loading');
+  const [status, setStatus] = useState<'loading' | 'done' | 'error' | 'limited'>('loading');
   const [challans, setChallans] = useState<ChallanEntry[]>([]);
   const [paidCount, setPaidCount] = useState(0);
+  const [limitMessage, setLimitMessage] = useState('');
 
   useEffect(() => {
     challansApi.getPublic(vehicleNumber)
       .then(res => { setChallans(res.data.challans ?? []); setPaidCount(res.data.paidCount ?? 0); setStatus('done'); })
-      .catch(() => setStatus('error'));
+      .catch((err) => {
+        // Daily search quota reached — show a friendly limit notice, not a generic error.
+        const data = err?.response?.data;
+        if (err?.response?.status === 429 && data?.code === 'SEARCH_QUOTA_EXCEEDED') {
+          setLimitMessage(data.message || 'You have reached your daily vehicle-check limit. Please try again later.');
+          setStatus('limited');
+        } else {
+          setStatus('error');
+        }
+      });
   }, [vehicleNumber]);
+
+  if (status === 'limited') {
+    return (
+      <div className="rounded-2xl bg-white shadow-sm px-5 py-5 flex items-start gap-3">
+        <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-amber-100">
+          <span className="text-sm">⏳</span>
+        </div>
+        <div>
+          <p className="text-sm font-bold text-gray-800">Daily check limit reached</p>
+          <p className="text-[13px] text-gray-500 mt-1 leading-relaxed">{limitMessage}</p>
+          <p className="text-[13px] text-gray-500 mt-2">
+            Need to check more? Call us at <span className="font-bold text-gray-900">{SUPPORT_PHONE}</span>.
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   if (status === 'loading') {
     return (

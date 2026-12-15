@@ -1,4 +1,4 @@
-import { Injectable, Logger, NotFoundException } from '@nestjs/common';
+import { Injectable, Logger, NotFoundException, HttpException, HttpStatus } from '@nestjs/common';
 import { PrismaService } from '../config/prisma.service';
 import { RedisService } from '../config/redis.service';
 import { ChallanProviderService } from './provider/challan-provider.service';
@@ -12,6 +12,13 @@ import {
   SupportedRegionName,
 } from '../common/constants';
 import { classifyRegion } from './challan-region.util';
+
+// ─── Daily search quota (distinct vehicles per user/IP in a rolling window) ──
+// Max distinct vehicle numbers one account OR one IP can look up per window.
+// Set to 0 to disable the quota entirely.
+const SEARCH_DAILY_VEHICLE_LIMIT = parseInt(process.env.SEARCH_DAILY_VEHICLE_LIMIT || '8', 10);
+const SEARCH_QUOTA_WINDOW_SECONDS =
+  parseInt(process.env.SEARCH_QUOTA_WINDOW_HOURS || '24', 10) * 3600;
 
 // Shape stored in Redis and returned to the client
 export interface ChallanCacheEntry {
@@ -448,6 +455,77 @@ export class ChallansService {
   // caller surfaces an outage (and feed the scraper-health alerter below).
 
   private readonly publicInFlight = new Map<string, Promise<{ challans: any[]; paidCount: number }>>();
+
+  /**
+   * Daily search quota. Limits how many *distinct* vehicle numbers a single
+   * account (phone) OR a single IP may look up within a rolling window
+   * (default: 8 vehicles / 24h). Re-checking a vehicle that's already in the
+   * window is always allowed (it's one of their already-checked vehicles, and
+   * it comes from cache) — only a brand-new vehicle beyond the cap is blocked.
+   *
+   * Keyed per identifier via a Redis set of normalized vehicle numbers. The
+   * window is fixed from the first search (TTL set when the set is created).
+   * Fails OPEN: if Redis is unavailable the search is allowed, never blocked.
+   *
+   * @throws HttpException 429 with { code: 'SEARCH_QUOTA_EXCEEDED', retryAfterSeconds, resetAt }
+   */
+  async enforceSearchQuota(
+    vehicleNumber: string,
+    ids: { userId?: string | null; ip?: string | null },
+  ): Promise<void> {
+    if (SEARCH_DAILY_VEHICLE_LIMIT <= 0) return; // quota disabled
+    const vn = this.normalize(vehicleNumber);
+    if (!vn) return;
+
+    const keys: string[] = [];
+    if (ids.userId) keys.push(`search:quota:u:${ids.userId}`);
+    if (ids.ip) keys.push(`search:quota:ip:${ids.ip}`);
+    if (keys.length === 0) return; // nothing to key on
+
+    const client = this.redis.client;
+    try {
+      // Pass 1 — block BEFORE consuming any key, so a rejected attempt never
+      // half-fills one identifier's quota. Blocked if a *new* vehicle would
+      // exceed the cap on EITHER the account or the IP.
+      for (const key of keys) {
+        const isMember = await client.sismember(key, vn);
+        if (isMember) continue; // already counted → always allowed (cached view)
+        const count = await client.scard(key);
+        if (count >= SEARCH_DAILY_VEHICLE_LIMIT) {
+          const ttlMs = await client.pttl(key);
+          const retryAfterSeconds =
+            ttlMs > 0 ? Math.ceil(ttlMs / 1000) : SEARCH_QUOTA_WINDOW_SECONDS;
+          const hours = Math.max(1, Math.ceil(retryAfterSeconds / 3600));
+          throw new HttpException(
+            {
+              statusCode: HttpStatus.TOO_MANY_REQUESTS,
+              code: 'SEARCH_QUOTA_EXCEEDED',
+              message: `You've reached the limit of ${SEARCH_DAILY_VEHICLE_LIMIT} vehicle checks. You can still view the vehicles you've already checked — try a new one in about ${hours} hour${hours > 1 ? 's' : ''}.`,
+              limit: SEARCH_DAILY_VEHICLE_LIMIT,
+              retryAfterSeconds,
+              resetAt: new Date(Date.now() + retryAfterSeconds * 1000).toISOString(),
+            },
+            HttpStatus.TOO_MANY_REQUESTS,
+          );
+        }
+      }
+
+      // Pass 2 — count this new vehicle against each identifier. Set the TTL
+      // only when the set is first created, so the window is fixed from the
+      // user's first search rather than sliding on every check.
+      for (const key of keys) {
+        const added = await client.sadd(key, vn);
+        if (added === 1) {
+          const ttl = await client.pttl(key);
+          if (ttl < 0) await client.expire(key, SEARCH_QUOTA_WINDOW_SECONDS);
+        }
+      }
+    } catch (e) {
+      if (e instanceof HttpException) throw e; // the 429 — propagate
+      // Any Redis/transport error: fail open, never block a legitimate user.
+      this.logger.error(`enforceSearchQuota failed (allowing search): ${(e as Error)?.message}`);
+    }
+  }
 
   async getPublicCached(
     vehicleNumber: string,
