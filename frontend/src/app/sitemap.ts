@@ -12,12 +12,12 @@ interface BlogPost {
 
 // Site launched / last major update dates — update these when content changes
 const LAUNCH_DATE        = new Date('2026-05-11'); // site went live
-const CONTENT_DATE       = new Date('2026-05-24'); // last content update (homepage, FAQs)
+const CONTENT_DATE       = new Date('2026-12-16'); // last content update (homepage, FAQs, blog)
 const LEGAL_DATE         = new Date('2026-05-01'); // privacy / terms / refund
-const STATE_DATE         = new Date('2026-06-20'); // state e-challan pages updated
+const STATE_DATE         = new Date('2026-12-16'); // state e-challan pages updated
 const INSURANCE_DATE     = new Date('2026-06-18'); // motor-insurance landing page
-const CITY_DATE          = new Date('2026-06-20'); // NCR city pages added
-const SERVICE_DATE       = new Date('2026-06-20'); // drink-and-drive service page
+const CITY_DATE          = new Date('2026-12-16'); // NCR city pages refreshed
+const SERVICE_DATE       = new Date('2026-12-16'); // drink-and-drive + service pages refreshed
 
 // Hand-authored blog pages that live outside blog-posts.json (own route folders).
 // Keep the dates in sync with the datePublished/dateModified in each page.tsx.
@@ -58,6 +58,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: CONTENT_DATE,
       changeFrequency: 'monthly',
       priority: 1.0,
+    },
+
+    // ── Core transactional money pages ─────────────────────────────────────────
+    {
+      url: `${SITE_URL}/pay-challan-online`,
+      lastModified: CONTENT_DATE,
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/traffic-fines`,
+      lastModified: CONTENT_DATE,
+      changeFrequency: 'monthly',
+      priority: 0.8,
     },
 
     // ── Motor insurance hub + vehicle-type spokes (high-priority money pages) ──

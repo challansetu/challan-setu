@@ -197,16 +197,24 @@ const STATE_META: Record<string, { capital: string; majorCities: string[]; local
 //
 // Titles stay under ~60 chars *including* the "| ChallanSetu" the root layout
 // appends, so Google renders them whole instead of truncating mid-phrase.
-const STATE_PAGE_MODIFIED_ISO = '2026-06-20'; // keep in sync with STATE_DATE in sitemap.ts
+const STATE_PAGE_MODIFIED_ISO = '2026-12-16'; // keep in sync with STATE_DATE in sitemap.ts
 
 function stateSeo(slug: string, state: { name: string; rtoCode: string }) {
   const meta = STATE_META[slug];
-  const cityList = meta?.majorCities?.slice(0, 3).join(', ') || state.name;
+  const cities = meta?.majorCities?.slice(0, 3) ?? [];
+  const cityList = cities.join(', ');
+  // Only weave the city list into the description when we actually have cities —
+  // otherwise it produced redundant copy like "…free — Uttar Pradesh.".
+  const description = cities.length
+    ? `Check pending e-challans in ${state.name} (${state.rtoCode}) free — covering ${cityList}. Settle legally and hassle-free via Lok Adalat and lawyer support, no court visit required.`
+    : `Check pending e-challans and traffic fines in ${state.name} (${state.rtoCode}) for free. Settle legally and hassle-free via Lok Adalat and lawyer support — no court visit required.`;
   return {
     meta,
-    cityList,
-    title: `${state.name} E-Challan Check & Settlement`,
-    description: `Check pending e-challans in ${state.name} (${state.rtoCode}) free — ${cityList}. Settle legally and hassle-free via Lok Adalat and lawyer support, no court visit required.`,
+    // Fall back to the state name only where the body still needs a label.
+    cityList: cityList || state.name,
+    // rtoCode makes each title genuinely distinct (not just the state name).
+    title: `${state.name} E-Challan Check (${state.rtoCode}) & Settlement`,
+    description,
   };
 }
 

@@ -5,11 +5,11 @@ import siteData from '@/data/site.json';
 
 const FOOTER_LINKS = {
   services: [
-    { label: 'Pay Challan', href: '/' },
-    { label: 'How It Works', href: '/how-it-works' },
-    { label: 'Service Area', href: '/service-area' },
-    { label: 'All Cities', href: '/cities' },
+    { label: 'Pay Challan Online', href: '/pay-challan-online' },
     { label: 'Check E-Challan by State', href: '/e-challan' },
+    { label: 'Challan Settlement', href: '/challan-settlement' },
+    { label: 'Traffic Fines List', href: '/traffic-fines' },
+    { label: 'How It Works', href: '/how-it-works' },
   ],
   cities: [
     { label: 'Delhi', href: '/delhi/challan-settlement' },
@@ -17,11 +17,21 @@ const FOOTER_LINKS = {
     { label: 'Gurgaon', href: '/gurgaon/challan-settlement' },
     { label: 'Ghaziabad', href: '/ghaziabad/challan-settlement' },
     { label: 'Faridabad', href: '/faridabad/challan-settlement' },
+    { label: 'All Cities', href: '/cities' },
   ],
-  support: [
+  insurance: [
+    { label: 'Motor Insurance', href: '/motor-insurance' },
+    { label: 'Car Insurance', href: '/car-insurance' },
+    { label: 'Bike Insurance', href: '/bike-insurance' },
+    { label: 'Commercial Vehicle', href: '/commercial-vehicle-insurance' },
+  ],
+  resources: [
+    { label: 'Blog & Guides', href: '/blog' },
+    { label: 'Drink & Drive', href: '/drink-and-drive' },
+    { label: 'Recover Stolen Vehicle', href: '/recover-stolen-vehicle' },
+    { label: 'Service Area', href: '/service-area' },
     { label: 'FAQ', href: '/faq' },
     { label: 'About Us', href: '/about' },
-    { label: 'Contact', href: '/about#contact' },
   ],
   legal: [
     { label: 'Privacy Policy', href: '/privacy-policy' },
@@ -35,9 +45,9 @@ export function Footer() {
     <footer className="bg-gray-950 text-gray-400">
       {/* Main footer */}
       <div className="container-app py-12 sm:py-16">
-        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-10">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-8 lg:gap-10">
           {/* Brand column */}
-          <div className="col-span-2 sm:col-span-2 lg:col-span-2">
+          <div className="col-span-2 sm:col-span-3 lg:col-span-2">
             <Link href="/" className="flex items-center mb-4 w-fit">
               <Logo scheme="light" height={42} />
             </Link>
@@ -92,11 +102,11 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Support + Legal */}
+          {/* Insurance */}
           <div>
-            <h3 className="text-white text-sm font-semibold mb-4 tracking-wide uppercase text-xs">Support</h3>
-            <ul className="space-y-2.5 mb-6">
-              {FOOTER_LINKS.support.map((link) => (
+            <h3 className="text-white text-sm font-semibold mb-4 tracking-wide uppercase text-xs">Insurance</h3>
+            <ul className="space-y-2.5">
+              {FOOTER_LINKS.insurance.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
@@ -107,9 +117,13 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-            <h3 className="text-white text-sm font-semibold mb-4 tracking-wide uppercase text-xs">Legal</h3>
+          </div>
+
+          {/* Resources */}
+          <div>
+            <h3 className="text-white text-sm font-semibold mb-4 tracking-wide uppercase text-xs">Resources</h3>
             <ul className="space-y-2.5">
-              {FOOTER_LINKS.legal.map((link) => (
+              {FOOTER_LINKS.resources.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
@@ -127,9 +141,18 @@ export function Footer() {
       {/* Bottom bar */}
       <div className="border-t border-gray-800/60">
         <div className="container-app py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-gray-600">
-            &copy; {new Date().getFullYear()} {siteData.footer.copyright}. All rights reserved.
-          </p>
+          <div className="flex flex-col sm:flex-row sm:items-center gap-x-4 gap-y-2">
+            <p className="text-xs text-gray-600">
+              &copy; {new Date().getFullYear()} {siteData.footer.copyright}. All rights reserved.
+            </p>
+            <nav className="flex items-center gap-4">
+              {FOOTER_LINKS.legal.map((link) => (
+                <Link key={link.href} href={link.href} className="text-xs text-gray-600 hover:text-gray-400 transition-colors">
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+          </div>
           <div className="flex items-center gap-5">
             <div className="flex items-center gap-1.5 text-xs text-gray-600">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />

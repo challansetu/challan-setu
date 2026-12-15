@@ -8,12 +8,12 @@ import { SITE_URL } from '@/lib/site-url';
 import { STATES } from '@/data/e-challan-states';
 
 export const metadata: Metadata = {
-  title: { absolute: 'E-Challan Check by State — All 34 States & UTs | ChallanSetu' },
+  title: { absolute: 'E-Challan Check by State — All 35 States & UTs | ChallanSetu' },
   description:
     'Check pending e-challans and traffic fines by state anywhere in India. Select your state for challan status, fine amounts, and Lok Adalat settlement support.',
   alternates: { canonical: '/e-challan' },
   openGraph: {
-    title: 'E-Challan Check by State — All 34 States & UTs | ChallanSetu',
+    title: 'E-Challan Check by State — All 35 States & UTs | ChallanSetu',
     description:
       'Check pending e-challans and traffic fines by state anywhere in India. Select your state for challan status, fine amounts, and Lok Adalat settlement support.',
     url: `${SITE_URL}/e-challan`,

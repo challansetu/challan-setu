@@ -16,8 +16,19 @@ import { SITE_URL } from '@/lib/site-url';
 const BRAND_DARK = '#1c1c24';
 const BRAND_YELLOW = '#f5c842';
 
+// The 5 NCR cities have richer dedicated pages at /{city}/challan-settlement, and
+// their /pay-vehicle-challan-in-{city} URLs 301-redirect there (see next.config.js).
+// Generating them here too created duplicate pages whose canonical pointed at a
+// redirecting URL ("Duplicate, Google chose a different canonical"). Serve only
+// the cities that have no dedicated page (currently just Chandigarh).
+const REDIRECTED_NCR_SLUGS = new Set(['delhi', 'gurgaon', 'noida', 'ghaziabad', 'faridabad']);
+
+export const dynamicParams = false; // anything not returned below 404s instead of rendering a dupe
+
 export function generateStaticParams() {
-  return getAllCitySlugs().map((city) => ({ city }));
+  return getAllCitySlugs()
+    .filter((city) => !REDIRECTED_NCR_SLUGS.has(city))
+    .map((city) => ({ city }));
 }
 
 export async function generateMetadata({ params }: { params: { city: string } }): Promise<Metadata> {

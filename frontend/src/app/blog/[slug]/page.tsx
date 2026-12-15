@@ -286,11 +286,11 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
                 dangerouslySetInnerHTML={{ __html: post.ctaHtml }}
               />
               <Link
-                href="/"
+                href="/pay-challan-online"
                 className="inline-flex items-center gap-2 font-bold text-sm px-6 py-3 rounded-xl transition-all hover:-translate-y-0.5"
                 style={{ background: '#f5c842', color: '#1c1c24' }}
               >
-                Check Eligibility Free <ArrowRight className="w-4 h-4" />
+                Check &amp; Pay Your Challan <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
 
