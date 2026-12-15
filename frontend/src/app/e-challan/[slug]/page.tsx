@@ -22,7 +22,7 @@ const STATE_META: Record<string, { capital: string; majorCities: string[]; local
   'maharashtra': {
     capital: 'Mumbai',
     majorCities: ['Mumbai', 'Pune', 'Nagpur', 'Thane', 'Nashik'],
-    localContent: 'Maharashtra issues challans through the Maha Traffic app and CCTV-based enforcement across Mumbai, Pune, and Nagpur. High-enforcement corridors include the Mumbai-Pune Expressway (NH-48), Western Express Highway, and Eastern Express Highway. Mumbai Traffic Police runs frequent helmet and seat belt drives in Andheri, Borivali, and Thane. Pune\'s Hinjawadi IT corridor sees high speeding violations. Nagpur has strict enforcement near Ambazari and Wardha Road. Maharashtra Lok Adalat settlements are handled through district courts in Mumbai (Esplanade Court), Pune (Shivajinagar Court), and Nagpur. First-time offenders typically get 30-50% reduction through Lok Adalat.',
+    localContent: 'Maharashtra issues challans through the Maha Traffic app and CCTV-based enforcement across Mumbai, Pune, and Nagpur. High-enforcement corridors include the Mumbai-Pune Expressway (NH-48), Western Express Highway, and Eastern Express Highway. Mumbai Traffic Police runs frequent helmet and seat belt drives in Andheri, Borivali, and Thane. Pune\'s Hinjawadi IT corridor sees high speeding violations. Nagpur has strict enforcement near Ambazari and Wardha Road. Maharashtra Lok Adalat settlements are handled through district courts in Mumbai (Esplanade Court), Pune (Shivajinagar Court), and Nagpur. First-time offenders can often settle eligible challans legally and hassle-free through Lok Adalat.',
   },
   'uttar-pradesh': {
     capital: 'Lucknow',
@@ -206,7 +206,7 @@ function stateSeo(slug: string, state: { name: string; rtoCode: string }) {
     meta,
     cityList,
     title: `${state.name} E-Challan Check & Settlement`,
-    description: `Check pending e-challans in ${state.name} (${state.rtoCode}) free — ${cityList}. Settle via Lok Adalat and save up to 50%, no court visit.`,
+    description: `Check pending e-challans in ${state.name} (${state.rtoCode}) free — ${cityList}. Settle legally and hassle-free via Lok Adalat and lawyer support, no court visit required.`,
   };
 }
 
@@ -274,12 +274,12 @@ export default async function StatePage({ params }: Props) {
       a: `Enter your ${state.rtoCode}-registered vehicle number on ChallanSetu. We instantly fetch all pending challans linked to your vehicle and show you the offence details, fine amounts, and available options.`,
     },
     {
-      q: `Can I get a discount on my ${state.name} traffic challan?`,
-      a: `Yes. Through the Lok Adalat process, eligible challans in ${state.name} can be settled at a reduced amount — often 30–50% less than the original fine. ChallanSetu checks your eligibility and handles the entire process legally.`,
+      q: `Can I settle my ${state.name} traffic challan legally?`,
+      a: `Yes. Through the Lok Adalat process, eligible challans in ${state.name} can be settled legally and hassle-free. ChallanSetu checks your eligibility and handles the entire process with expert lawyer support.`,
     },
     {
       q: `How to pay e-challan online in ${state.name}?`,
-      a: `You can pay ${state.name} e-challans online via the official ${state.authority} portal or through Parivahan (echallan.parivahan.gov.in). However, before paying the full amount, check if you're eligible for Lok Adalat settlement — you could save 30–50% legally.`,
+      a: `You can pay ${state.name} e-challans online via the official ${state.authority} portal or through Parivahan (echallan.parivahan.gov.in). However, before paying, check if you're eligible for Lok Adalat settlement — a legal, hassle-free way to resolve your challan with no court visit required.`,
     },
     {
       q: `What is the fine for not wearing a helmet in ${state.name}?`,
@@ -311,7 +311,7 @@ export default async function StatePage({ params }: Props) {
     },
     {
       q: `Is it safe to settle a challan through ChallanSetu?`,
-      a: `Yes. ChallanSetu uses the official Lok Adalat process — a Government of India legal mechanism — to settle traffic challans at a reduced amount. The process is 100% legal and transparent.`,
+      a: `Yes. ChallanSetu uses the official Lok Adalat process — a Government of India legal mechanism — to settle traffic challans legally and hassle-free. The process is 100% legal and transparent.`,
     },
     {
       q: `How long does challan settlement take in ${state.name}?`,
@@ -343,7 +343,7 @@ export default async function StatePage({ params }: Props) {
         steps: [
           { name: 'Enter Vehicle Number', text: `Enter your ${state.rtoCode}-registered vehicle number in the form above.` },
           { name: 'View Pending Challans', text: 'We fetch all pending challans linked to your vehicle, offence details, and fine amounts.' },
-          { name: 'Check Lok Adalat Eligibility', text: `We check if your ${state.name} challan qualifies for Lok Adalat settlement (30–50% discount).` },
+          { name: 'Check Lok Adalat Eligibility', text: `We check if your ${state.name} challan qualifies for legal Lok Adalat settlement.` },
           { name: 'Get Expert Guidance', text: 'Our team guides you through the full legal settlement process — no court visit required.' },
         ],
       })} />
@@ -436,7 +436,7 @@ export default async function StatePage({ params }: Props) {
                   {[
                     `Enter your ${state.rtoCode}-registered vehicle number in the form above.`,
                     'We fetch all pending challans linked to your vehicle, offence details, fine amounts, and due dates.',
-                    `Review your challans and check if you're eligible for a discount via Lok Adalat.`,
+                    `Review your challans and check if you're eligible for legal settlement via Lok Adalat.`,
                     'Our team guides you through the full settlement process, legally and hassle-free.',
                   ].map((step, i) => (
                     <div key={i} className="flex gap-4 items-start">
@@ -531,7 +531,7 @@ export default async function StatePage({ params }: Props) {
               <div className="container-app max-w-4xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div>
                   <p className="font-bold text-gray-900">Is your vehicle insurance still valid?</p>
-                  <p className="text-sm text-gray-600 mt-1">Check motor insurance status free via VAHAN. Renew online & save up to 85%.</p>
+                  <p className="text-sm text-gray-600 mt-1">Check motor insurance status free via VAHAN. Compare and renew online quickly.</p>
                 </div>
                 <Link
                   href="/motor-insurance"
@@ -576,7 +576,7 @@ export default async function StatePage({ params }: Props) {
                   Official {state.name} E-Challan Portal
                 </h2>
                 <p className="text-gray-600 text-sm mb-4">
-                  You can also check and pay challans directly on the official government portal. ChallanSetu helps you understand your options and settle eligible challans at a reduced amount.
+                  You can also check and pay challans directly on the official government portal. ChallanSetu helps you understand your options and settle eligible challans legally and hassle-free.
                 </p>
                 <a
                   href={state.portalUrl}

@@ -58,8 +58,8 @@
       "label": "Challans Cleared"
     },
     {
-      "num": "50%",
-      "label": "Savings possible"
+      "num": "4 hr",
+      "label": "Avg Response"
     },
     {
       "num": "5",
@@ -94,7 +94,7 @@
       },
       {
         "title": "Personalised Lawyer",
-        "desc": "A dedicated legal expert is assigned to your case, ensuring your challans are settled smoothly at the lowest cost.",
+        "desc": "A dedicated legal expert is assigned to your case, ensuring your challans are settled smoothly and hassle-free.",
         "iconBg": "bg-blue-50",
         "iconColor": "text-blue-600"
       },

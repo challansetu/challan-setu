@@ -1,20 +1,20 @@
 export const HOMEPAGE_FAQ_TITLE = 'Traffic Challan Assistance & Settlement FAQs';
 
 export const HOMEPAGE_FAQ_SUBTITLE =
-  'Answers to common questions about challan assistance, discount eligibility, court challan settlement, and Delhi NCR challan support.';
+  'Answers to common questions about challan assistance, eligibility, court challan settlement, and Delhi NCR challan support.';
 
 export const HOMEPAGE_FAQS = [
   {
     q: 'How can I get challan assistance for my vehicle?',
-    a: 'Submit your vehicle number on ChallanSetu to start a challan assistance request. Our team then reviews your challan details and shares the best available discount or settlement option.',
+    a: 'Submit your vehicle number on ChallanSetu to start a challan assistance request. Our team then reviews your challan details and shares the best available settlement option.',
   },
   {
-    q: 'Can I get a discount on my traffic challan?',
-    a: 'In some cases, traffic challans may be eligible for reduced settlement through legal support, court process, or Lok Adalat-related resolution. Eligibility depends on your challan type, location, offence, and current status.',
+    q: 'How does ChallanSetu help settle my traffic challan?',
+    a: 'Eligible traffic challans may be settled through legal support, court process, or Lok Adalat-related resolution. The right option depends on your challan type, location, offence, and current status.',
   },
   {
-    q: 'Does ChallanSetu offer up to 50% off on challans?',
-    a: 'Yes, eligible challans may get settlement support with savings of up to 50%. The final payable amount depends on the challan category, city, court status, and verification result.',
+    q: 'Can ChallanSetu settle my challan legally?',
+    a: 'Yes. Eligible challans can be settled legally through Lok Adalat and lawyer support. The final payable amount depends on the challan category, city, court status, and verification result.',
   },
   {
     q: 'Do I need to pay anything before checking eligibility?',
@@ -57,8 +57,8 @@ export const HOMEPAGE_FAQS = [
     a: 'Yes, if multiple challans are eligible, they can be reviewed together and a combined payment option may be shared.',
   },
   {
-    q: 'What if my challan is not eligible for discount?',
-    a: 'If your challan is not eligible for discount or settlement support, you will be informed about the available option. Not every challan qualifies for reduced settlement.',
+    q: 'What if my challan is not eligible for settlement?',
+    a: 'If your challan is not eligible for settlement support, you will be informed about the available option. Not every challan qualifies for legal settlement.',
   },
   {
     q: 'Is ChallanSetu a government website?',

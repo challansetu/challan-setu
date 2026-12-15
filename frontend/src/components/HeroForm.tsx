@@ -3,7 +3,7 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { Button } from '@/components/ui/Button';
-import { Calculator, ArrowRight, X, ChevronRight, Car } from 'lucide-react';
+import { ArrowRight, X, ChevronRight, Car } from 'lucide-react';
 import { LeadCaptureModal } from '@/components/LeadCaptureModal';
 import {
   VEHICLE_NUMBER_REGEX,
@@ -95,7 +95,6 @@ export function HeroForm({
   source = 'homepage',
   city,
   formId = 'hero-lead-form',
-  showCalculatorLink = true,
   buttonLabel,
 }: HeroFormProps) {
   const [vehicleNumber, setVehicleNumber] = useState('');
@@ -211,24 +210,6 @@ export function HeroForm({
           </Button>
         </div>
 
-        {showCalculatorLink && (
-          <a
-            href="#savings-calculator"
-            className="group flex items-center justify-between gap-3 mt-3 mb-8 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 hover:border-white/20 transition-all duration-200"
-          >
-            <div className="flex items-center gap-2.5">
-              <Calculator className="w-6 h-6 text-amber-300 flex-shrink-0" />
-              <div className="text-left">
-                <p className="text-xs font-bold text-white leading-none">Start for free</p>
-                <p className="text-[11px] text-amber-300/80 mt-0.5">Check your discount eligibility</p>
-              </div>
-            </div>
-            <div className="flex items-center gap-1.5 flex-shrink-0">
-              <span className="text-[11px] font-black text-amber-300">Up to 50% Off</span>
-              <span className="text-white/40 group-hover:text-white/70 group-hover:translate-x-0.5 transition-all duration-200">→</span>
-            </div>
-          </a>
-        )}
       </form>
 
       {/* ── Search overlay: full-screen on mobile, centred modal on desktop ── */}

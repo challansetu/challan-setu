@@ -10,12 +10,12 @@ import { SITE_URL } from '@/lib/site-url';
 export const metadata: Metadata = {
   title: { absolute: 'Traffic Challan Help & Guides | ChallanSetu Blog' },
   description:
-    'Practical guides on challan discount, Lok Adalat settlement, court challans, and how to legally pay less on traffic fines in Delhi NCR.',
+    'Practical guides on challan settlement, Lok Adalat, court challans, and how to settle traffic fines legally and hassle-free in Delhi NCR.',
   alternates: { canonical: '/blog' },
   openGraph: {
     title: 'Traffic Challan Help & Guides | ChallanSetu Blog',
     description:
-      'Practical guides on challan discount, Lok Adalat settlement, and legally paying less on traffic fines in Delhi NCR.',
+      'Practical guides on challan settlement, Lok Adalat, and settling traffic fines legally in Delhi NCR.',
     url: `${SITE_URL}/blog`,
   },
 };
@@ -80,7 +80,7 @@ export default function BlogIndexPage() {
               Traffic Challan Help &amp; Guides
             </h1>
             <p className="text-white/70 text-base sm:text-lg max-w-xl mx-auto">
-              Practical guides on challan discount, Lok Adalat settlement, and how to legally pay less on traffic fines in Delhi NCR.
+              Practical guides on challan settlement, Lok Adalat, and how to settle traffic fines legally in Delhi NCR.
             </p>
           </div>
         </section>
@@ -139,7 +139,7 @@ export default function BlogIndexPage() {
         <section className="py-12 bg-white border-t border-gray-100">
           <div className="container-app text-center">
             <p className="text-gray-500 text-sm mb-4">
-              Ready to check if your challan qualifies for a discount?
+              Ready to check if your challan qualifies for settlement?
             </p>
             <Link
               href="/"

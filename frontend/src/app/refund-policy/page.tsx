@@ -109,7 +109,7 @@ export default function RefundPolicyPage() {
                 <h2 className="text-lg font-bold text-gray-900 mb-2">Important Notes</h2>
                 <ul className="list-disc pl-5 space-y-1.5">
                   <li>Once a challan has been successfully paid to the government authority, it cannot be reversed or refunded - the payment is final.</li>
-                  <li>If a refund is issued, it is based on the amount you actually paid after any discount or savings adjustment applied to your case.</li>
+                  <li>If a refund is issued, it is based on the amount you actually paid for the legal challan settlement assistance provided for your case.</li>
                   <li>Razorpay may take additional time to process the refund depending on your bank or payment method.</li>
                 </ul>
               </section>

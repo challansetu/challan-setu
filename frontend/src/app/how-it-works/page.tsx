@@ -16,12 +16,12 @@ import {
 export const metadata: Metadata = {
   title: { absolute: 'How Lok Adalat Challan Settlement Works | ChallanSetu' },
   description:
-    'See how ChallanSetu settles your challan in 3 steps via Lok Adalat. No court visits, no stress — just a legal fine reduction up to 50%.',
+    'See how ChallanSetu settles your challan in 3 steps via Lok Adalat and lawyer support. Legal, fast, and transparent — no court visit required.',
   alternates: { canonical: '/how-it-works' },
   openGraph: {
     title: 'How Lok Adalat Challan Settlement Works | ChallanSetu',
     description:
-      'See how ChallanSetu settles your challan in 3 steps via Lok Adalat. No court visits, no stress — just a legal fine reduction up to 50%.',
+      'See how ChallanSetu settles your challan in 3 steps via Lok Adalat and lawyer support. Legal, fast, and transparent — no court visit required.',
   },
 };
 
@@ -34,7 +34,7 @@ const STEPS = [
     icon: Search,
     title: 'Enter Your Vehicle Number',
     description:
-      'Type your vehicle registration number (e.g. DL7SBY5194) to begin a challan discount eligibility request.',
+      'Type your vehicle registration number (e.g. DL7SBY5194) to begin a challan settlement eligibility request.',
     detail: 'No login required to start.',
   },
   {
@@ -120,7 +120,7 @@ export default function HowItWorksPage() {
         data={serviceSchema({
           name: 'Traffic Challan Eligibility & Settlement Support',
           description:
-            'Submit your vehicle number to check traffic challan discount eligibility and get settlement support for eligible cases in Delhi NCR.',
+            'Submit your vehicle number to check traffic challan settlement eligibility and get legal settlement support for eligible cases in Delhi NCR.',
           url: '/how-it-works',
         })}
       />
@@ -128,7 +128,7 @@ export default function HowItWorksPage() {
         data={howToSchema({
           name: 'How to Settle Your Traffic Challan via Lok Adalat with ChallanSetu',
           description:
-            'A 3-step guide to getting your traffic challan discount eligibility checked and settled through ChallanSetu in Delhi NCR.',
+            'A 3-step guide to getting your traffic challan settlement eligibility checked and settled legally through ChallanSetu in Delhi NCR.',
           steps: STEPS.map((s) => ({ name: s.title, text: s.description })),
         })}
       />

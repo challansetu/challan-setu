@@ -45,7 +45,7 @@ export const DRINK_DRIVE_SETTLEMENT_ROWS = [
   { option: 'Lok Adalat settlement', cost: '~₹2,000-5,000', timeline: '4-8 weeks', bestFor: 'First offence, no accident, want it over fast & cheap' },
   { option: 'Court compromise / plea', cost: '~₹3,000-8,000', timeline: '3-6 months', bestFor: 'Case already in court, aiming for fine-only outcome' },
   { option: 'Legal defence (contest)', cost: '₹10,000-30,000+', timeline: '6-18 months', bestFor: 'Faulty breathalyzer / procedure, wrongful charge, high stakes' },
-  { option: 'Pay full court fine', cost: 'Up to ₹10,000-15,000', timeline: '1-3 hearings', bestFor: 'Simplest, but no fine reduction & full conviction recorded' },
+  { option: 'Pay full court fine', cost: 'Up to ₹10,000-15,000', timeline: '1-3 hearings', bestFor: 'Simplest, but full penalty paid & conviction recorded' },
 ];
 
 export const DRINK_DRIVE_PROCESS_STEPS = [

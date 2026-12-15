@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'About ChallanSetu - Our Mission',
     description:
-      'Learn about ChallanSetu - India\'s simplest platform to get challan assistance and settlement support, with savings up to 50% on eligible challans.',
+      'Learn about ChallanSetu - India\'s simplest platform to check and settle traffic challans legally and hassle-free, with expert-assisted settlement via Lok Adalat and lawyer support.',
   },
 };
 
@@ -25,7 +25,7 @@ const VALUES = [
     icon: Shield,
     title: 'Transparency First',
     description:
-      'No hidden fees. No surprise charges. You see your challan amount, the exact discount, and the final amount you pay - before you tap Pay.',
+      'No hidden fees. No surprise charges. You see your challan details and exactly what to expect - transparently, before you proceed.',
   },
   {
     icon: Zap,
@@ -43,7 +43,7 @@ const VALUES = [
     icon: HeartHandshake,
     title: 'User-Side Always',
     description:
-      'We work to unlock the best available discount option for each case. Savings can go up to 50%, because we believe the existing challan process should feel fairer and more useful to drivers.',
+      'We work to find the best available legal settlement path for each case through Lok Adalat and lawyer support, because we believe the existing challan process should feel fairer and more useful to drivers.',
   },
 ];
 
@@ -89,7 +89,7 @@ export default function AboutPage() {
                 We currently serve <strong>Delhi, Noida, Gurgaon, and Ghaziabad</strong> - the four major urban centres of Delhi NCR. Our team reviews challan details, guides you through the settlement process, and you can pay securely online — so you never have to visit a court or police station.
               </p>
               <p className="text-gray-600 leading-relaxed">
-                We work to unlock <strong>savings up to 50%</strong> depending on the challan details and route available. This is not a government scheme - it is part of how we make the process more valuable for the people who trust our platform.
+                We work to find the <strong>best available legal settlement path</strong> depending on the challan details and route available. This is not a government scheme - it is part of how we make the process more valuable for the people who trust our platform.
               </p>
             </div>
           </div>

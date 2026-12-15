@@ -30,7 +30,7 @@ export function WallOfDrivers() {
           Responsible Road Heroes 🇮🇳
         </h2>
         <p className="text-gray-400 text-base sm:text-lg max-w-md mx-auto">
-          Real drivers. Real savings. Safer roads.
+          Real drivers. Hassle-free challan settlement. Safer roads.
         </p>
       </div>
 

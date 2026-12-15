@@ -3,9 +3,32 @@ import Link from 'next/link';
 import { ArrowRight, AlertTriangle, Shield, Scale } from 'lucide-react';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
-import { JsonLd, breadcrumbSchema } from '@/components/seo/JsonLd';
+import { JsonLd, breadcrumbSchema, faqSchema } from '@/components/seo/JsonLd';
 import { HeroForm } from '@/components/HeroForm';
 import { SITE_URL } from '@/lib/site-url';
+
+const FAQS = [
+  {
+    q: 'Can I reduce my drink-and-drive fine?',
+    a: 'Yes, through legal defense in court or Lok Adalat settlement. Reductions depend on case facts, blood alcohol level, and available evidence. An expert can guide the best strategy for your situation.',
+  },
+  {
+    q: 'How can I recover my license after suspension?',
+    a: 'After the suspension period ends, you can apply for license renewal. Some cases allow early suspension reduction through court petition. The process requires proper documentation and timing.',
+  },
+  {
+    q: 'Is Lok Adalat possible for all drink-and-drive cases?',
+    a: 'Not all cases qualify. Lok Adalat eligibility depends on case type, court status, and jurisdiction. An expert review can determine if your case qualifies.',
+  },
+  {
+    q: 'Can I avoid imprisonment for first-time offense?',
+    a: 'Imprisonment is not mandatory for first offense but is possible. With proper legal defense, character evidence, and circumstances, courts may waive or reduce jail time.',
+  },
+  {
+    q: 'What happens if this is my second drink-and-drive case?',
+    a: 'Penalties are much harsher: ₹50K-₹2L fine and up to 2 years imprisonment. Legal defense becomes extremely important. Expert guidance is critical to minimize consequences.',
+  },
+];
 
 const BRAND_DARK = '#1c1c24';
 const BRAND_YELLOW = '#f5c842';
@@ -48,6 +71,10 @@ export default function DrinkAndDriveBlog() {
       name: 'ChallanSetu',
       logo: `${SITE_URL}/challan-logo.svg`,
     },
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': `${SITE_URL}/blog/drink-and-drive-challan-settlement`,
+    },
   };
 
   return (
@@ -60,6 +87,7 @@ export default function DrinkAndDriveBlog() {
         ])}
       />
       <JsonLd data={articleSchema} />
+      <JsonLd data={faqSchema(FAQS)} />
       <Navbar />
 
       <main className="flex-1 bg-surface-50">
@@ -220,28 +248,7 @@ export default function DrinkAndDriveBlog() {
             <section className="mb-12">
               <h2 className="text-2xl font-bold text-gray-900 mb-6">Frequently Asked Questions</h2>
               <div className="space-y-3">
-                {[
-                  {
-                    q: 'Can I reduce my drink-and-drive fine?',
-                    a: 'Yes, through legal defense in court or Lok Adalat settlement. Reductions depend on case facts, blood alcohol level, and available evidence. An expert can guide the best strategy for your situation.',
-                  },
-                  {
-                    q: 'How can I recover my license after suspension?',
-                    a: 'After the suspension period ends, you can apply for license renewal. Some cases allow early suspension reduction through court petition. The process requires proper documentation and timing.',
-                  },
-                  {
-                    q: 'Is Lok Adalat possible for all drink-and-drive cases?',
-                    a: 'Not all cases qualify. Lok Adalat eligibility depends on case type, court status, and jurisdiction. An expert review can determine if your case qualifies.',
-                  },
-                  {
-                    q: 'Can I avoid imprisonment for first-time offense?',
-                    a: 'Imprisonment is not mandatory for first offense but is possible. With proper legal defense, character evidence, and circumstances, courts may waive or reduce jail time.',
-                  },
-                  {
-                    q: 'What happens if this is my second drink-and-drive case?',
-                    a: 'Penalties are much harsher: ₹50K-₹2L fine and up to 2 years imprisonment. Legal defense becomes extremely important. Expert guidance is critical to minimize consequences.',
-                  },
-                ].map((faq, i) => (
+                {FAQS.map((faq, i) => (
                   <details key={i} className="group bg-surface-50 rounded-xl border border-gray-100 overflow-hidden">
                     <summary className="flex items-center justify-between cursor-pointer px-5 py-4 text-sm font-semibold text-gray-900 hover:bg-gray-50 transition-colors list-none">
                       <span>{faq.q}</span>

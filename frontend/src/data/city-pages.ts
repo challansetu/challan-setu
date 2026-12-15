@@ -73,11 +73,11 @@ function buildCityFaqs(cityLabel: string): CityFAQ[] {
   return [
     {
       q: `How can I get challan assistance in ${cityLabel}?`,
-      a: `Submit your vehicle number on ChallanSetu to start a challan assistance request for ${cityLabel}. Our team reviews your challan details and helps you find the best available settlement or discount option.`,
+      a: `Submit your vehicle number on ChallanSetu to start a challan assistance request for ${cityLabel}. Our team reviews your challan details and helps you understand the available legal settlement option for your case.`,
     },
     {
-      q: `Can I get a discount on my ${cityLabel} traffic challan?`,
-      a: `Eligible challans in ${cityLabel} may qualify for settlement support with savings of up to 50%. Final eligibility depends on challan type, offence, location, and current case status.`,
+      q: `Can ChallanSetu help settle my ${cityLabel} traffic challan?`,
+      a: `Eligible challans in ${cityLabel} may qualify for legal settlement support via Lok Adalat or lawyer assistance. Final eligibility depends on challan type, offence, location, and current case status.`,
     },
     {
       q: `Does ChallanSetu support court challans in ${cityLabel}?`,
@@ -138,7 +138,7 @@ function createCityPage(config: {
     canonicalPath: `/pay-vehicle-challan-in-${config.slug}`,
     supportBadges: [
       'No payment required to start',
-      'Up to 50% off on eligible challans',
+      'Legal settlement via Lok Adalat / lawyer support',
       'No OTP, UPI PIN, or bank details',
     ],
     aboutHeading: `${config.cityName} Challan Support`,
@@ -180,14 +180,14 @@ const CITIES: CityPageData[] = [
     vehiclePrefix: 'DL',
     authority: 'Delhi Traffic Police',
     exampleVehicle: 'DL7SBY5194',
-    metaTitle: 'Traffic Challan Discount in Delhi | ChallanSetu',
+    metaTitle: 'Traffic Challan Settlement in Delhi | ChallanSetu',
     metaDescription:
-      'Get a legal challan discount in Delhi through Lok Adalat. Our lawyers handle everything — you just pay less. Book a free call today.',
-    h1: 'Get a Legal Traffic Challan Discount in Delhi',
+      'Check & settle your traffic challan in Delhi legally through Lok Adalat and lawyer support. No court visit required. Book a free call today.',
+    h1: 'Traffic Challan Settlement in Delhi',
     heroSubheading:
-      'Enter your vehicle number to check discount eligibility before paying your Delhi challan.',
+      'Enter your vehicle number to check your pending Delhi challans before you proceed.',
     aboutParagraphs: [
-      'ChallanSetu helps Delhi vehicle owners start a challan discount eligibility check before making payment. This is useful for pending e-challans, traffic challans, and settlement support cases that need a clearer next step.',
+      'ChallanSetu helps Delhi vehicle owners check their pending challans before they proceed. This is useful for pending e-challans, traffic challans, and settlement support cases that need a clearer next step.',
       'Delhi challans can involve common issues such as overspeeding, red light jumping, helmet violations, seatbelt violations, mobile use while driving, and camera-based notices. Checking the details early helps avoid delay and confusion.',
       'If your challan is linked to a court process or needs additional review, ChallanSetu can help you understand the available settlement support path before you pay.',
     ],
@@ -223,12 +223,12 @@ const CITIES: CityPageData[] = [
     exampleVehicle: 'HR26DZ5678',
     metaTitle: 'Lok Adalat Challan Gurgaon | ChallanSetu',
     metaDescription:
-      'Resolve your Gurgaon traffic challan at Lok Adalat with expert legal help. Save up to 50% — no court visits needed. Free case review.',
+      'Resolve your Gurgaon traffic challan at Lok Adalat with expert legal help. No court visit required. Free case review.',
     h1: 'Settle Your Gurgaon Challan via Lok Adalat',
     heroSubheading:
-      'Enter your vehicle number to check discount eligibility before paying your Gurgaon or Gurugram challan.',
+      'Enter your vehicle number to check your pending Gurgaon or Gurugram challans before you proceed.',
     aboutParagraphs: [
-      'ChallanSetu helps Gurgaon and Gurugram drivers start a challan discount eligibility check before payment. This is useful for pending e-challans, traffic challans, and settlement support cases connected with city roads and expressway corridors.',
+      'ChallanSetu helps Gurgaon and Gurugram drivers check their pending challans before they proceed. This is useful for pending e-challans, traffic challans, and settlement support cases connected with city roads and expressway corridors.',
       'Gurgaon challans often involve overspeeding, signal violations, parking issues, mobile phone use while driving, and camera-based enforcement on key roads.',
       'If the challan requires settlement assistance or a court-linked review, ChallanSetu can help you understand the possible route before payment.',
     ],
@@ -264,12 +264,12 @@ const CITIES: CityPageData[] = [
     exampleVehicle: 'UP16DZ3281',
     metaTitle: 'Traffic Challan Settlement in Noida | ChallanSetu',
     metaDescription:
-      'Pending challan in Noida? Settle legally and pay up to 50% less. ChallanSetu lawyers know Noida courts inside out. Act before it escalates.',
-    h1: 'Settle Your Traffic Challan in Noida – Pay Less, Legally',
+      'Pending challan in Noida? Settle it legally and hassle-free. ChallanSetu lawyers know Noida courts inside out. Act before it escalates.',
+    h1: 'Settle Your Traffic Challan in Noida – Legally & Hassle-Free',
     heroSubheading:
-      'Enter your vehicle number to check discount eligibility before paying your Noida challan.',
+      'Enter your vehicle number to check your pending Noida challans before you proceed.',
     aboutParagraphs: [
-      'ChallanSetu helps Noida vehicle owners begin a challan discount eligibility check before they pay. This helps users review pending traffic challans, e-challans, and possible settlement support paths first.',
+      'ChallanSetu helps Noida vehicle owners check their pending challans before they proceed. This helps users review pending traffic challans, e-challans, and possible settlement support paths first.',
       'Noida challans may involve overspeeding, signal jumping, helmet or seatbelt violations, parking issues, and camera-based enforcement on major corridors.',
       'If the challan requires further review or court-related support, ChallanSetu helps you understand the next available option before payment.',
     ],
@@ -303,20 +303,20 @@ const CITIES: CityPageData[] = [
     vehiclePrefix: 'UP',
     authority: 'Ghaziabad Traffic Police',
     exampleVehicle: 'UP14BT7892',
-    metaTitle: 'Reduce Traffic Challan Fine Ghaziabad | ChallanSetu',
+    metaTitle: 'Traffic Challan Settlement in Ghaziabad | ChallanSetu',
     metaDescription:
-      'Unpaid challan in Ghaziabad can get your licence suspended. Reduce fines legally via Lok Adalat. ChallanSetu lawyers settle in days.',
-    h1: 'Reduce Your Traffic Challan Fine in Ghaziabad — Legally',
+      'Unpaid challan in Ghaziabad can get your licence suspended. Settle traffic challans legally via Lok Adalat. ChallanSetu lawyers settle in days.',
+    h1: 'Traffic Challan Settlement in Ghaziabad — Legally',
     heroSubheading:
-      'Enter your vehicle number to check discount eligibility before paying your Ghaziabad challan.',
+      'Enter your vehicle number to check your pending Ghaziabad challans before you proceed.',
     aboutParagraphs: [
-      'ChallanSetu helps Ghaziabad vehicle owners start a challan discount eligibility check before payment. This is useful for pending traffic challans, e-challans, and settlement support cases that need review first.',
+      'ChallanSetu helps Ghaziabad vehicle owners check their pending challans before they proceed. This is useful for pending traffic challans, e-challans, and settlement support cases that need review first.',
       'Common Ghaziabad challans can involve overspeeding, signal violations, parking issues, helmet or seatbelt violations, and camera-based enforcement on major roads and expressways.',
       'If your challan needs court-related support or additional review, ChallanSetu helps you understand the next possible option before you pay.',
     ],
     settlementParagraphs: [
       'Some Ghaziabad challans may qualify for settlement support depending on offence type, legal status, and verification outcome.',
-      'Court challan support is case-dependent and not every challan is eligible for the same route or discount range.',
+      'Court challan support is case-dependent and not every challan is eligible for the same settlement route.',
     ],
     unpaidParagraphs: [
       'Pending Ghaziabad challans may create further problems over time depending on the offence and whether a court process is involved.',
@@ -346,12 +346,12 @@ const CITIES: CityPageData[] = [
     exampleVehicle: 'HR51CU2041',
     metaTitle: 'Traffic Fine Settlement in Faridabad | ChallanSetu',
     metaDescription:
-      'Don\'t pay full traffic fines in Faridabad. ChallanSetu settles challans via Lok Adalat — save up to 50%. Get a free assessment today.',
-    h1: 'Settle Traffic Fines in Faridabad at Up to 50% Off',
+      'Settle your traffic challans in Faridabad legally via Lok Adalat. No court visit required. Get a free assessment today.',
+    h1: 'Traffic Challan Settlement in Faridabad',
     heroSubheading:
-      'Enter your vehicle number to check discount eligibility before paying your Faridabad challan.',
+      'Enter your vehicle number to check your pending Faridabad challans before you proceed.',
     aboutParagraphs: [
-      'ChallanSetu helps Faridabad vehicle owners start a challan discount eligibility check before payment. This is useful for pending traffic challans, e-challans, and settlement support cases that may require more review.',
+      'ChallanSetu helps Faridabad vehicle owners check their pending challans before they proceed. This is useful for pending traffic challans, e-challans, and settlement support cases that may require more review.',
       'Faridabad challans may involve overspeeding, signal jumping, helmet or seatbelt violations, wrong-side driving, parking issues, and camera-based notices on key roads.',
       'If your Faridabad challan needs court-related support or legal process guidance, ChallanSetu helps you understand the available path before you make payment.',
     ],
@@ -387,7 +387,7 @@ const CITIES: CityPageData[] = [
     exampleVehicle: 'CH01AB1234',
     metaTitle: 'Traffic Challan Settlement in Chandigarh | ChallanSetu',
     metaDescription:
-      'Pending challan in Chandigarh? Get expert legal support for settlement, Lok Adalat, and court cases. Save on fines legally. Free WhatsApp consultation.',
+      'Pending challan in Chandigarh? Get expert legal support for settlement, Lok Adalat, and court cases. Settle challans legally and hassle-free. Free WhatsApp consultation.',
     h1: 'Resolve Your Traffic Challan in Chandigarh – Legal Settlement Support',
     heroSubheading:
       'Enter your vehicle number to check settlement eligibility before paying your Chandigarh challan.',

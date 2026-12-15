@@ -6,14 +6,14 @@ import { JsonLd, faqSchema, breadcrumbSchema } from '@/components/seo/JsonLd';
 import { ArrowRight, HelpCircle } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: { absolute: 'How to Reduce Traffic Challan Fine – FAQ | ChallanSetu' },
+  title: { absolute: 'Traffic Challan FAQ – Check & Settle Challans Online | ChallanSetu' },
   description:
-    'Can you legally reduce a traffic challan? Yes. Learn how Lok Adalat works, what documents you need, and how much you can save.',
+    'How to check and settle your traffic challan online. Learn how Lok Adalat works, what documents you need, and how ChallanSetu helps you clear your challan hassle-free.',
   alternates: { canonical: '/faq' },
   openGraph: {
-    title: 'How to Reduce Traffic Challan Fine – FAQ | ChallanSetu',
+    title: 'Traffic Challan FAQ – Check & Settle Challans Online | ChallanSetu',
     description:
-      'Can you legally reduce a traffic challan? Yes. Learn how Lok Adalat works, what documents you need, and how much you can save.',
+      'How to check and settle your traffic challan online. Learn how Lok Adalat works, what documents you need, and how ChallanSetu helps you clear your challan hassle-free.',
   },
 };
 
@@ -24,11 +24,11 @@ const FAQ_SECTIONS = [
     faqs: [
       {
         q: 'How do I check if my vehicle has pending challans?',
-        a: 'Enter your vehicle registration number on the ChallanSetu homepage to start a challan discount eligibility check. No login is required for the current MVP flow.',
+        a: 'Enter your vehicle registration number on the ChallanSetu homepage to start a challan settlement eligibility check. No login is required for the current MVP flow.',
       },
       {
         q: 'What happens after I enter my vehicle number?',
-        a: 'We ask for your full name, mobile number, and consent so our team can review the request. Once submitted, we verify the challan details and share the best available discount option with you shortly.',
+        a: 'We ask for your full name, mobile number, and consent so our team can review the request. Once submitted, we verify the challan details and share the best available legal settlement option with you shortly.',
       },
       {
         q: 'Can I submit a request if my vehicle has multiple challans?',
@@ -88,7 +88,7 @@ const FAQ_SECTIONS = [
       },
       {
         q: 'How does ChallanSetu make money if there is no convenience fee?',
-        a: 'ChallanSetu may earn when a case moves forward. Any savings or settlement support depend on the challan details and are reviewed case by case.',
+        a: 'ChallanSetu may earn when a case moves forward. Any legal settlement support depends on the challan details and is reviewed case by case.',
       },
     ],
   },

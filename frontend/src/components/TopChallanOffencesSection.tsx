@@ -87,11 +87,11 @@ function buildFaqs(
     },
     {
       q: `How can I get help with my traffic challan${isNational ? '' : ` in ${city}`}?`,
-      a: `Submit your vehicle number on ChallanSetu to start a challan assistance request${isNational ? '' : ` for ${city}`}. Our team then reviews whether your challan may qualify for settlement support or a discount option.`,
+      a: `Submit your vehicle number on ChallanSetu to start a challan assistance request${isNational ? '' : ` for ${city}`}. Our team then helps you check and settle your challan legally and hassle-free, with expert-assisted support and no court visit required.`,
     },
     {
       q: 'Can I pay my traffic challan online through ChallanSetu?',
-      a: `Yes. Start by submitting your vehicle number on ChallanSetu. We verify the challan details and share the best available discount option, which can go up to 50% depending on the case. No office visits or court appearances required to start.`,
+      a: `Yes. Start by submitting your vehicle number on ChallanSetu. We verify the challan details and help you settle them legally via Lok Adalat / lawyer support — fast, transparent, and expert-assisted. No office visits or court appearances required to start.`,
     },
   ];
 }
@@ -191,7 +191,7 @@ export function TopChallanOffencesSection({
               href="/"
               className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-8 py-3.5 text-sm font-bold text-gray-800 shadow-sm transition-all hover:bg-gray-50 hover:shadow-md hover:border-gray-300"
             >
-              See How You Can Save
+              See How It Works
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>

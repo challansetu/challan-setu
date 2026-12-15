@@ -5,6 +5,7 @@ import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { JsonLd, breadcrumbSchema } from '@/components/seo/JsonLd';
 import { HeroForm } from '@/components/HeroForm';
+import { SITE_URL } from '@/lib/site-url';
 
 const BRAND_DARK = '#1c1c24';
 const BRAND_YELLOW = '#f5c842';
@@ -38,9 +39,19 @@ export default function LicenseSuspensionBlog() {
           '@type': 'Article',
           headline: 'License Suspension After Drink & Drive',
           description: metadata.description,
+          image: `${SITE_URL}/opengraph-image`,
           datePublished: PUBLISHED_ISO,
           dateModified: MODIFIED_ISO,
-          author: { '@type': 'Organization', name: 'ChallanSetu' },
+          author: { '@type': 'Organization', name: 'ChallanSetu', url: SITE_URL },
+          publisher: {
+            '@type': 'Organization',
+            name: 'ChallanSetu',
+            logo: { '@type': 'ImageObject', url: `${SITE_URL}/challan-logo.svg` },
+          },
+          mainEntityOfPage: {
+            '@type': 'WebPage',
+            '@id': `${SITE_URL}/blog/license-suspension-appeal-drink-and-drive`,
+          },
         }}
       />
       <Navbar />

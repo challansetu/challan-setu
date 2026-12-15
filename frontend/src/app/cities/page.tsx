@@ -8,7 +8,7 @@ import { ArrowRight, MapPin, CheckCircle2 } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'Vehicle Challan Support by City in Delhi NCR',
   description:
-    'Traffic challan assistance in Delhi, Noida, Gurgaon, Ghaziabad and Faridabad. Select your city for a challan discount eligibility review.',
+    'Traffic challan assistance in Delhi, Noida, Gurgaon, Ghaziabad and Faridabad. Select your city for a challan settlement eligibility review.',
   alternates: { canonical: '/cities' },
 };
 
@@ -86,7 +86,7 @@ export default function CitiesPage() {
               Vehicle Challan Support by City
             </h1>
             <p className="text-white/70 text-base sm:text-lg max-w-2xl">
-              ChallanSetu currently serves 6 cities in the Delhi NCR region and Chandigarh. Choose your city to request challan assistance and discount eligibility review.
+              ChallanSetu currently serves 6 cities in the Delhi NCR region and Chandigarh. Choose your city to request challan assistance and settlement eligibility review.
             </p>
           </div>
         </section>

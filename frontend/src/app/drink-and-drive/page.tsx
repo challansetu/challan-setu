@@ -381,7 +381,7 @@ export default function DrinkAndDrivePage() {
                         <td className="px-4 py-3 font-medium text-gray-900">Pay full court fine</td>
                         <td className="px-4 py-3">Up to ₹10,000-15,000</td>
                         <td className="px-4 py-3">1-3 hearings</td>
-                        <td className="px-4 py-3">Simplest, but no fine reduction &amp; full conviction recorded</td>
+                        <td className="px-4 py-3">Simplest, but full penalty paid &amp; conviction recorded</td>
                       </tr>
                     </tbody>
                   </table>
@@ -503,8 +503,8 @@ export default function DrinkAndDrivePage() {
                   </div>
                   <div className="text-center">
                     <div className="text-3xl font-black text-amber-500 mb-2">₹4.2Cr+</div>
-                    <p className="text-sm text-gray-600 font-medium">Client Savings Achieved</p>
-                    <p className="text-xs text-gray-500 mt-1">Average 35% reduction</p>
+                    <p className="text-sm text-gray-600 font-medium">Penalties Handled in Court</p>
+                    <p className="text-xs text-gray-500 mt-1">Across Delhi NCR</p>
                   </div>
                   <div className="text-center">
                     <div className="text-3xl font-black text-amber-500 mb-2">5★</div>

@@ -47,7 +47,7 @@ export default function TermsOfServicePage() {
 
               <section>
                 <h2 className="text-lg font-bold text-gray-900 mb-2">5. Payments</h2>
-                <p className="text-gray-600">All payments are processed through Razorpay. By completing a payment, you authorise ChallanSetu to process the payment on your behalf. Once a payment is completed, it cannot be reversed unless it is eligible under our Refund Policy. Any savings or discount options shown by ChallanSetu are subject to change, case eligibility, and our sole discretion.</p>
+                <p className="text-gray-600">All payments are processed through Razorpay. By completing a payment, you authorise ChallanSetu to process the payment on your behalf. Once a payment is completed, it cannot be reversed unless it is eligible under our Refund Policy. Any legal challan settlement assistance offered by ChallanSetu is subject to change, case eligibility, and our sole discretion.</p>
               </section>
 
               <section>

@@ -2,19 +2,19 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
-import { JsonLd, breadcrumbSchema, itemListSchema } from '@/components/seo/JsonLd';
+import { JsonLd, breadcrumbSchema, itemListSchema, serviceSchema, webPageSchema } from '@/components/seo/JsonLd';
 import { SITE_URL } from '@/lib/site-url';
 import { ArrowRight, MapPin, CheckCircle2 } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: { absolute: 'Traffic Challan Settlement Support | ChallanSetu' },
   description:
-    'Legal traffic challan settlement support via Lok Adalat in Delhi, Noida, Gurgaon, Ghaziabad, and Faridabad. Save up to 50% on eligible challans.',
+    'Check and settle your traffic challans online, legally and hassle-free, via Lok Adalat and lawyer support in Delhi, Noida, Gurgaon, Ghaziabad, and Faridabad. No court visit required.',
   alternates: { canonical: '/challan-settlement' },
   openGraph: {
     title: 'Traffic Challan Settlement Support | ChallanSetu',
     description:
-      'Legal traffic challan settlement support via Lok Adalat in Delhi, Noida, Gurgaon, Ghaziabad, and Faridabad. Save up to 50% on eligible challans.',
+      'Check and settle your traffic challans online, legally and hassle-free, via Lok Adalat and lawyer support in Delhi, Noida, Gurgaon, Ghaziabad, and Faridabad. No court visit required.',
     url: `${SITE_URL}/challan-settlement`,
   },
 };
@@ -32,6 +32,22 @@ export default function ChallanSettlementHubPage() {
     <>
       <JsonLd data={breadcrumbSchema([{ name: 'Home', url: '/' }, { name: 'Challan Settlement', url: '/challan-settlement' }])} />
       <JsonLd
+        data={webPageSchema({
+          title: 'Traffic Challan Settlement Support | ChallanSetu',
+          description:
+            'Check and settle your traffic challans online, legally and hassle-free, via Lok Adalat and lawyer support across Delhi NCR.',
+          url: '/challan-settlement',
+        })}
+      />
+      <JsonLd
+        data={serviceSchema({
+          name: 'Traffic Challan Settlement Support',
+          description:
+            'Check and settle pending and court traffic challans legally and hassle-free through Lok Adalat and lawyer support in Delhi, Noida, Gurgaon, Ghaziabad, and Faridabad. No court visit required.',
+          url: '/challan-settlement',
+        })}
+      />
+      <JsonLd
         data={itemListSchema(
           CITIES.map((c) => ({ name: `Challan Settlement in ${c.name}`, url: c.href, description: c.desc }))
         )}
@@ -48,7 +64,7 @@ export default function ChallanSettlementHubPage() {
               Traffic Challan Settlement Support
             </h1>
             <p className="text-white/70 text-base sm:text-lg max-w-2xl">
-              ChallanSetu helps vehicle owners settle pending and court traffic challans legally through Lok Adalat, saving up to 50% on eligible fines. Choose your city to get started.
+              ChallanSetu helps vehicle owners check and settle pending and court traffic challans legally and hassle-free through Lok Adalat and lawyer support, with no court visit required. Choose your city to get started.
             </p>
           </div>
         </section>
@@ -72,7 +88,7 @@ export default function ChallanSettlementHubPage() {
                   <p className="text-sm text-gray-600 leading-relaxed mb-4">{city.desc}</p>
                   <div className="flex items-center gap-1.5 text-xs text-amber-600 font-medium">
                     <CheckCircle2 className="w-3.5 h-3.5" />
-                    Up to 50% off eligible challans
+                    Legal settlement, no court visit
                   </div>
                 </Link>
               ))}

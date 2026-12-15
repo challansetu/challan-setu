@@ -35,21 +35,21 @@ const POSTS: BlogPost[] = [
   {
     slug: "challan-discount-delhi",
     coverImage: "/blog/cover-delhi-challan.svg",
-    metaTitle: "Challan Discount in Delhi: How to Pay Less | ChallanSetu",
+    metaTitle: "Challan Settlement in Delhi: Check & Settle Online | ChallanSetu",
     metaDescription:
-      "Got a traffic challan in Delhi? Learn how challan discount via Lok Adalat can cut your fine by up to 50%. Check eligibility free.",
-    title: "Got a Traffic Challan in Delhi? Here’s How to Legally Pay Less",
+      "Got a traffic challan in Delhi? Learn how to check and settle it legally via Lok Adalat with expert lawyer support. No court visit required. Check free.",
+    title: "Got a Traffic Challan in Delhi? Here’s How to Settle It Legally",
     category: "Challan Guide",
     publishedAt: "2026-05-01",
     readingTime: 7,
     excerpt:
-      "A Delhi traffic challan can run into thousands of rupees , but you don’t always have to pay the full amount. Here’s how Lok Adalat settlement works and how to get a legal challan discount in Delhi.",
+      "A Delhi traffic challan can run into thousands of rupees. Here’s how Lok Adalat settlement works and how to settle a traffic challan legally and hassle-free in Delhi.",
     sections: [
       {
         blocks: [
           {
             kind: "p",
-            html: "You’re driving home after a long day and near ITO a traffic cop waves you down for a red light jump. Or maybe you open the Parivahan app and find two camera-issued challans sitting against your vehicle number , for violations you didn’t even know were recorded. Whether it’s an overspeeding notice on the Outer Ring Road, a no-helmet challan, or a phone-use fine, a Delhi traffic challan today can run into thousands of rupees in one shot. The good news? You don’t always have to pay the full amount.",
+            html: "You’re driving home after a long day and near ITO a traffic cop waves you down for a red light jump. Or maybe you open the Parivahan app and find two camera-issued challans sitting against your vehicle number , for violations you didn’t even know were recorded. Whether it’s an overspeeding notice on the Outer Ring Road, a no-helmet challan, or a phone-use fine, a Delhi traffic challan today can run into thousands of rupees in one shot. The good news? You can check and settle it online , legally and hassle-free.",
           },
         ],
       },
@@ -104,18 +104,18 @@ const POSTS: BlogPost[] = [
             rows: [
               ["Who issues it", "Camera / handheld device", "Traffic court / magistrate"],
               ["Pay online?", "Yes, via Parivahan", "No , needs legal process"],
-              ["Discount possible?", "Via Lok Adalat", "Yes"],
+              ["Settlement possible?", "Via Lok Adalat", "Yes"],
               ["Complexity", "Low", "Requires lawyer support"],
             ],
           },
           {
             kind: "p",
-            html: "Here’s what matters most: <strong>both types can potentially be settled for less</strong> through a process called Lok Adalat. And for court challans especially, getting legal help isn’t optional , it’s essential for any kind of traffic challan settlement.",
+            html: "Here’s what matters most: <strong>both types can potentially be settled</strong> through a legal process called Lok Adalat. And for court challans especially, getting legal help isn’t optional , it’s essential for any kind of traffic challan settlement.",
           },
         ],
       },
       {
-        heading: "What Is Lok Adalat and Can It Really Reduce Your Fine?",
+        heading: "What Is Lok Adalat and How Does It Help You Settle?",
         blocks: [
           {
             kind: "p",
@@ -123,11 +123,11 @@ const POSTS: BlogPost[] = [
           },
           {
             kind: "p",
-            html: "Traffic challan cases are among the most common matters heard at Lok Adalat. A lawyer presents your case, explains the circumstances, and negotiates a reduced settlement amount with the presiding authority. If both sides agree, the case is closed , permanently. No appeal, no re-opening, no future liability.",
+            html: "Traffic challan cases are among the most common matters heard at Lok Adalat. A lawyer presents your case, explains the circumstances, and works out an agreed settlement with the presiding authority. If both sides agree, the case is closed , permanently. No appeal, no re-opening, no future liability.",
           },
           {
             kind: "p",
-            html: "Can a Lok Adalat challan really reduce your fine? Yes, realistically. Delhi traffic challans handled through Lok Adalat have seen reductions of 30% to 50% in eligible cases. The actual saving depends on:",
+            html: "Can a Lok Adalat challan really be settled? Yes, realistically. Delhi traffic challans handled through Lok Adalat are regularly settled legally in eligible cases. The actual outcome depends on:",
           },
           {
             kind: "ul",
@@ -140,11 +140,11 @@ const POSTS: BlogPost[] = [
           },
           {
             kind: "p",
-            html: "It’s not a guarantee of exactly 50% every single time. But it’s almost always less than paying the full penalty on Parivahan. Even a 30% reduction on a ₹5,000 fine saves you ₹1,500.",
+            html: "It’s not an identical outcome every single time. But a Lok Adalat settlement is a transparent, legally recognised way to close the case for good. The exact settlement is decided on the day, with a lawyer presenting your case.",
           },
           {
             kind: "p",
-            html: "The catch? Lok Adalat sessions run on fixed dates, require proper paperwork, and work best when a lawyer who knows the process handles the filing. Most people don’t have that available , which is exactly why a dedicated challan discount Delhi service like ChallanSetu exists.",
+            html: "The catch? Lok Adalat sessions run on fixed dates, require proper paperwork, and work best when a lawyer who knows the process handles the filing. Most people don’t have that available , which is exactly why a dedicated challan settlement service in Delhi like ChallanSetu exists.",
           },
         ],
       },
@@ -153,12 +153,12 @@ const POSTS: BlogPost[] = [
         blocks: [
           {
             kind: "image",
-            alt: "ChallanSetu , settle your challan and save up to 50% legally",
+            alt: "ChallanSetu , settle your challan legally with no court visit",
             src: "/blog/mobile-challansetu.svg",
           },
           {
             kind: "p",
-            html: "ChallanSetu is a Delhi NCR challan settlement service built for vehicle owners who want to pay less , legally. The entire process is digital. You don’t need to step inside a courtroom.",
+            html: "ChallanSetu is a Delhi NCR challan settlement service built for vehicle owners who want to settle their challans legally and hassle-free. The entire process is digital. You don’t need to step inside a courtroom.",
           },
           {
             kind: "p",
@@ -180,8 +180,8 @@ const POSTS: BlogPost[] = [
                 html: "This is where ChallanSetu differs from Parivahan. A real lawyer is assigned to your case and files it for the next available Lok Adalat session in your jurisdiction. You don’t appear in court. You don’t chase paperwork.",
               },
               {
-                title: "Settlement confirmed, you pay less",
-                html: "Once the session happens and a reduced amount is agreed, you pay only the settled sum. You receive written confirmation that the case is closed.",
+                title: "Settlement confirmed",
+                html: "Once the session happens and the settlement is agreed, you complete the payment and the case is closed. You receive written confirmation that the matter is resolved.",
               },
             ],
           },
@@ -192,7 +192,7 @@ const POSTS: BlogPost[] = [
           {
             kind: "highlights",
             items: [
-              "Save up to 50% on eligible challans , not zero",
+              "Settle eligible challans legally via Lok Adalat",
               "A lawyer fights your case, not a payment form",
               "Fully digital , no court visits, no chasing officials",
               "If settlement isn’t achieved: 100% money-back guarantee",
@@ -205,7 +205,7 @@ const POSTS: BlogPost[] = [
         ],
       },
       {
-        heading: "Who Is Eligible for a Challan Discount in Delhi?",
+        heading: "Who Is Eligible for Challan Settlement in Delhi?",
         blocks: [
           {
             kind: "p",
@@ -243,7 +243,7 @@ const POSTS: BlogPost[] = [
           },
           {
             kind: "p",
-            html: "Not sure if your specific challan qualifies? The easiest move is to submit your vehicle number on challansetu.com. The challan fine reduction eligibility check is completely free , no payment, no commitment.",
+            html: "Not sure if your specific challan qualifies? The easiest move is to submit your vehicle number on challansetu.com. The challan settlement eligibility check is completely free , no payment, no commitment.",
           },
           {
             kind: "p",
@@ -254,12 +254,12 @@ const POSTS: BlogPost[] = [
     ],
     faqs: [
       {
-        q: "Is challan discount legal in India?",
-        a: "Yes, completely. Lok Adalat is a government-recognised legal institution under the Legal Services Authorities Act, 1987. Getting your challan settled through Lok Adalat at a reduced amount is a fully legal process , the same route used for thousands of cases every year across Indian courts. It is not a shortcut. It is the system working as designed.",
+        q: "Is challan settlement via Lok Adalat legal in India?",
+        a: "Yes, completely. Lok Adalat is a government-recognised legal institution under the Legal Services Authorities Act, 1987. Getting your challan settled through Lok Adalat is a fully legal process , the same route used for thousands of cases every year across Indian courts. It is not a shortcut. It is the system working as designed.",
       },
       {
-        q: "How much can I save on my challan?",
-        a: "Eligible Delhi traffic challans typically see a reduction of 30–50% of the original fine amount. The actual saving depends on the offence type, challan age, whether it is a court challan, and the outcome of the Lok Adalat session. ChallanSetu gives you a realistic estimate after reviewing your specific case , before you pay anything.",
+        q: "How does challan settlement through Lok Adalat work?",
+        a: "Eligible Delhi traffic challans are settled legally during a Lok Adalat session. The outcome depends on the offence type, challan age, whether it is a court challan, and the Lok Adalat proceedings. ChallanSetu reviews your specific case and explains what to expect , before you pay anything.",
       },
       {
         q: "Does ChallanSetu work for court challans?",
@@ -271,7 +271,7 @@ const POSTS: BlogPost[] = [
       },
     ],
     ctaHtml:
-      "If you’ve been putting off dealing with a pending challan , or just received a fine that feels steep , it costs nothing to find out what’s possible. Visit <a href='/' class='font-semibold underline underline-offset-2'>challansetu.com</a>, enter your vehicle number, and the team reviews your case at no charge. No upfront payment, no court visits, no confusing process. If your challan qualifies for a legal discount in Delhi, a real lawyer handles everything from filing to settlement. And if settlement doesn’t work out? Your money comes back. Checking takes two minutes , start there.",
+      "If you’ve been putting off dealing with a pending challan , or just received a fine that feels steep , it costs nothing to find out what’s possible. Visit <a href='/' class='font-semibold underline underline-offset-2'>challansetu.com</a>, enter your vehicle number, and the team reviews your case at no charge. No upfront payment, no court visits, no confusing process. If your challan qualifies for legal settlement in Delhi, a real lawyer handles everything from filing to settlement. And if settlement doesn’t work out? Your money comes back. Checking takes two minutes , start there.",
   },
   {
     slug: "what-happens-if-you-dont-pay-challan",
@@ -395,7 +395,7 @@ const POSTS: BlogPost[] = [
         blocks: [
           {
             kind: "p",
-            html: "Here's what people don't realise: even challans that have escalated to court can be resolved — often for less than the original fine amount — through Lok Adalat. The Lok Adalat system was specifically designed to clear backlogs like these. Traffic cases are among the most common matters heard.",
+            html: "Here's what people don't realise: even challans that have escalated to court can be resolved through Lok Adalat, a legal settlement forum. The Lok Adalat system was specifically designed to clear backlogs like these. Traffic cases are among the most common matters heard.",
           },
           {
             kind: "p",
@@ -421,8 +421,8 @@ const POSTS: BlogPost[] = [
                 html: "An assigned lawyer handles all paperwork and filing for the next available Lok Adalat session in your jurisdiction.",
               },
               {
-                title: "Settlement at a reduced amount",
-                html: "Once the hearing happens and both sides agree on a reduced figure, you pay only that amount. Case closed permanently.",
+                title: "Settlement confirmed",
+                html: "Once the hearing happens and both sides agree on the settlement, you complete the payment. Case closed permanently.",
               },
             ],
           },
@@ -440,7 +440,7 @@ const POSTS: BlogPost[] = [
       },
       {
         q: "My e-challan is very old. Can it still be settled?",
-        a: "Yes, most old e-challans can still be settled — often through Lok Adalat, which may allow a reduced payment. If the challan has escalated to a court matter, ChallanSetu's legal team handles the court process on your behalf. Start with a free check at challansetu.com.",
+        a: "Yes, most old e-challans can still be settled — often through Lok Adalat, a legal settlement route. If the challan has escalated to a court matter, ChallanSetu's legal team handles the court process on your behalf. Start with a free check at challansetu.com.",
       },
       {
         q: "What if a court has already passed an order against me?",
@@ -455,13 +455,13 @@ const POSTS: BlogPost[] = [
     coverImage: "/blog/cover-court-vs-online.svg",
     metaTitle: "Court Challan vs Online Challan | ChallanSetu",
     metaDescription:
-      "The difference between an e-challan and a court challan, how each is issued, and what you can do to settle each one for less.",
+      "The difference between an e-challan and a court challan, how each is issued, and what you can do to settle each one legally.",
     title: "Court Challan vs Online Challan: What's the Difference and How to Settle Each",
     category: "Challan Guide",
     publishedAt: "2026-05-10",
     readingTime: 6,
     excerpt:
-      "Not all traffic challans are the same. Know the difference between an e-challan and a court challan — and what you can do to legally settle each one for less.",
+      "Not all traffic challans are the same. Know the difference between an e-challan and a court challan — and how to settle each one legally and hassle-free.",
     sections: [
       {
         blocks: [
@@ -508,7 +508,7 @@ const POSTS: BlogPost[] = [
               "Issued by camera or handheld device",
               "Visible and payable on Parivahan portal",
               "Fixed fine amounts set by law",
-              "Can potentially be settled for less via Lok Adalat",
+              "Can be settled legally via Lok Adalat",
             ],
           },
         ],
@@ -554,18 +554,18 @@ const POSTS: BlogPost[] = [
               ["How to check", "Parivahan portal", "Court records / notice received"],
               ["Pay online?", "Yes", "No"],
               ["What happens if ignored", "May escalate to court", "Ex-parte order possible"],
-              ["Can be settled for less?", "Yes, via Lok Adalat", "Yes, via Lok Adalat"],
+              ["Can be settled legally?", "Yes, via Lok Adalat", "Yes, via Lok Adalat"],
               ["Needs a lawyer?", "Optional but helpful", "Strongly recommended"],
             ],
           },
         ],
       },
       {
-        heading: "Can Both Be Settled for Less Than the Full Amount?",
+        heading: "Can Both Be Settled Legally via Lok Adalat?",
         blocks: [
           {
             kind: "p",
-            html: "Yes — this is the part most people don't know. Both types of challans can be settled for less than the full fine amount through a legal process called <strong>Lok Adalat</strong>.",
+            html: "Yes — this is the part most people don't know. Both types of challans can be settled legally through a process called <strong>Lok Adalat</strong>.",
           },
           {
             kind: "p",
@@ -573,11 +573,11 @@ const POSTS: BlogPost[] = [
           },
           {
             kind: "p",
-            html: "In a Lok Adalat session, a lawyer presents your case, and the settlement amount is negotiated with the presiding authority. If both sides agree, the case is permanently closed — no re-opening, no further liability. Challans settled through Lok Adalat typically see reductions of 30% to 50%.",
+            html: "In a Lok Adalat session, a lawyer presents your case, and the settlement is worked out with the presiding authority. If both sides agree, the case is permanently closed — no re-opening, no further liability. Challans are regularly settled this way through the Lok Adalat process.",
           },
           {
             kind: "p",
-            html: "For e-challans, Lok Adalat is an alternative to just paying on Parivahan. For court challans, Lok Adalat is usually the <em>best</em> route available — it closes the case with a reduced payment instead of an unpredictable court ruling.",
+            html: "For e-challans, Lok Adalat is an alternative to just paying on Parivahan. For court challans, Lok Adalat is usually the <em>best</em> route available — it closes the case with a confirmed settlement instead of an unpredictable court ruling.",
           },
         ],
       },
@@ -632,15 +632,15 @@ const POSTS: BlogPost[] = [
       },
       {
         q: "Is Lok Adalat available for both types of challans?",
-        a: "Yes. Lok Adalat handles both e-challan cases and court challan cases. For e-challans, it's an alternative to paying full on Parivahan. For court challans, it's typically the best available route — it closes the case with a reduced payment and no further liability.",
+        a: "Yes. Lok Adalat handles both e-challan cases and court challan cases. For e-challans, it's an alternative to paying full on Parivahan. For court challans, it's typically the best available route — it closes the case with a confirmed settlement and no further liability.",
       },
       {
         q: "Do I need a lawyer for an e-challan?",
-        a: "For a standard e-challan, you don't strictly need a lawyer — you can pay on Parivahan yourself. But if you want to pursue a Lok Adalat settlement to pay less, a lawyer who knows the process makes a significant difference to the outcome. For court challans, professional legal support is strongly recommended.",
+        a: "For a standard e-challan, you don't strictly need a lawyer — you can pay on Parivahan yourself. But if you want to pursue a Lok Adalat settlement, a lawyer who knows the process makes a significant difference to the outcome. For court challans, professional legal support is strongly recommended.",
       },
     ],
     ctaHtml:
-      "Whether you have an e-challan sitting on Parivahan or an old court challan you've been avoiding, both can be resolved for less than the full amount — legally. Visit <a href='/' class='font-semibold underline underline-offset-2'>challansetu.com</a>, enter your vehicle number, and get a free review of your specific situation. ChallanSetu handles both e-challans and court challans across Delhi NCR, with real lawyers managing the Lok Adalat process on your behalf.",
+      "Whether you have an e-challan sitting on Parivahan or an old court challan you've been avoiding, both can be settled legally through Lok Adalat, with no court visit required. Visit <a href='/' class='font-semibold underline underline-offset-2'>challansetu.com</a>, enter your vehicle number, and get a free review of your specific situation. ChallanSetu handles both e-challans and court challans across Delhi NCR, with real lawyers managing the Lok Adalat process on your behalf.",
   },
 
   // ─── Post 4: How to Check Pending Challan in Delhi ───────────────────────────
@@ -773,7 +773,7 @@ const POSTS: BlogPost[] = [
         blocks: [
           {
             kind: "p",
-            html: "If you want to check your challan status <em>and</em> find out whether you're eligible for a legal discount in the same step, <a href='/' class='text-primary-600 underline underline-offset-2 hover:text-primary-700'>ChallanSetu</a> is the fastest route.",
+            html: "If you want to check your challan status <em>and</em> find out whether you're eligible for a legal settlement in the same step, <a href='/' class='text-primary-600 underline underline-offset-2 hover:text-primary-700'>ChallanSetu</a> is the fastest route.",
           },
           {
             kind: "steps",
@@ -784,17 +784,17 @@ const POSTS: BlogPost[] = [
               },
               {
                 title: "Our team checks your challan details",
-                html: "We verify the challan status, type, and whether it qualifies for a Lok Adalat settlement discount.",
+                html: "We verify the challan status, type, and whether it qualifies for a Lok Adalat settlement.",
               },
               {
                 title: "You receive the available options",
-                html: "If your challan is eligible for a reduction, we share the best available option before you pay anything.",
+                html: "If your challan is eligible for settlement, we share the best available option before you pay anything.",
               },
             ],
           },
           {
             kind: "p",
-            html: "This is the only method that doesn't just <em>show</em> you the challan — it also tells you whether you can legally pay less.",
+            html: "This is the only method that doesn't just <em>show</em> you the challan — it also tells you whether you can legally settle it.",
           },
         ],
       },
@@ -817,8 +817,8 @@ const POSTS: BlogPost[] = [
                 text: "If you believe the challan was issued in error — wrong vehicle number, camera malfunction, wrong location — you can file a representation with the issuing authority. Success rate varies.",
               },
               {
-                label: "Settle for less via Lok Adalat",
-                text: "For eligible challans, a Lok Adalat settlement can reduce the fine by 30–50%. This requires a lawyer to file and represent the case. ChallanSetu manages this entire process.",
+                label: "Settle legally via Lok Adalat",
+                text: "For eligible challans, a Lok Adalat settlement closes the case legally and permanently. This requires a lawyer to file and represent the case. ChallanSetu manages this entire process.",
               },
             ],
           },
@@ -844,7 +844,7 @@ const POSTS: BlogPost[] = [
       },
       {
         q: "Can I pay my Delhi challan online?",
-        a: "Yes. Once you find your challan on Parivahan, you can pay directly using UPI, net banking, or debit/credit card. However, paying full online means no discount. If your challan is eligible for Lok Adalat settlement, you could legally pay 30–50% less.",
+        a: "Yes. Once you find your challan on Parivahan, you can pay directly using UPI, net banking, or debit/credit card. If instead your challan is eligible for Lok Adalat settlement, you can settle it legally with expert lawyer support and no court visit.",
       },
       {
         q: "Does checking challan status cost anything?",
@@ -852,28 +852,28 @@ const POSTS: BlogPost[] = [
       },
     ],
     ctaHtml:
-      "Found a pending challan? Before you pay the full amount on Parivahan, check whether you're eligible for a legal discount. Visit <a href='/' class='font-semibold underline underline-offset-2'>challansetu.com</a>, enter your vehicle number, and our team will review your challan and share the best available settlement option — at no upfront cost. If a legal discount is possible, a real lawyer handles the entire Lok Adalat process on your behalf.",
+      "Found a pending challan? Before you pay the full amount on Parivahan, check whether you're eligible for a legal settlement. Visit <a href='/' class='font-semibold underline underline-offset-2'>challansetu.com</a>, enter your vehicle number, and our team will review your challan and share the best available settlement option — at no upfront cost. If a legal settlement is possible, a real lawyer handles the entire Lok Adalat process on your behalf.",
   },
 
   // ─── Post 5: What is Lok Adalat ──────────────────────────────────────────────
   {
     slug: "lok-adalat-challan-settlement",
     coverImage: "/blog/cover-lok-adalat.svg",
-    metaTitle: "What is Lok Adalat? Cut Your Traffic Fine | ChallanSetu",
+    metaTitle: "What is Lok Adalat? Settle Traffic Challans Legally | ChallanSetu",
     metaDescription:
-      "Lok Adalat is a government-recognised legal forum that can cut your traffic challan fine by 30–50%. Learn how it works, who's eligible, and how to use it.",
-    title: "What is Lok Adalat? How It Can Cut Your Traffic Fine by 50%",
+      "Lok Adalat is a government-recognised legal forum where you can settle your traffic challan legally and transparently. Learn how it works, who's eligible, and how to use it.",
+    title: "What is Lok Adalat? How It Helps You Settle Traffic Challans Legally",
     category: "Settlement Guide",
     publishedAt: "2026-05-20",
     readingTime: 6,
     excerpt:
-      "Lok Adalat is the legal route thousands of Delhi drivers use to settle traffic challans at a reduced amount. Here's exactly how it works and who qualifies.",
+      "Lok Adalat is the legal route thousands of Delhi drivers use to settle traffic challans legally. Here's exactly how it works and who qualifies.",
     sections: [
       {
         blocks: [
           {
             kind: "p",
-            html: "Every year, millions of traffic challans are issued across Delhi NCR. Most people assume they have two choices: pay the full fine on Parivahan, or ignore it and hope for the best. There's a third option that most people don't know about — one that's completely legal, government-sanctioned, and can cut your fine by 30 to 50%.",
+            html: "Every year, millions of traffic challans are issued across Delhi NCR. Most people assume they have two choices: pay the fine on Parivahan, or ignore it and hope for the best. There's a third option that most people don't know about — one that's completely legal, government-sanctioned, and lets you settle your challan through a formal legal process.",
           },
           {
             kind: "p",
@@ -908,15 +908,15 @@ const POSTS: BlogPost[] = [
         ],
       },
       {
-        heading: "Why Does Lok Adalat Allow a Fine Reduction?",
+        heading: "Why Does Lok Adalat Allow a Negotiated Settlement?",
         blocks: [
           {
             kind: "p",
-            html: "The fine amounts set under the Motor Vehicles Act represent the <em>maximum</em> the government can collect — not a fixed amount that must be collected in every case. Lok Adalat operates on the principle of mutual settlement: if the vehicle owner agrees to pay a reduced but still meaningful amount, and the traffic authority accepts it, both sides benefit.",
+            html: "Lok Adalat operates on the principle of mutual settlement: the vehicle owner and the traffic authority reach an agreement, the case is resolved, and both sides benefit — the matter is closed quickly and permanently instead of staying disputed for years.",
           },
           {
             kind: "p",
-            html: "From the government's perspective, a guaranteed partial payment today is better than a disputed case that drags through courts for years and may yield nothing. From the vehicle owner's perspective, they pay less and the case is permanently closed.",
+            html: "From the government's perspective, a case resolved today is better than a disputed case that drags through courts for years and may yield nothing. From the vehicle owner's perspective, the case is settled transparently and permanently closed.",
           },
           {
             kind: "p",
@@ -926,7 +926,7 @@ const POSTS: BlogPost[] = [
             kind: "table",
             headers: ["", "Paying on Parivahan", "Lok Adalat Settlement"],
             rows: [
-              ["Amount paid", "100% of fine", "30–70% of fine typically"],
+              ["Amount paid", "Full government-set fine", "Mutually agreed settlement amount"],
               ["Case status after", "Paid, closed", "Permanently settled, closed"],
               ["Time required", "Immediate", "15–45 days"],
               ["Lawyer needed", "No", "Yes — for best outcome"],
@@ -959,7 +959,7 @@ const POSTS: BlogPost[] = [
               },
               {
                 title: "Settlement award issued",
-                html: "If both sides agree, the Lok Adalat panel issues a formal award. You pay only the settled amount. The case is permanently closed and recorded in court records.",
+                html: "If both sides agree, the Lok Adalat panel issues a formal award. You complete the settlement payment. The case is permanently closed and recorded in court records.",
               },
             ],
           },
@@ -1027,21 +1027,21 @@ const POSTS: BlogPost[] = [
               },
               {
                 title: "We verify your challan details",
-                html: "Our team checks the challan type, amount, jurisdiction, and Lok Adalat eligibility. You receive the assessment and the realistic savings range before you commit.",
+                html: "Our team checks the challan type, amount, jurisdiction, and Lok Adalat eligibility. You receive the assessment and a clear, transparent explanation before you commit.",
               },
               {
                 title: "A lawyer handles the entire filing",
                 html: "Once you proceed, a dedicated lawyer is assigned to your case. They file the representation, track the Lok Adalat session date, and negotiate the settlement on your behalf.",
               },
               {
-                title: "You pay only the settled amount",
-                html: "After the session, you pay the agreed reduced amount. The case is permanently closed. You receive written confirmation.",
+                title: "The settlement is completed",
+                html: "After the session, you complete the agreed settlement payment. The case is permanently closed. You receive written confirmation.",
               },
             ],
           },
           {
             kind: "p",
-            html: "If settlement isn't achieved: <strong>full money-back guarantee</strong>. No fine reduction, no charge.",
+            html: "If settlement isn't achieved: <strong>full money-back guarantee</strong>. No settlement, no charge.",
           },
         ],
       },
@@ -1052,8 +1052,8 @@ const POSTS: BlogPost[] = [
         a: "Yes, completely legal. Lok Adalat is a statutory body established under the Legal Services Authorities Act, 1987. Settlements made through Lok Adalat carry the same legal weight as a court decree. The process is used by thousands of people every month across India for traffic challans, motor accident claims, and other disputes.",
       },
       {
-        q: "How much can I save on my challan through Lok Adalat?",
-        a: "Typically 30–50% of the original fine amount for standard traffic violations in Delhi NCR. The actual saving depends on the offence type, challan age, whether it's a court challan, and the settlement negotiated on the day. ChallanSetu provides a realistic estimate after reviewing your specific challan — before you pay anything.",
+        q: "How does challan settlement through Lok Adalat work?",
+        a: "For standard traffic violations in Delhi NCR, the case is settled legally during the Lok Adalat session. The outcome depends on the offence type, challan age, whether it's a court challan, and the Lok Adalat proceedings on the day. ChallanSetu explains what to expect after reviewing your specific challan — before you pay anything.",
       },
       {
         q: "Do I need to go to court for Lok Adalat settlement?",
@@ -1069,20 +1069,20 @@ const POSTS: BlogPost[] = [
       },
     ],
     ctaHtml:
-      "If you have a pending traffic challan in Delhi, Noida, Gurgaon, Ghaziabad, or Faridabad, you don't have to pay the full amount. Visit <a href='/' class='font-semibold underline underline-offset-2'>challansetu.com</a>, enter your vehicle number, and our team will check whether your challan qualifies for a Lok Adalat settlement discount — completely free, no upfront payment. A real lawyer handles the entire process, and if settlement doesn't happen, you get your money back.",
+      "If you have a pending traffic challan in Delhi, Noida, Gurgaon, Ghaziabad, or Faridabad, you don't have to pay the full amount. Visit <a href='/' class='font-semibold underline underline-offset-2'>challansetu.com</a>, enter your vehicle number, and our team will check whether your challan qualifies for a Lok Adalat settlement — completely free, no upfront payment. A real lawyer handles the entire process, and if settlement doesn't happen, you get your money back.",
   },
   {
     slug: "best-motor-insurance-india-2025",
     coverImage: "/blog/cover-best-motor-insurance.svg",
     metaTitle: "Best Motor Insurance in India 2025 | ChallanSetu",
     metaDescription:
-      "Compare car, bike & commercial vehicle plans for 2025, understand IDV, NCB & add-ons, and save up to 85% on renewal.",
-    title: "Best Motor Insurance in India 2025: How to Choose & Save up to 85%",
+      "Compare car, bike & commercial vehicle plans for 2025, understand IDV, NCB & add-ons, and find better value on renewal.",
+    title: "Best Motor Insurance in India 2025: How to Choose the Right Plan",
     category: "Insurance Guide",
     publishedAt: "2026-06-19",
     readingTime: 8,
     excerpt:
-      "Confused by dozens of motor insurance plans? Here is how to compare car, bike and commercial vehicle policies, what really matters, and how to save up to 85% on renewal.",
+      "Confused by dozens of motor insurance plans? Here is how to compare car, bike and commercial vehicle policies, what really matters, and how to find better value on renewal.",
     sections: [
       {
         blocks: [
@@ -1101,7 +1101,7 @@ const POSTS: BlogPost[] = [
           },
           {
             kind: "p",
-            html: "This matters because renewing before expiry protects your No Claim Bonus and avoids a vehicle inspection. If your policy has already lapsed beyond 90 days, you lose your accumulated discount and the insurer may require an inspection before issuing a fresh policy.",
+            html: "This matters because renewing before expiry protects your No Claim Bonus and avoids a vehicle inspection. If your policy has already lapsed beyond 90 days, you lose your accumulated No Claim Bonus and the insurer may require an inspection before issuing a fresh policy.",
           },
         ],
       },
@@ -1149,22 +1149,22 @@ const POSTS: BlogPost[] = [
           },
           {
             kind: "p",
-            html: "Third-party rates are fixed by the government and are the same across insurers. Comprehensive premiums vary, which is exactly why comparing quotes can save you 30 to 85 percent for identical coverage.",
+            html: "Third-party rates are fixed by the government and are the same across insurers. Comprehensive premiums vary, which is exactly why comparing quotes can get you better value for identical coverage.",
           },
         ],
       },
       {
-        heading: "How to Save up to 85% on Renewal",
+        heading: "How to Lower Your Premium on Renewal",
         blocks: [
           {
             kind: "ul",
             items: [
-              "Renew before expiry to protect your No Claim Bonus (up to 50 percent discount).",
+              "Renew before expiry to protect your No Claim Bonus.",
               "Compare quotes from 20+ insurers instead of auto-renewing with your existing one.",
               "Buy online to skip agent commission, which lowers the premium.",
               "Pick only the add-ons you actually need.",
               "Choose a voluntary deductible if you are a careful driver and rarely claim.",
-              "For multiple vehicles, ask for a fleet or multi-vehicle discount.",
+              "For multiple vehicles, ask about a fleet or multi-vehicle rate.",
             ],
           },
         ],
@@ -1186,7 +1186,7 @@ const POSTS: BlogPost[] = [
       },
       {
         q: "Is it better to buy motor insurance online or through an agent?",
-        a: "Buying online is usually 30 to 85 percent cheaper because there is no agent commission, and you get instant digital policy issuance with the same legal validity and coverage. Online comparison also lets you see multiple insurers side by side, which an agent tied to one company cannot offer.",
+        a: "Buying online is usually cheaper because there is no agent commission, and you get instant digital policy issuance with the same legal validity and coverage. Online comparison also lets you see multiple insurers side by side, which an agent tied to one company cannot offer.",
       },
       {
         q: "Should I always choose comprehensive over third-party?",
@@ -1194,7 +1194,7 @@ const POSTS: BlogPost[] = [
       },
       {
         q: "How can I lower my motor insurance premium?",
-        a: "Renew before expiry to keep your No Claim Bonus, compare quotes across insurers, buy online, choose only the add-ons you need, and consider a voluntary deductible if you rarely claim. For multiple vehicles, ask about a fleet discount.",
+        a: "Renew before expiry to keep your No Claim Bonus, compare quotes across insurers, buy online, choose only the add-ons you need, and consider a voluntary deductible if you rarely claim. For multiple vehicles, ask about a fleet rate.",
       },
       {
         q: "Does a higher IDV mean better insurance?",
@@ -1202,7 +1202,7 @@ const POSTS: BlogPost[] = [
       },
     ],
     ctaHtml:
-      "Ready to renew? Check your motor insurance status free on <a href='/motor-insurance' class='font-semibold underline underline-offset-2'>challansetu.com</a>, then compare quotes from 20+ insurers and save up to 85 percent. It takes under two minutes and there is no obligation to buy.",
+      "Ready to renew? Check your motor insurance status free on <a href='/motor-insurance' class='font-semibold underline underline-offset-2'>challansetu.com</a>, then compare quotes from 20+ insurers and find better value. It takes under two minutes and there is no obligation to buy.",
   },
   {
     slug: "how-to-claim-motor-insurance",
@@ -1326,7 +1326,7 @@ const POSTS: BlogPost[] = [
       },
       {
         q: "Will my insurance claim affect my No Claim Bonus?",
-        a: "Yes. Making an own-damage claim usually resets your No Claim Bonus to zero at the next renewal. For very small repairs, it is sometimes cheaper to pay out of pocket and preserve your NCB, which can be worth up to a 50 percent discount. A zero-depreciation or NCB-protection add-on can help in some cases.",
+        a: "Yes. Making an own-damage claim usually resets your No Claim Bonus to zero at the next renewal. For very small repairs, it is sometimes cheaper to pay out of pocket and preserve your NCB, which can be worth a meaningful No Claim Bonus benefit. A zero-depreciation or NCB-protection add-on can help in some cases.",
       },
       {
         q: "Can I claim insurance if my policy expired before the accident?",
@@ -1334,7 +1334,7 @@ const POSTS: BlogPost[] = [
       },
     ],
     ctaHtml:
-      "Make sure you are never caught with a lapsed policy. Check your motor insurance status free on <a href='/motor-insurance' class='font-semibold underline underline-offset-2'>challansetu.com</a>, and if it is expiring, compare renewal quotes from 20+ insurers and save up to 85 percent.",
+      "Make sure you are never caught with a lapsed policy. Check your motor insurance status free on <a href='/motor-insurance' class='font-semibold underline underline-offset-2'>challansetu.com</a>, and if it is expiring, compare renewal quotes from 20+ insurers and find better value.",
   },
 ];
 

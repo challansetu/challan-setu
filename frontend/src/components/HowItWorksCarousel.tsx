@@ -17,7 +17,7 @@ const STEPS = [
   },
   {
     title: 'Receive confirmation instantly',
-    subtitle: 'Your request is saved right away, and we follow up shortly with the best discount option.',
+    subtitle: 'Your request is recorded right away, and our team follows up shortly to help you settle your challan legally and hassle-free.',
   },
 ];
 
@@ -89,7 +89,7 @@ function Screen2() {
           Continue with your request
         </h3>
         <p className="text-[9px] text-gray-400 text-center leading-snug mb-3 px-3">
-          Share your details and we&apos;ll verify the best challan discount option for you.
+          Share your details and we&apos;ll help you check &amp; settle your traffic challan online.
         </p>
 
         <div className="rounded-2xl px-3 py-2.5 mb-2" style={{ background: '#eef2ff', border: '1px solid #c7d2fe' }}>
@@ -147,7 +147,7 @@ function Screen3() {
             </div>
             <div className="flex items-start gap-2 mb-2.5">
               <span className="w-1.5 h-1.5 rounded-full mt-1.5" style={{ background: '#10b981' }} />
-              <span className="text-[9px] text-gray-500 leading-snug">We share the best discount option with you shortly.</span>
+              <span className="text-[9px] text-gray-500 leading-snug">We help you settle it legally via Lok Adalat / lawyer support, with no court visit required.</span>
             </div>
           </div>
           <div className="px-3 py-2.5 flex justify-between items-center" style={{ background: '#f8fafc', borderTop: '1px dashed #e2e8f0' }}>

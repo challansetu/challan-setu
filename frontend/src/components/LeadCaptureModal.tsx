@@ -284,7 +284,7 @@ export function LeadCaptureModal({
             Continue with your request
           </h2>
           <p className="text-gray-500 mt-1.5 text-base font-medium leading-relaxed">
-            Share your details and we&apos;ll verify the best challan discount option for you.
+            Share your details and we&apos;ll help you check &amp; settle your traffic challan online.
           </p>
         </div>
 
@@ -360,10 +360,6 @@ export function LeadCaptureModal({
                   <p className="mt-1.5 text-xs text-gray-400">10-digit Indian mobile number</p>
                 )}
               </div>
-            </div>
-
-            <div className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs font-medium text-amber-800">
-              We never ask for OTP, UPI PIN, or bank details.
             </div>
 
             {submitState === 'error' && (

@@ -81,7 +81,7 @@ Open `/frontend/src/data/city-pages.json` and add a new city object:
   "caseStudies": [
     {
       "title": "Highway Speeding Challan",
-      "story": "Anil from Whitefield got a ₹1,200 speeding challan on NH-44. Settled through Bangalore Lok Adalat for ₹600 in 5 weeks."
+      "story": "Anil from Whitefield had a speeding challan on NH-44. Settled legally through Bangalore Lok Adalat in 5 weeks without a court visit."
     }
   ],
   "faqs": [
@@ -318,8 +318,8 @@ Dashboard to track per city:
 
 2. **Case Study Template**
    ```
-   "Person from [Locality] had a [Violation Type] challan for ₹[Amount]. 
-   Settled through [Settlement Type] in [Weeks] for ₹[Final Amount]."
+   "Person from [Locality] had a [Violation Type] challan pending.
+   Settled legally through [Settlement Type] in [Weeks] without a court visit."
    ```
 
 3. **FAQ Template**

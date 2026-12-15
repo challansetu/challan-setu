@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og';
 
 export const runtime = 'edge';
-export const alt = 'ChallanSetu – Settle Traffic Challans & Save 50%';
+export const alt = 'ChallanSetu – Check & Settle Your Traffic Challans Online';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -66,7 +66,7 @@ export default function Image() {
             display: 'flex',
           }}
         >
-          Settle Traffic Challans &amp; Save Up to 50%
+          Check &amp; Settle Your Traffic Challans
         </div>
 
         {/* Sub-description */}

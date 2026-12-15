@@ -3,7 +3,7 @@
 import { trackWhatsAppClick } from '@/lib/analytics';
 
 const WA_NUMBER = '918796323876'; // 91 = India country code
-const WA_MESSAGE = encodeURIComponent('Hi Challan Setu, I want to check discount eligibility for my vehicle challan. Please help me.');
+const WA_MESSAGE = encodeURIComponent('Hi, I want help checking and settling my traffic challan.');
 const WA_URL = `https://wa.me/${WA_NUMBER}?text=${WA_MESSAGE}`;
 
 export function WhatsAppButton() {

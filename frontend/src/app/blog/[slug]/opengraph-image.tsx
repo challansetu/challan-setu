@@ -105,7 +105,7 @@ export default function Image({ params }: { params: { slug: string } }) {
               display: 'flex',
             }}
           >
-            Save up to 50% on challans
+            Settle challans legally
           </div>
         </div>
       </div>

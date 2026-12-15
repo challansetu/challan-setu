@@ -23,7 +23,7 @@ export function organizationSchema() {
     url: SITE_URL,
     logo: `${SITE_URL}/challan-logo.svg`,
     description:
-      'Challan Setu helps vehicle owners get challan assistance and settlement support in Delhi, Noida, Gurgaon, Ghaziabad, and Faridabad with savings that can go up to 50% on eligible challans and zero convenience fee.',
+      'Challan Setu helps vehicle owners get challan assistance and legal settlement support in Delhi, Noida, Gurgaon, Ghaziabad, and Faridabad — no court visit required.',
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'customer support',
@@ -73,7 +73,7 @@ export function localBusinessSchema() {
     },
     image: `${SITE_URL}/challan-logo.svg`,
     description:
-      'Challan Setu helps Delhi NCR vehicle owners legally settle traffic challans through Lok Adalat and lawyer support, saving up to 50% on eligible fines. No court visit required.',
+      'Challan Setu helps Delhi NCR vehicle owners legally settle traffic challans through Lok Adalat and lawyer support. No court visit required.',
     email: 'challansetu@gmail.com',
     priceRange: '₹₹',
     currenciesAccepted: 'INR',
@@ -82,7 +82,7 @@ export function localBusinessSchema() {
     knowsAbout: [
       'Traffic Challan Settlement',
       'Lok Adalat',
-      'Traffic Fine Reduction',
+      'Traffic Challan Assistance',
       'Delhi NCR Traffic Laws',
       'Motor Vehicle Act',
     ],
@@ -105,9 +105,9 @@ export function localBusinessSchema() {
     // back only once real reviews are collected AND rendered on the page.
     makesOffer: {
       '@type': 'Offer',
-      name: 'Traffic Challan Settlement — Up to 50% Off',
+      name: 'Traffic Challan Settlement',
       description:
-        'Legal traffic challan settlement via Lok Adalat. Save up to 50% on eligible fines in Delhi NCR. Money-back guarantee if settlement is not achieved.',
+        'Legal traffic challan settlement via Lok Adalat in Delhi NCR. Money-back guarantee if settlement is not achieved.',
       priceCurrency: 'INR',
       eligibleRegion: ['Delhi', 'Noida', 'Gurgaon', 'Ghaziabad', 'Faridabad'],
       offeredBy: { '@type': 'Organization', name: 'ChallanSetu', url: SITE_URL },
@@ -138,7 +138,7 @@ export function serviceSchema({
     areaServed: ['Delhi', 'Noida', 'Gurgaon', 'Ghaziabad', 'Faridabad'],
     offers: {
       '@type': 'Offer',
-      description: 'Savings up to 50% depending on challan details. Zero convenience fee.',
+      description: 'Legal traffic challan settlement support in Delhi NCR.',
       priceCurrency: 'INR',
     },
   };
@@ -302,8 +302,8 @@ export function cityPageSchemas({
     organizationSchema(),
     webPageSchema({ title, description, url: canonicalPath, dateModified }),
     serviceSchema({
-      name: `${cityName} Vehicle Challan Discount Eligibility`,
-      description: `Check ${cityName} vehicle challan discount eligibility and get support for eligible traffic challan settlement. ${vehiclePrefix}-registered vehicles are supported.`,
+      name: `${cityName} Traffic Challan Settlement`,
+      description: `Check ${cityName} traffic challans and get support for legal challan settlement. ${vehiclePrefix}-registered vehicles are supported.`,
       url: canonicalPath,
     }),
     breadcrumbSchema([

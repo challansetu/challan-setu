@@ -10,7 +10,7 @@ import { Footer } from '@/components/Footer';
 import { HeroForm } from '@/components/HeroForm';
 import { SocialProofTicker } from '@/components/SocialProofTicker';
 import { HomepageFaqSection } from '@/components/HomepageFaqSection';
-import { DiscountStepper } from '@/components/DiscountStepper';
+import { HowItWorksSteps } from '@/components/HowItWorksSteps';
 import { TopChallanOffencesSection } from '@/components/TopChallanOffencesSection';
 import { Zap, CheckCircle2, MapPin, RefreshCw, Scale } from 'lucide-react';
 import { FeatureMarquee } from '@/components/FeatureMarquee';
@@ -23,10 +23,6 @@ import { StolenVehicleBanner } from '@/components/StolenVehicleBanner';
 import { RenewalBanner } from '@/app/motor-insurance/components/RenewalBanner';
 import { CtaScrollButton } from '@/components/CtaScrollButton';
 
-const SavingsCalculator = dynamic(
-  () => import('@/components/SavingsCalculator').then((m) => ({ default: m.SavingsCalculator })),
-  { ssr: false },
-);
 const TestimonialsCarousel = dynamic(
   () => import('@/components/TestimonialsCarousel').then((m) => ({ default: m.TestimonialsCarousel })),
   { ssr: false },
@@ -46,9 +42,9 @@ export default async function LandingPage() {
       <JsonLd data={faqSchema([...HOMEPAGE_FAQS])} />
       <JsonLd
         data={webPageSchema({
-          title: 'ChallanSetu – Settle Traffic Challans & Save 50%',
+          title: 'ChallanSetu – Check & Settle Your Traffic Challans Online',
           description:
-            'Challan Setu helps you settle traffic challans legally and save up to 50% on fines via Lok Adalat. Trusted by Delhi NCR vehicle owners.',
+            'Challan Setu helps you check and settle traffic challans legally and hassle-free via Lok Adalat. Trusted by Delhi NCR vehicle owners.',
           url: '/',
         })}
       />
@@ -81,14 +77,16 @@ export default async function LandingPage() {
                       Got a traffic challan?
                     </span>
                     <span className="block text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black leading-[1.2] pb-3" style={{ color: '#f5c842' }}>
-                      <span className="block">Settle &amp; Save</span>
-                      <span className="block pb-1">Up to 50%, Legally.</span>
+                      <span className="block">Settle It</span>
+                      <span className="block pb-1">Quickly &amp; Legally.</span>
                     </span>
                   </h1>
 
 
                   {/* Client island: form + modal only */}
-                  <HeroForm />
+                  <div className="mb-8">
+                    <HeroForm />
+                  </div>
                 </div>
 
               </div>
@@ -133,13 +131,10 @@ export default async function LandingPage() {
             {/* Insurance Banner */}
             <RenewalBanner />
 
-            {/* Savings Calculator + How it Works — side by side on desktop */}
-            <section className="bg-surface-50">
+            {/* How it Works */}
+            <section id="how-it-works" className="scroll-mt-28 bg-surface-50">
               <div className="container-app">
-                <div className="md:grid md:grid-cols-2 md:divide-x md:divide-gray-100">
-                  <SavingsCalculator />
-                  <DiscountStepper />
-                </div>
+                <HowItWorksSteps />
               </div>
             </section>
 
