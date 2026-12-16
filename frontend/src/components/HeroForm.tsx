@@ -3,7 +3,7 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { Button } from '@/components/ui/Button';
-import { ArrowRight, X, ChevronRight, Car } from 'lucide-react';
+import { Calculator, ArrowRight, X, ChevronRight, Car } from 'lucide-react';
 import { LeadCaptureModal } from '@/components/LeadCaptureModal';
 import {
   VEHICLE_NUMBER_REGEX,
@@ -95,6 +95,7 @@ export function HeroForm({
   source = 'homepage',
   city,
   formId = 'hero-lead-form',
+  showCalculatorLink = true,
   buttonLabel,
 }: HeroFormProps) {
   const [vehicleNumber, setVehicleNumber] = useState('');
@@ -209,6 +210,27 @@ export function HeroForm({
             <ArrowRight className="w-5 h-5" />
           </Button>
         </div>
+
+        {showCalculatorLink && (
+          <a
+            href="#savings-calculator"
+            className="group flex items-center justify-between gap-3 mt-3 mb-8 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 hover:border-white/20 transition-all duration-200"
+          >
+            <div className="flex items-center gap-2.5">
+              <div className="w-7 h-7 rounded-lg bg-amber-300/20 flex items-center justify-center flex-shrink-0">
+                <Calculator className="w-3.5 h-3.5 text-amber-300" />
+              </div>
+              <div className="text-left">
+                <p className="text-xs font-bold text-white leading-none">Compare &amp; save</p>
+                <p className="text-[11px] text-amber-300/80 mt-0.5">See how much less you pay vs others</p>
+              </div>
+            </div>
+            <div className="flex items-center gap-1.5 flex-shrink-0">
+              <span className="text-[11px] font-black text-amber-300 bg-amber-300/20 px-2 py-0.5 rounded-full">Price calculator</span>
+              <span className="text-white/40 group-hover:text-white/70 group-hover:translate-x-0.5 transition-all duration-200">→</span>
+            </div>
+          </a>
+        )}
 
       </form>
 

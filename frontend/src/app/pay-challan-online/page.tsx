@@ -14,15 +14,18 @@ import {
 import { SITE_URL } from '@/lib/site-url';
 import { CheckCircle2, ShieldCheck, Clock, FileText } from 'lucide-react';
 
-const TITLE = 'Pay Challan Online — Check & Pay Your Traffic Challan | ChallanSetu';
+const TITLE = 'Pay Challan Online at Just ₹49 — Lowest Fee in India | ChallanSetu';
 const DESCRIPTION =
-  'Pay your traffic challan online in minutes. Enter your vehicle number to check all pending e-challans across Delhi NCR and India, then settle them legally and hassle-free — no court visit required.';
+  'Pay your traffic challan online at a flat ₹49 convenience fee — among the lowest in India. Enter your vehicle number to check all pending e-challans across Delhi NCR and India, then settle legally and hassle-free, no court visit required.';
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: '/pay-challan-online' },
   keywords: [
+    'cheapest way to pay challan',
+    'lowest challan fee india',
+    'cheapest challan payment platform',
     'pay challan online',
     'online challan payment',
     'pay traffic challan online',

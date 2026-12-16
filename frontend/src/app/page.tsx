@@ -11,6 +11,7 @@ import { HeroForm } from '@/components/HeroForm';
 import { SocialProofTicker } from '@/components/SocialProofTicker';
 import { HomepageFaqSection } from '@/components/HomepageFaqSection';
 import { HowItWorksSteps } from '@/components/HowItWorksSteps';
+import { SavingsCalculator } from '@/components/SavingsCalculator';
 import { TopChallanOffencesSection } from '@/components/TopChallanOffencesSection';
 import { Zap, CheckCircle2, MapPin, RefreshCw, Scale } from 'lucide-react';
 import { FeatureMarquee } from '@/components/FeatureMarquee';
@@ -84,9 +85,7 @@ export default async function LandingPage() {
 
 
                   {/* Client island: form + modal only */}
-                  <div className="mb-8">
-                    <HeroForm />
-                  </div>
+                  <HeroForm />
                 </div>
 
               </div>
@@ -135,6 +134,13 @@ export default async function LandingPage() {
             <section id="how-it-works" className="scroll-mt-28 bg-surface-50">
               <div className="container-app">
                 <HowItWorksSteps />
+              </div>
+            </section>
+
+            {/* Live price comparison */}
+            <section className="bg-surface-50">
+              <div className="container-app max-w-2xl">
+                <SavingsCalculator />
               </div>
             </section>
 
