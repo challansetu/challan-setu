@@ -14,9 +14,15 @@ import {
 import { classifyRegion } from './challan-region.util';
 
 // ─── Daily search quota (distinct vehicles per user/IP in a rolling window) ──
-// Max distinct vehicle numbers one account OR one IP can look up per window.
-// Set to 0 to disable the quota entirely.
-const SEARCH_DAILY_VEHICLE_LIMIT = parseInt(process.env.SEARCH_DAILY_VEHICLE_LIMIT || '8', 10);
+// Two separate caps (set either to 0 to disable that dimension):
+//  • ACCOUNT — the precise per-user cap (one logged-in phone). This is the real
+//    anti-abuse limit.
+//  • IP — a *loose* backstop only. In India many unrelated users share one public
+//    IP (mobile CGNAT, office/college Wi-Fi), so this must be high or it blocks
+//    genuine new users from seeing/paying their own challan. Rapid scraping is
+//    already stopped by the per-minute burst throttle, so this is secondary.
+const SEARCH_DAILY_ACCOUNT_LIMIT = parseInt(process.env.SEARCH_DAILY_VEHICLE_LIMIT || '8', 10);
+const SEARCH_DAILY_IP_LIMIT = parseInt(process.env.SEARCH_DAILY_IP_VEHICLE_LIMIT || '50', 10);
 const SEARCH_QUOTA_WINDOW_SECONDS =
   parseInt(process.env.SEARCH_QUOTA_WINDOW_HOURS || '24', 10) * 3600;
 
@@ -473,25 +479,30 @@ export class ChallansService {
     vehicleNumber: string,
     ids: { userId?: string | null; ip?: string | null },
   ): Promise<void> {
-    if (SEARCH_DAILY_VEHICLE_LIMIT <= 0) return; // quota disabled
     const vn = this.normalize(vehicleNumber);
     if (!vn) return;
 
-    const keys: string[] = [];
-    if (ids.userId) keys.push(`search:quota:u:${ids.userId}`);
-    if (ids.ip) keys.push(`search:quota:ip:${ids.ip}`);
-    if (keys.length === 0) return; // nothing to key on
+    // Each dimension carries its OWN limit: a tight per-account cap and a loose
+    // per-IP backstop (IP is shared by many users via CGNAT, so it must be high).
+    const dims: { key: string; limit: number }[] = [];
+    if (ids.userId && SEARCH_DAILY_ACCOUNT_LIMIT > 0) {
+      dims.push({ key: `search:quota:u:${ids.userId}`, limit: SEARCH_DAILY_ACCOUNT_LIMIT });
+    }
+    if (ids.ip && SEARCH_DAILY_IP_LIMIT > 0) {
+      dims.push({ key: `search:quota:ip:${ids.ip}`, limit: SEARCH_DAILY_IP_LIMIT });
+    }
+    if (dims.length === 0) return; // nothing to enforce
 
     const client = this.redis.client;
     try {
       // Pass 1 — block BEFORE consuming any key, so a rejected attempt never
-      // half-fills one identifier's quota. Blocked if a *new* vehicle would
+      // half-fills one dimension's quota. Blocked if a *new* vehicle would
       // exceed the cap on EITHER the account or the IP.
-      for (const key of keys) {
+      for (const { key, limit } of dims) {
         const isMember = await client.sismember(key, vn);
         if (isMember) continue; // already counted → always allowed (cached view)
         const count = await client.scard(key);
-        if (count >= SEARCH_DAILY_VEHICLE_LIMIT) {
+        if (count >= limit) {
           const ttlMs = await client.pttl(key);
           const retryAfterSeconds =
             ttlMs > 0 ? Math.ceil(ttlMs / 1000) : SEARCH_QUOTA_WINDOW_SECONDS;
@@ -500,8 +511,8 @@ export class ChallansService {
             {
               statusCode: HttpStatus.TOO_MANY_REQUESTS,
               code: 'SEARCH_QUOTA_EXCEEDED',
-              message: `You've reached the limit of ${SEARCH_DAILY_VEHICLE_LIMIT} vehicle checks. You can still view the vehicles you've already checked — try a new one in about ${hours} hour${hours > 1 ? 's' : ''}.`,
-              limit: SEARCH_DAILY_VEHICLE_LIMIT,
+              message: `You've reached the limit of ${limit} vehicle checks. You can still view the vehicles you've already checked — try a new one in about ${hours} hour${hours > 1 ? 's' : ''}.`,
+              limit,
               retryAfterSeconds,
               resetAt: new Date(Date.now() + retryAfterSeconds * 1000).toISOString(),
             },
@@ -510,10 +521,10 @@ export class ChallansService {
         }
       }
 
-      // Pass 2 — count this new vehicle against each identifier. Set the TTL
+      // Pass 2 — count this new vehicle against each dimension. Set the TTL
       // only when the set is first created, so the window is fixed from the
       // user's first search rather than sliding on every check.
-      for (const key of keys) {
+      for (const { key } of dims) {
         const added = await client.sadd(key, vn);
         if (added === 1) {
           const ttl = await client.pttl(key);
