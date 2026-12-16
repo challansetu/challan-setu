@@ -782,10 +782,16 @@ export function PublicChallanSection({ vehicleNumber }: Props) {
     challansApi.getPublic(vehicleNumber)
       .then(res => { setChallans(res.data.challans ?? []); setPaidCount(res.data.paidCount ?? 0); setStatus('done'); })
       .catch((err) => {
-        // Daily search quota reached — show a friendly limit notice, not a generic error.
-        const data = err?.response?.data;
-        if (err?.response?.status === 429 && data?.code === 'SEARCH_QUOTA_EXCEEDED') {
-          setLimitMessage(data.message || 'You have reached your daily vehicle-check limit. Please try again later.');
+        // Daily search quota reached (HTTP 429) — show a friendly limit notice,
+        // not a generic error. The global exception filter strips our custom
+        // `code` field, so key off the 429 status and use the server message.
+        if (err?.response?.status === 429) {
+          const raw = err?.response?.data?.message;
+          const msg = Array.isArray(raw) ? raw[0] : raw;
+          setLimitMessage(
+            msg ||
+              "You've reached your daily vehicle-check limit. Please try again after 24 hours, or call us to check more.",
+          );
           setStatus('limited');
         } else {
           setStatus('error');
