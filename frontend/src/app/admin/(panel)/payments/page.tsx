@@ -33,12 +33,12 @@ function rupees(paise: number | null | undefined): string {
   return `₹${v.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
-function StatCard({ label, value, sub }: { label: string; value: string; sub?: string }) {
+function StatCard({ label, value, sub, accent }: { label: string; value: string; sub?: string; accent?: boolean }) {
   return (
-    <div className="rounded-xl border border-gray-200 bg-white p-4">
-      <p className="text-xs font-medium uppercase tracking-wide text-gray-400">{label}</p>
-      <p className="mt-1 text-2xl font-bold text-gray-900">{value}</p>
-      {sub && <p className="mt-0.5 text-xs text-gray-400">{sub}</p>}
+    <div className={`rounded-xl border p-4 ${accent ? "border-emerald-200 bg-emerald-50/60" : "border-gray-200 bg-white"}`}>
+      <p className={`text-xs font-medium uppercase tracking-wide ${accent ? "text-emerald-600" : "text-gray-400"}`}>{label}</p>
+      <p className={`mt-1 text-2xl font-bold ${accent ? "text-emerald-700" : "text-gray-900"}`}>{value}</p>
+      {sub && <p className={`mt-0.5 text-xs ${accent ? "text-emerald-600/80" : "text-gray-400"}`}>{sub}</p>}
     </div>
   );
 }
@@ -76,10 +76,12 @@ export default function PaymentsPage() {
       </div>
 
       {/* Stats */}
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
         <StatCard label="Collected today" value={rupees(stats?.todayCollectedPaise)} />
-        <StatCard label="This month" value={rupees(stats?.monthCollectedPaise)} />
+        <StatCard label="Profit today" value={rupees(stats?.todayProfitPaise)} sub="our fee (₹49/challan)" accent />
+        <StatCard label="This month" value={rupees(stats?.monthCollectedPaise)} sub={`profit ${rupees(stats?.monthProfitPaise)}`} />
         <StatCard label="Total collected" value={rupees(stats?.totalCollectedPaise)} sub={`${stats?.paidCount ?? 0} successful`} />
+        <StatCard label="Total profit" value={rupees(stats?.totalProfitPaise)} sub="all convenience fees" accent />
         <StatCard label="Refunded" value={rupees(stats?.totalRefundedPaise)} sub={`${stats?.failedCount ?? 0} failed`} />
       </div>
 

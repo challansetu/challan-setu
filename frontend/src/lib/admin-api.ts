@@ -82,6 +82,9 @@ export interface PaymentsStats {
   todayCollectedPaise: number;
   monthCollectedPaise: number;
   totalRefundedPaise: number;
+  totalProfitPaise: number;
+  todayProfitPaise: number;
+  monthProfitPaise: number;
 }
 
 export const adminApi = {

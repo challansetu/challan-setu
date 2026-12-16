@@ -288,13 +288,17 @@ export class AdminService {
     startOfMonth.setHours(0, 0, 0, 0);
 
     const paid: Prisma.PaymentWhereInput = { status: PaymentStatus.PAID };
+    // Our profit per payment is the convenience fee (the ₹49/challan service
+    // charge, pre-GST) — the challan amount is remitted to the govt, so only the
+    // convenience fee is revenue we keep.
+    const sum = { amount: true, convenienceFee: true } as const;
     const [paidCount, failedCount, allAgg, todayAgg, monthAgg, refundAgg] = await Promise.all([
       this.prisma.payment.count({ where: paid }),
       this.prisma.payment.count({ where: { status: { in: [PaymentStatus.FAILED, PaymentStatus.VERIFICATION_FAILED] } } }),
-      this.prisma.payment.aggregate({ _sum: { amount: true }, where: paid }),
-      this.prisma.payment.aggregate({ _sum: { amount: true }, where: { ...paid, createdAt: { gte: startOfToday } } }),
-      this.prisma.payment.aggregate({ _sum: { amount: true }, where: { ...paid, createdAt: { gte: startOfMonth } } }),
-      this.prisma.payment.aggregate({ _sum: { refundedAmount: true } }),
+      this.prisma.payment.aggregate({ _sum: sum, where: paid }),
+      this.prisma.payment.aggregate({ _sum: sum, where: { ...paid, createdAt: { gte: startOfToday } } }),
+      this.prisma.payment.aggregate({ _sum: sum, where: { ...paid, createdAt: { gte: startOfMonth } } }),
+      this.prisma.payment.aggregate({ _sum: { refundedAmount: true }, where: paid }),
     ]);
 
     // Amounts in paise.
@@ -305,6 +309,10 @@ export class AdminService {
       todayCollectedPaise: todayAgg._sum.amount ?? 0,
       monthCollectedPaise: monthAgg._sum.amount ?? 0,
       totalRefundedPaise: refundAgg._sum.refundedAmount ?? 0,
+      // Profit = convenience fee kept by us.
+      totalProfitPaise: allAgg._sum.convenienceFee ?? 0,
+      todayProfitPaise: todayAgg._sum.convenienceFee ?? 0,
+      monthProfitPaise: monthAgg._sum.convenienceFee ?? 0,
     };
     this.setCached('payments-stats', result, 15_000);
     return result;
