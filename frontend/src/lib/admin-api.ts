@@ -47,6 +47,43 @@ axiosInstance.interceptors.response.use(
   }
 );
 
+export interface AdminPayment {
+  id: string;
+  razorpayOrderId: string;
+  razorpayPaymentId: string | null;
+  status: string;
+  amount: number; // paise
+  currency: string;
+  customerName: string | null;
+  customerPhone: string | null;
+  customerEmail: string | null;
+  vehicleNumber: string | null;
+  challanCount: number | null;
+  challanAmount: number | null; // paise
+  convenienceFee: number | null; // paise
+  gstAmount: number | null; // paise
+  gatewayFee: number | null; // paise
+  refundStatus: string | null;
+  refundedAmount: number | null; // paise
+  verifiedVia: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface PaymentsResponse {
+  items: AdminPayment[];
+  pagination: { page: number; limit: number; total: number; totalPages: number };
+}
+
+export interface PaymentsStats {
+  paidCount: number;
+  failedCount: number;
+  totalCollectedPaise: number;
+  todayCollectedPaise: number;
+  monthCollectedPaise: number;
+  totalRefundedPaise: number;
+}
+
 export const adminApi = {
   login: async (email: string, password: string) => {
     const res = await axiosInstance.post<{
@@ -84,6 +121,16 @@ export const adminApi = {
 
   leadDetail: async (id: string) => {
     const res = await axiosInstance.get<import("@/types/admin").Lead>(`/admin/leads/${id}`);
+    return res.data;
+  },
+
+  payments: async (params: { page?: number; limit?: number; search?: string; status?: string } = {}) => {
+    const res = await axiosInstance.get<PaymentsResponse>("/admin/payments", { params });
+    return res.data;
+  },
+
+  paymentsStats: async () => {
+    const res = await axiosInstance.get<PaymentsStats>("/admin/payments/stats");
     return res.data;
   },
 

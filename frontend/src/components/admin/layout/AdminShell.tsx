@@ -11,6 +11,7 @@ import {
   ScrollText,
   QrCode,
   Scale,
+  IndianRupee,
   Menu,
   X,
   LogOut,
@@ -29,6 +30,7 @@ const HEARTBEAT_INTERVAL_MS = 20_000;
 const navItems = [
   { href: "/admin/dashboard", label: "Dashboard", icon: LayoutDashboard, roles: ["SUPER_ADMIN", "ADMIN", "SUPPORT_AGENT"] },
   { href: "/admin/leads", label: "Leads", icon: Inbox, roles: ["SUPER_ADMIN", "ADMIN", "SUPPORT_AGENT", "LAWYER"] },
+  { href: "/admin/payments", label: "Payments", icon: IndianRupee, roles: ["SUPER_ADMIN", "ADMIN"] },
   { href: "/admin/users", label: "Users", icon: Users, roles: ["SUPER_ADMIN", "ADMIN", "SUPPORT_AGENT"] },
   { href: "/admin/audit-logs", label: "Audit Logs", icon: ScrollText, roles: ["SUPER_ADMIN", "ADMIN", "SUPPORT_AGENT"] },
   { href: "/admin/qr-scans", label: "QR Scans", icon: QrCode, roles: ["SUPER_ADMIN", "ADMIN", "SUPPORT_AGENT"] },

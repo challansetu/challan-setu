@@ -1,6 +1,6 @@
 import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../config/prisma.service';
-import { UserLifecycleStatus, AdminRole } from '@prisma/client';
+import { UserLifecycleStatus, AdminRole, Prisma, PaymentStatus } from '@prisma/client';
 
 @Injectable()
 export class AdminService {
@@ -209,6 +209,104 @@ export class AdminService {
       totalChallanValue: agg._sum.totalChallan ?? 0,
     };
     this.setCached('leads-stats', result, 30_000);
+    return result;
+  }
+
+  // ─── Payments (actual Razorpay transactions) ────────────────────────────────
+
+  async getPayments(params: {
+    page?: number | string;
+    limit?: number | string;
+    search?: string;
+    status?: string;
+  }) {
+    const page = Math.max(1, Number(params.page) || 1);
+    const limit = Math.min(100, Math.max(1, Number(params.limit) || 25));
+
+    const where: Prisma.PaymentWhereInput = {};
+    if (params.status && params.status !== 'all') {
+      where.status = params.status as PaymentStatus;
+    }
+    if (params.search?.trim()) {
+      const q = params.search.trim();
+      where.OR = [
+        { customerPhone: { contains: q } },
+        { customerName: { contains: q, mode: 'insensitive' } },
+        { customerEmail: { contains: q, mode: 'insensitive' } },
+        { vehicleNumber: { contains: q.toUpperCase() } },
+        { razorpayPaymentId: { contains: q } },
+        { razorpayOrderId: { contains: q } },
+      ];
+    }
+
+    const [total, items] = await Promise.all([
+      this.prisma.payment.count({ where }),
+      this.prisma.payment.findMany({
+        where,
+        orderBy: { createdAt: 'desc' },
+        skip: (page - 1) * limit,
+        take: limit,
+        select: {
+          id: true,
+          razorpayOrderId: true,
+          razorpayPaymentId: true,
+          status: true,
+          amount: true,
+          currency: true,
+          customerName: true,
+          customerPhone: true,
+          customerEmail: true,
+          vehicleNumber: true,
+          challanCount: true,
+          challanAmount: true,
+          convenienceFee: true,
+          gstAmount: true,
+          gatewayFee: true,
+          refundStatus: true,
+          refundedAmount: true,
+          verifiedVia: true,
+          createdAt: true,
+          updatedAt: true,
+        },
+      }),
+    ]);
+
+    return {
+      items, // all money amounts are in paise — divide by 100 for rupees
+      pagination: { page, limit, total, totalPages: Math.max(1, Math.ceil(total / limit)) },
+    };
+  }
+
+  async getPaymentsStats() {
+    const cached = this.getCached<any>('payments-stats');
+    if (cached) return cached;
+
+    const startOfToday = new Date();
+    startOfToday.setHours(0, 0, 0, 0);
+    const startOfMonth = new Date();
+    startOfMonth.setDate(1);
+    startOfMonth.setHours(0, 0, 0, 0);
+
+    const paid: Prisma.PaymentWhereInput = { status: PaymentStatus.PAID };
+    const [paidCount, failedCount, allAgg, todayAgg, monthAgg, refundAgg] = await Promise.all([
+      this.prisma.payment.count({ where: paid }),
+      this.prisma.payment.count({ where: { status: { in: [PaymentStatus.FAILED, PaymentStatus.VERIFICATION_FAILED] } } }),
+      this.prisma.payment.aggregate({ _sum: { amount: true }, where: paid }),
+      this.prisma.payment.aggregate({ _sum: { amount: true }, where: { ...paid, createdAt: { gte: startOfToday } } }),
+      this.prisma.payment.aggregate({ _sum: { amount: true }, where: { ...paid, createdAt: { gte: startOfMonth } } }),
+      this.prisma.payment.aggregate({ _sum: { refundedAmount: true } }),
+    ]);
+
+    // Amounts in paise.
+    const result = {
+      paidCount,
+      failedCount,
+      totalCollectedPaise: allAgg._sum.amount ?? 0,
+      todayCollectedPaise: todayAgg._sum.amount ?? 0,
+      monthCollectedPaise: monthAgg._sum.amount ?? 0,
+      totalRefundedPaise: refundAgg._sum.refundedAmount ?? 0,
+    };
+    this.setCached('payments-stats', result, 15_000);
     return result;
   }
 

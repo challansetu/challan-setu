@@ -1,0 +1,183 @@
+"use client";
+
+import React, { useState } from "react";
+import useSWR from "swr";
+import { Search, Phone, Car, Mail, IndianRupee, RefreshCw } from "lucide-react";
+import { adminApi, type AdminPayment } from "@/lib/admin-api";
+import { Badge } from "@/components/admin/ui/Badge";
+import { Pagination } from "@/components/admin/ui/Pagination";
+import { SkeletonTable } from "@/components/admin/ui/Skeleton";
+import { formatDateTime } from "@/lib/utils";
+
+const STATUS_FILTERS = [
+  { value: "all", label: "All" },
+  { value: "PAID", label: "Paid" },
+  { value: "CREATED", label: "Created" },
+  { value: "FAILED", label: "Failed" },
+  { value: "VERIFICATION_FAILED", label: "Verify failed" },
+  { value: "FLAGGED", label: "Flagged" },
+];
+
+const STATUS_VARIANT: Record<string, "gray" | "blue" | "green" | "red" | "yellow"> = {
+  PAID: "green",
+  CREATED: "gray",
+  AUTHORIZED: "yellow",
+  PENDING: "yellow",
+  FAILED: "red",
+  VERIFICATION_FAILED: "red",
+  FLAGGED: "yellow",
+};
+
+function rupees(paise: number | null | undefined): string {
+  const v = (paise ?? 0) / 100;
+  return `₹${v.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+}
+
+function StatCard({ label, value, sub }: { label: string; value: string; sub?: string }) {
+  return (
+    <div className="rounded-xl border border-gray-200 bg-white p-4">
+      <p className="text-xs font-medium uppercase tracking-wide text-gray-400">{label}</p>
+      <p className="mt-1 text-2xl font-bold text-gray-900">{value}</p>
+      {sub && <p className="mt-0.5 text-xs text-gray-400">{sub}</p>}
+    </div>
+  );
+}
+
+export default function PaymentsPage() {
+  const [page, setPage] = useState(1);
+  const [status, setStatus] = useState("all");
+  const [searchInput, setSearchInput] = useState("");
+  const [search, setSearch] = useState("");
+
+  const { data, isLoading } = useSWR(
+    ["admin-payments", page, status, search],
+    () => adminApi.payments({ page, limit: 25, status, search: search || undefined }),
+    { keepPreviousData: true },
+  );
+  const { data: stats } = useSWR("admin-payments-stats", () => adminApi.paymentsStats(), {
+    refreshInterval: 30_000,
+  });
+
+  const items = data?.items ?? [];
+
+  function submitSearch(e: React.FormEvent) {
+    e.preventDefault();
+    setPage(1);
+    setSearch(searchInput.trim());
+  }
+
+  return (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-900">Payments</h1>
+          <p className="text-sm text-gray-500">Everyone who paid through Razorpay.</p>
+        </div>
+      </div>
+
+      {/* Stats */}
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <StatCard label="Collected today" value={rupees(stats?.todayCollectedPaise)} />
+        <StatCard label="This month" value={rupees(stats?.monthCollectedPaise)} />
+        <StatCard label="Total collected" value={rupees(stats?.totalCollectedPaise)} sub={`${stats?.paidCount ?? 0} successful`} />
+        <StatCard label="Refunded" value={rupees(stats?.totalRefundedPaise)} sub={`${stats?.failedCount ?? 0} failed`} />
+      </div>
+
+      {/* Controls */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <form onSubmit={submitSearch} className="relative flex-1 max-w-sm">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+          <input
+            value={searchInput}
+            onChange={(e) => setSearchInput(e.target.value)}
+            placeholder="Search phone, name, vehicle, payment ID…"
+            className="w-full rounded-lg border border-gray-200 py-2 pl-9 pr-3 text-sm focus:border-gray-400 focus:outline-none"
+          />
+        </form>
+        <div className="flex flex-wrap gap-1.5">
+          {STATUS_FILTERS.map((s) => (
+            <button
+              key={s.value}
+              onClick={() => { setStatus(s.value); setPage(1); }}
+              className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
+                status === s.value ? "bg-gray-900 text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+              }`}
+            >
+              {s.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Table */}
+      {isLoading && !data ? (
+        <SkeletonTable />
+      ) : items.length === 0 ? (
+        <div className="rounded-xl border border-dashed border-gray-200 bg-white py-16 text-center">
+          <IndianRupee className="mx-auto h-8 w-8 text-gray-300" />
+          <p className="mt-2 text-sm font-medium text-gray-500">No payments found</p>
+        </div>
+      ) : (
+        <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
+          <table className="w-full min-w-[820px] text-left text-sm">
+            <thead>
+              <tr className="border-b border-gray-100 text-xs uppercase tracking-wide text-gray-400">
+                <th className="px-4 py-3 font-medium">Payer</th>
+                <th className="px-4 py-3 font-medium">Vehicle</th>
+                <th className="px-4 py-3 font-medium">Amount</th>
+                <th className="px-4 py-3 font-medium">Status</th>
+                <th className="px-4 py-3 font-medium">Payment ID</th>
+                <th className="px-4 py-3 font-medium">Date</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-50">
+              {items.map((p: AdminPayment) => (
+                <tr key={p.id} className="hover:bg-gray-50/60">
+                  <td className="px-4 py-3">
+                    <p className="font-semibold text-gray-900">{p.customerName || "—"}</p>
+                    <span className="mt-0.5 flex items-center gap-1 text-xs text-gray-500">
+                      <Phone className="h-3 w-3" /> {p.customerPhone || "—"}
+                    </span>
+                    {p.customerEmail && (
+                      <span className="mt-0.5 flex items-center gap-1 text-xs text-gray-400">
+                        <Mail className="h-3 w-3" /> {p.customerEmail}
+                      </span>
+                    )}
+                  </td>
+                  <td className="px-4 py-3">
+                    <span className="flex items-center gap-1 font-medium text-gray-700">
+                      <Car className="h-3.5 w-3.5 text-gray-400" /> {p.vehicleNumber || "—"}
+                    </span>
+                    {p.challanCount ? <span className="text-xs text-gray-400">{p.challanCount} challan(s)</span> : null}
+                  </td>
+                  <td className="px-4 py-3">
+                    <p className="font-bold text-gray-900">{rupees(p.amount)}</p>
+                    {p.refundedAmount ? (
+                      <span className="text-xs text-blue-600">Refunded {rupees(p.refundedAmount)}</span>
+                    ) : null}
+                  </td>
+                  <td className="px-4 py-3">
+                    <Badge label={p.status} variant={STATUS_VARIANT[p.status] ?? "gray"} />
+                  </td>
+                  <td className="px-4 py-3">
+                    <span className="font-mono text-xs text-gray-500">{p.razorpayPaymentId || p.razorpayOrderId}</span>
+                    {p.verifiedVia && <span className="block text-[11px] text-gray-300">via {p.verifiedVia}</span>}
+                  </td>
+                  <td className="px-4 py-3 whitespace-nowrap text-xs text-gray-500">{formatDateTime(p.createdAt)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {data && data.pagination.totalPages > 1 && (
+        <Pagination page={data.pagination.page} totalPages={data.pagination.totalPages} onPageChange={setPage} />
+      )}
+
+      <p className="flex items-center gap-1.5 text-xs text-gray-400">
+        <RefreshCw className="h-3 w-3" /> Payment details come straight from Razorpay transactions. Refunds are issued from the Razorpay dashboard.
+      </p>
+    </div>
+  );
+}

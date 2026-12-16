@@ -83,6 +83,27 @@ export class AdminController {
     return this.adminService.getDashboardStats();
   }
 
+  // ─── Payments (actual Razorpay transactions — financial, admins only) ───────
+
+  @Get('payments')
+  @AdminRoles(AdminRole.ADMIN, AdminRole.SUPER_ADMIN)
+  @ApiOperation({ summary: 'List Razorpay payments with payer details' })
+  async listPayments(
+    @Query('page') page = 1,
+    @Query('limit') limit = 25,
+    @Query('search') search?: string,
+    @Query('status') status?: string,
+  ) {
+    return this.adminService.getPayments({ page, limit, search, status });
+  }
+
+  @Get('payments/stats')
+  @AdminRoles(AdminRole.ADMIN, AdminRole.SUPER_ADMIN)
+  @ApiOperation({ summary: 'Payment collection stats (today / month / total)' })
+  async getPaymentsStats() {
+    return this.adminService.getPaymentsStats();
+  }
+
   // ─── Leads ────────────────────────────────────────────────────────────────
 
   @Get('leads')

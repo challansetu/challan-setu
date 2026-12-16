@@ -83,7 +83,51 @@ export class PaymentsService {
     }
     await this.prisma.payment.update({ where: { razorpayOrderId: orderId }, data: { status: to, ...extra } });
     this.logger.log(`Order ${orderId}: ${current} → ${to}`);
+    // When a payment succeeds, reflect it on the matching CRM lead so the admin
+    // Leads panel shows "Payment Done" automatically. Best-effort — a failure
+    // here must never break the payment transition.
+    if (to === 'PAID') {
+      this.markLeadPaid(orderId).catch((e) =>
+        this.logger.error(`markLeadPaid failed for ${orderId}: ${e?.message}`),
+      );
+    }
     return true;
+  }
+
+  /**
+   * Link a successful payment back to its CRM lead (matched by phone or vehicle)
+   * and mark it "payment_done" with the paid amount, so the admin Leads view
+   * reflects real Razorpay payments without manual data entry.
+   */
+  private async markLeadPaid(orderId: string): Promise<void> {
+    const payment = await this.prisma.payment.findUnique({
+      where: { razorpayOrderId: orderId },
+      select: { customerPhone: true, vehicleNumber: true, amount: true },
+    });
+    if (!payment) return;
+
+    const phone = (payment.customerPhone || '').replace(/\D/g, '').slice(-10);
+    const vehicle = (payment.vehicleNumber || '').toUpperCase().replace(/[\s-]/g, '');
+    const or: Prisma.LeadWhereInput[] = [];
+    if (phone.length === 10) or.push({ mobileNumber: { contains: phone } });
+    if (vehicle) or.push({ vehicleNumber: vehicle });
+    if (or.length === 0) return;
+
+    const lead = await this.prisma.lead.findFirst({
+      where: { OR: or, NOT: { paymentStatus: 'payment_done' } },
+      orderBy: { createdAt: 'desc' },
+      select: { id: true },
+    });
+    if (!lead) return;
+
+    await this.prisma.lead.update({
+      where: { id: lead.id },
+      data: {
+        paymentStatus: 'payment_done',
+        paidAmount: Math.round(payment.amount / 100), // store rupees
+      },
+    });
+    this.logger.log(`Lead ${lead.id} auto-marked payment_done from order ${orderId}`);
   }
 
   // ─── Create order ──────────────────────────────────────────────────────────────
