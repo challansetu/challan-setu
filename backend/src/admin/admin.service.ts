@@ -262,6 +262,7 @@ export class AdminService {
           convenienceFee: true,
           gstAmount: true,
           gatewayFee: true,
+          challansJson: true,
           refundStatus: true,
           refundedAmount: true,
           verifiedVia: true,

@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import useSWR from "swr";
-import { Search, Phone, Car, Mail, IndianRupee, RefreshCw } from "lucide-react";
+import { Search, Phone, Car, Mail, IndianRupee, RefreshCw, ChevronDown } from "lucide-react";
 import { adminApi, type AdminPayment } from "@/lib/admin-api";
 import { Badge } from "@/components/admin/ui/Badge";
 import { Pagination } from "@/components/admin/ui/Pagination";
@@ -48,6 +48,15 @@ export default function PaymentsPage() {
   const [status, setStatus] = useState("all");
   const [searchInput, setSearchInput] = useState("");
   const [search, setSearch] = useState("");
+  const [expanded, setExpanded] = useState<Set<string>>(new Set());
+
+  function toggleRow(id: string) {
+    setExpanded((prev) => {
+      const next = new Set(prev);
+      next.has(id) ? next.delete(id) : next.add(id);
+      return next;
+    });
+  }
 
   const { data, isLoading } = useSWR(
     ["admin-payments", page, status, search],
@@ -133,8 +142,12 @@ export default function PaymentsPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-50">
-              {items.map((p: AdminPayment) => (
-                <tr key={p.id} className="hover:bg-gray-50/60">
+              {items.map((p: AdminPayment) => {
+                const challans = p.challansJson ?? [];
+                const isOpen = expanded.has(p.id);
+                return (
+                <React.Fragment key={p.id}>
+                <tr className="cursor-pointer hover:bg-gray-50/60" onClick={() => toggleRow(p.id)}>
                   <td className="px-4 py-3">
                     <p className="font-semibold text-gray-900">{p.customerName || "—"}</p>
                     <span className="mt-0.5 flex items-center gap-1 text-xs text-gray-500">
@@ -150,7 +163,14 @@ export default function PaymentsPage() {
                     <span className="flex items-center gap-1 font-medium text-gray-700">
                       <Car className="h-3.5 w-3.5 text-gray-400" /> {p.vehicleNumber || "—"}
                     </span>
-                    {p.challanCount ? <span className="text-xs text-gray-400">{p.challanCount} challan(s)</span> : null}
+                    {p.challanCount ? (
+                      <span className="mt-0.5 flex items-center gap-1 text-xs text-gray-400">
+                        {p.challanCount} challan(s)
+                        {challans.length > 0 && (
+                          <ChevronDown className={`h-3 w-3 transition-transform ${isOpen ? "rotate-180" : ""}`} />
+                        )}
+                      </span>
+                    ) : null}
                   </td>
                   <td className="px-4 py-3">
                     <p className="font-bold text-gray-900">{rupees(p.amount)}</p>
@@ -167,7 +187,47 @@ export default function PaymentsPage() {
                   </td>
                   <td className="px-4 py-3 whitespace-nowrap text-xs text-gray-500">{formatDateTime(p.createdAt)}</td>
                 </tr>
-              ))}
+                {isOpen && (
+                  <tr className="bg-gray-50/70">
+                    <td colSpan={6} className="px-6 py-4">
+                      {challans.length === 0 ? (
+                        <p className="text-xs text-gray-400">No challan breakdown was recorded for this payment.</p>
+                      ) : (
+                        <div className="space-y-2">
+                          <p className="text-[11px] font-bold uppercase tracking-wide text-gray-400">
+                            Challans in this payment ({challans.length})
+                          </p>
+                          <div className="divide-y divide-gray-200 overflow-hidden rounded-lg border border-gray-200 bg-white">
+                            {challans.map((c, i) => (
+                              <div key={i} className="flex items-center justify-between gap-3 px-3 py-2 text-sm">
+                                <div className="min-w-0">
+                                  <p className="truncate font-medium text-gray-800">
+                                    {c.offence || "Traffic violation"}
+                                  </p>
+                                  <p className="text-xs text-gray-400">
+                                    {c.challanType || "Online"}{c.dateChallan ? ` · ${c.dateChallan}` : ""}
+                                  </p>
+                                </div>
+                                <span className="shrink-0 font-semibold text-gray-900">
+                                  ₹{Number(c.amount || 0).toLocaleString("en-IN")}
+                                </span>
+                              </div>
+                            ))}
+                          </div>
+                          <div className="flex flex-wrap gap-x-5 gap-y-1 pt-1 text-xs text-gray-500">
+                            {p.challanAmount != null && <span>Challan total: <b className="text-gray-700">{rupees(p.challanAmount)}</b></span>}
+                            {p.convenienceFee != null && <span>Convenience fee: <b className="text-gray-700">{rupees(p.convenienceFee)}</b></span>}
+                            {p.gstAmount != null && <span>GST: <b className="text-gray-700">{rupees(p.gstAmount)}</b></span>}
+                            <span>Total paid: <b className="text-gray-900">{rupees(p.amount)}</b></span>
+                          </div>
+                        </div>
+                      )}
+                    </td>
+                  </tr>
+                )}
+                </React.Fragment>
+                );
+              })}
             </tbody>
           </table>
         </div>

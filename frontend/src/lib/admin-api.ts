@@ -63,6 +63,8 @@ export interface AdminPayment {
   convenienceFee: number | null; // paise
   gstAmount: number | null; // paise
   gatewayFee: number | null; // paise
+  // Snapshot of the exact challans paid for (amounts in rupees).
+  challansJson: Array<{ amount?: number; challanType?: string; dateChallan?: string; offence?: string }> | null;
   refundStatus: string | null;
   refundedAmount: number | null; // paise
   verifiedVia: string | null;
