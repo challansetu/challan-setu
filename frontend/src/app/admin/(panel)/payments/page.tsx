@@ -190,7 +190,7 @@ export default function PaymentsPage() {
                     <Badge label={p.status} variant={STATUS_VARIANT[p.status] ?? "gray"} />
                   </td>
                   <td className="px-4 py-3" onClick={(e) => e.stopPropagation()}>
-                    {p.leadId ? (
+                    {p.status === "PAID" && p.leadId ? (
                       <select
                         value={p.challanSettled ?? "no"}
                         onChange={(e) => setSettled(p.leadId!, e.target.value)}
@@ -207,7 +207,12 @@ export default function PaymentsPage() {
                         <option value="yes">Yes</option>
                       </select>
                     ) : (
-                      <span className="text-xs text-gray-300" title="No matching lead found">—</span>
+                      <span
+                        className="text-xs text-gray-300"
+                        title={p.status === "PAID" ? "No matching lead found" : "Only available once paid"}
+                      >
+                        —
+                      </span>
                     )}
                   </td>
                   <td className="px-4 py-3">
