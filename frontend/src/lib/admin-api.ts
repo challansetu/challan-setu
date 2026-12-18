@@ -70,6 +70,9 @@ export interface AdminPayment {
   verifiedVia: string | null;
   createdAt: string;
   updatedAt: string;
+  // Linked CRM lead (matched by phone/vehicle) — source of truth for settlement.
+  leadId: string | null;
+  challanSettled: string | null; // "yes" | "no" | "initiated"
 }
 
 export interface PaymentsResponse {

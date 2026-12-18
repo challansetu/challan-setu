@@ -58,11 +58,18 @@ export default function PaymentsPage() {
     });
   }
 
-  const { data, isLoading } = useSWR(
+  const { data, isLoading, mutate } = useSWR(
     ["admin-payments", page, status, search],
     () => adminApi.payments({ page, limit: 25, status, search: search || undefined }),
     { keepPreviousData: true },
   );
+
+  async function setSettled(leadId: string, value: string) {
+    // Writes to the linked lead — the same record the Leads page edits, so both
+    // views stay in sync.
+    await adminApi.updateLead(leadId, { challanSettled: value });
+    mutate();
+  }
   const { data: stats } = useSWR("admin-payments-stats", () => adminApi.paymentsStats(), {
     refreshInterval: 30_000,
   });
@@ -130,13 +137,14 @@ export default function PaymentsPage() {
         </div>
       ) : (
         <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
-          <table className="w-full min-w-[820px] text-left text-sm">
+          <table className="w-full min-w-[960px] text-left text-sm">
             <thead>
               <tr className="border-b border-gray-100 text-xs uppercase tracking-wide text-gray-400">
                 <th className="px-4 py-3 font-medium">Payer</th>
                 <th className="px-4 py-3 font-medium">Vehicle</th>
                 <th className="px-4 py-3 font-medium">Amount</th>
                 <th className="px-4 py-3 font-medium">Status</th>
+                <th className="px-4 py-3 font-medium">Challan settled</th>
                 <th className="px-4 py-3 font-medium">Payment ID</th>
                 <th className="px-4 py-3 font-medium">Date</th>
               </tr>
@@ -181,6 +189,27 @@ export default function PaymentsPage() {
                   <td className="px-4 py-3">
                     <Badge label={p.status} variant={STATUS_VARIANT[p.status] ?? "gray"} />
                   </td>
+                  <td className="px-4 py-3" onClick={(e) => e.stopPropagation()}>
+                    {p.leadId ? (
+                      <select
+                        value={p.challanSettled ?? "no"}
+                        onChange={(e) => setSettled(p.leadId!, e.target.value)}
+                        className={`rounded-lg border px-2 py-1 text-xs font-semibold focus:outline-none ${
+                          p.challanSettled === "yes"
+                            ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                            : p.challanSettled === "initiated"
+                              ? "border-amber-200 bg-amber-50 text-amber-700"
+                              : "border-gray-200 bg-white text-gray-600"
+                        }`}
+                      >
+                        <option value="no">No</option>
+                        <option value="initiated">Initiated</option>
+                        <option value="yes">Yes</option>
+                      </select>
+                    ) : (
+                      <span className="text-xs text-gray-300" title="No matching lead found">—</span>
+                    )}
+                  </td>
                   <td className="px-4 py-3">
                     <span className="font-mono text-xs text-gray-500">{p.razorpayPaymentId || p.razorpayOrderId}</span>
                     {p.verifiedVia && <span className="block text-[11px] text-gray-300">via {p.verifiedVia}</span>}
@@ -189,7 +218,7 @@ export default function PaymentsPage() {
                 </tr>
                 {isOpen && (
                   <tr className="bg-gray-50/70">
-                    <td colSpan={6} className="px-6 py-4">
+                    <td colSpan={7} className="px-6 py-4">
                       {challans.length === 0 ? (
                         <p className="text-xs text-gray-400">No challan breakdown was recorded for this payment.</p>
                       ) : (

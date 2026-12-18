@@ -272,8 +272,41 @@ export class AdminService {
       }),
     ]);
 
+    // Link each payment to its CRM lead (by phone, else vehicle) so the
+    // "challan settled" status stays in sync with the Leads page — the lead is
+    // the single source of truth. Batched into one query to avoid N+1.
+    const norm10 = (s?: string | null) => (s || '').replace(/\D/g, '').slice(-10);
+    const normVeh = (s?: string | null) => (s || '').toUpperCase().replace(/[\s-]/g, '');
+    const phones = Array.from(new Set(items.map((p) => norm10(p.customerPhone)).filter((x) => x.length === 10)));
+    const vehicles = Array.from(new Set(items.map((p) => normVeh(p.vehicleNumber)).filter(Boolean)));
+
+    const or: Prisma.LeadWhereInput[] = [];
+    if (phones.length) or.push({ mobileNumber: { in: phones } });
+    if (vehicles.length) or.push({ vehicleNumber: { in: vehicles } });
+    const leads = or.length
+      ? await this.prisma.lead.findMany({
+          where: { OR: or },
+          orderBy: { createdAt: 'desc' },
+          select: { id: true, mobileNumber: true, vehicleNumber: true, challanSettled: true },
+        })
+      : [];
+
+    const byPhone = new Map<string, (typeof leads)[number]>();
+    const byVehicle = new Map<string, (typeof leads)[number]>();
+    for (const l of leads) {
+      const ph = norm10(l.mobileNumber);
+      if (ph && !byPhone.has(ph)) byPhone.set(ph, l); // most recent wins (ordered desc)
+      const v = normVeh(l.vehicleNumber);
+      if (v && !byVehicle.has(v)) byVehicle.set(v, l);
+    }
+
+    const itemsWithLead = items.map((p) => {
+      const lead = byPhone.get(norm10(p.customerPhone)) || byVehicle.get(normVeh(p.vehicleNumber));
+      return { ...p, leadId: lead?.id ?? null, challanSettled: lead?.challanSettled ?? null };
+    });
+
     return {
-      items, // all money amounts are in paise — divide by 100 for rupees
+      items: itemsWithLead, // all money amounts are in paise — divide by 100 for rupees
       pagination: { page, limit, total, totalPages: Math.max(1, Math.ceil(total / limit)) },
     };
   }
