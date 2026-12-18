@@ -431,6 +431,13 @@ function ChallanResults({ challans, confirmed, paidCount = 0, vehicleNumber = ''
         </div>
       ) : tab === 'pending' && pending.length > 0 ? (
         <div className="space-y-6">
+          {/* Why pay now — understated, honest urgency */}
+          <div className="rounded-xl bg-amber-50/60 px-3.5 py-2.5">
+            <p className="text-[12.5px] leading-snug text-gray-600">
+              <span className="font-semibold text-gray-800">Clear these soon.</span> Unpaid challans can block RC renewal, raise penalties, and escalate to court.
+            </p>
+          </div>
+
           {/* Online challans — selectable, payable */}
           {onlinePending.length > 0 && (
             <div>
@@ -613,9 +620,14 @@ function PriceBreakdownSheet({ pricing, onClose, onPay }: { pricing: ReturnType<
             <p className="text-xl font-black text-gray-900">{formatINR(pricing.total)}</p>
           </div>
 
+          <div className="mt-3 flex items-center justify-center gap-1.5 rounded-xl bg-amber-50 py-2 text-[12px] font-bold text-amber-700">
+            <span aria-hidden="true">🇮🇳</span>
+            India&apos;s lowest challan fee · flat ₹49/challan
+          </div>
+
           <button
             onClick={onPay}
-            className="mt-4 w-full rounded-xl bg-[#f5c842] py-3.5 text-base font-bold text-[#1c1c24] transition-colors hover:bg-amber-300"
+            className="mt-3 w-full rounded-xl bg-[#f5c842] py-3.5 text-base font-bold text-[#1c1c24] transition-colors hover:bg-amber-300"
           >
             Proceed to Pay {formatINR(pricing.total)}
           </button>

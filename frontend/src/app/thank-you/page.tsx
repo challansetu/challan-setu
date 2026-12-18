@@ -9,7 +9,6 @@ import { Navbar } from '@/components/Navbar';
 import { Button } from '@/components/ui/Button';
 import { PublicChallanSection } from '@/components/EparivahanChallanSection';
 import { ConfettiEffect } from '@/components/ConfettiEffect';
-import { RenewalBanner } from '@/app/motor-insurance/components/RenewalBanner';
 
 const WA_NUMBER = '918796323876';
 
@@ -76,23 +75,10 @@ export default function ThankYouPage({
               {/* Left column */}
               <div className="space-y-4">
 
-                {/* Challan sections */}
+                {/* Challan sections — the primary action on this page */}
                 {vehicleNumber && (
                   <PublicChallanSection vehicleNumber={vehicleNumber} />
                 )}
-
-                {/* Insurance FOMO */}
-                <div className="rounded-2xl bg-white shadow-sm overflow-hidden">
-                  <div className="px-4 pt-4 pb-2">
-                    <h2 className="text-sm font-black text-gray-900">
-                      🚨 Expired insurance can get you <span className="text-red-600">another challan</span>
-                    </h2>
-                    <p className="text-xs text-gray-500 mt-0.5">
-                      No valid insurance = ₹2,000 fine. Renew in 2 minutes.
-                    </p>
-                  </div>
-                  <RenewalBanner className="bg-white pb-4" />
-                </div>
 
               </div>
 
