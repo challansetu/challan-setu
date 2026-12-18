@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import useSWR from "swr";
-import { Search, Phone, Car, Mail, IndianRupee, RefreshCw, ChevronDown } from "lucide-react";
+import { Search, Phone, Car, Mail, IndianRupee, RefreshCw, ChevronDown, Copy, Check, MessageCircle } from "lucide-react";
 import { adminApi, type AdminPayment } from "@/lib/admin-api";
 import { Badge } from "@/components/admin/ui/Badge";
 import { Pagination } from "@/components/admin/ui/Pagination";
@@ -33,6 +33,18 @@ function rupees(paise: number | null | undefined): string {
   return `₹${v.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
+// WhatsApp follow-up for an incomplete (created/failed) payment, personalised
+// with the payer's first name (falls back to a neutral greeting).
+function followUpMessage(name?: string | null): string {
+  const who = (name || "").trim().split(/\s+/)[0] || "there";
+  return (
+    `Hello ${who}! 😊\n\n` +
+    `Greetings from Challan Setu!\n\n` +
+    `We noticed that your payment was not completed. Did you face any issues while making the payment?\n\n` +
+    `Please let us know. We're here to help you and ensure a smooth experience! 😊`
+  );
+}
+
 function StatCard({ label, value, sub, accent }: { label: string; value: string; sub?: string; accent?: boolean }) {
   return (
     <div className={`rounded-xl border p-4 ${accent ? "border-emerald-200 bg-emerald-50/60" : "border-gray-200 bg-white"}`}>
@@ -49,6 +61,14 @@ export default function PaymentsPage() {
   const [searchInput, setSearchInput] = useState("");
   const [search, setSearch] = useState("");
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
+  const [copied, setCopied] = useState<string | null>(null);
+
+  function copyText(text: string, key: string) {
+    navigator.clipboard?.writeText(text).then(() => {
+      setCopied(key);
+      setTimeout(() => setCopied((c) => (c === key ? null : c)), 1500);
+    });
+  }
 
   function toggleRow(id: string) {
     setExpanded((prev) => {
@@ -160,6 +180,16 @@ export default function PaymentsPage() {
                     <p className="font-semibold text-gray-900">{p.customerName || "—"}</p>
                     <span className="mt-0.5 flex items-center gap-1 text-xs text-gray-500">
                       <Phone className="h-3 w-3" /> {p.customerPhone || "—"}
+                      {p.customerPhone && (
+                        <button
+                          type="button"
+                          onClick={(e) => { e.stopPropagation(); copyText(p.customerPhone!, `${p.id}-phone`); }}
+                          className="ml-0.5 text-gray-300 hover:text-gray-600"
+                          title="Copy mobile number"
+                        >
+                          {copied === `${p.id}-phone` ? <Check className="h-3 w-3 text-emerald-500" /> : <Copy className="h-3 w-3" />}
+                        </button>
+                      )}
                     </span>
                     {p.customerEmail && (
                       <span className="mt-0.5 flex items-center gap-1 text-xs text-gray-400">
@@ -170,6 +200,16 @@ export default function PaymentsPage() {
                   <td className="px-4 py-3">
                     <span className="flex items-center gap-1 font-medium text-gray-700">
                       <Car className="h-3.5 w-3.5 text-gray-400" /> {p.vehicleNumber || "—"}
+                      {p.vehicleNumber && (
+                        <button
+                          type="button"
+                          onClick={(e) => { e.stopPropagation(); copyText(p.vehicleNumber!, `${p.id}-veh`); }}
+                          className="ml-0.5 text-gray-300 hover:text-gray-600"
+                          title="Copy vehicle number"
+                        >
+                          {copied === `${p.id}-veh` ? <Check className="h-3 w-3 text-emerald-500" /> : <Copy className="h-3 w-3" />}
+                        </button>
+                      )}
                     </span>
                     {p.challanCount ? (
                       <span className="mt-0.5 flex items-center gap-1 text-xs text-gray-400">
@@ -206,13 +246,21 @@ export default function PaymentsPage() {
                         <option value="initiated">Initiated</option>
                         <option value="yes">Yes</option>
                       </select>
-                    ) : (
-                      <span
-                        className="text-xs text-gray-300"
-                        title={p.status === "PAID" ? "No matching lead found" : "Only available once paid"}
+                    ) : p.status === "CREATED" || p.status === "FAILED" ? (
+                      <button
+                        type="button"
+                        onClick={(e) => { e.stopPropagation(); copyText(followUpMessage(p.customerName), `${p.id}-msg`); }}
+                        className="inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-white px-2 py-1 text-xs font-semibold text-gray-600 hover:border-amber-300 hover:text-amber-700"
+                        title="Copy follow-up message for this customer"
                       >
-                        —
-                      </span>
+                        {copied === `${p.id}-msg` ? (
+                          <><Check className="h-3 w-3 text-emerald-500" /> Copied</>
+                        ) : (
+                          <><MessageCircle className="h-3 w-3" /> Follow-up</>
+                        )}
+                      </button>
+                    ) : (
+                      <span className="text-xs text-gray-300" title="No matching lead found">—</span>
                     )}
                   </td>
                   <td className="px-4 py-3">
