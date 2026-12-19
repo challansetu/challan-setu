@@ -5,7 +5,7 @@ import { createPortal } from 'react-dom';
 import { CheckCircle2, Loader2, Calendar, MapPin, ShieldCheck, ArrowRight, X, Hash, ChevronRight, Clock, Lock, AlertTriangle, ChevronUp, Check, Phone, Download, Info } from 'lucide-react';
 import { challansApi, paymentsApi, type ChallanEntry } from '@/lib/api';
 import { downloadInvoicePdf, SUPPORT_PHONE, SUPPORT_PHONE_RAW } from '@/lib/invoice';
-import { computePricing, formatINR, CONVENIENCE_FEE_PER_CHALLAN, GATEWAY_FEE_PERCENT } from '@/lib/pricing';
+import { computePricing, formatINR, CONVENIENCE_FEE_BASE, CONVENIENCE_FEE_PERCENT, GATEWAY_FEE_PERCENT } from '@/lib/pricing';
 import { useChallanCheckout, type CheckoutStatus, type CheckoutResult } from '@/lib/useChallanCheckout';
 
 interface Props {
@@ -606,10 +606,14 @@ function PriceBreakdownSheet({ pricing, onClose, onPay }: { pricing: ReturnType<
             />
             <Row
               label="Convenience fee"
-              sub={`₹${CONVENIENCE_FEE_PER_CHALLAN} × ${pricing.count}`}
-              value={formatINR(pricing.convenienceFee)}
+              sub={`₹${CONVENIENCE_FEE_BASE} × ${pricing.count} ${pricing.count === 1 ? 'challan' : 'challans'}`}
+              value={formatINR(pricing.baseFee)}
             />
-            <Row label="GST (18%)" value={formatINR(pricing.gst)} />
+            <Row
+              label="Processing fee"
+              sub={`${CONVENIENCE_FEE_PERCENT}% of challan amount`}
+              value={formatINR(pricing.percentFee)}
+            />
             {pricing.gatewayFee > 0 && (
               <Row label={`Payment gateway (${GATEWAY_FEE_PERCENT}%)`} value={formatINR(pricing.gatewayFee)} />
             )}
@@ -622,7 +626,7 @@ function PriceBreakdownSheet({ pricing, onClose, onPay }: { pricing: ReturnType<
 
           <div className="mt-3 flex items-center justify-center gap-1.5 rounded-xl bg-amber-50 py-2 text-[12px] font-bold text-amber-700">
             <span aria-hidden="true">🇮🇳</span>
-            India&apos;s lowest challan fee · flat ₹49/challan
+            India&apos;s lowest challan fee · flat ₹39/challan
           </div>
 
           <button
@@ -632,7 +636,7 @@ function PriceBreakdownSheet({ pricing, onClose, onPay }: { pricing: ReturnType<
             Proceed to Pay {formatINR(pricing.total)}
           </button>
           <p className="mt-2 text-center text-[11px] text-gray-400">
-            Challan amount is paid to the government. Convenience fee is our service charge (incl. GST).
+            Challan amount is paid to the government. Convenience fee is our service charge.
           </p>
         </div>
       </div>

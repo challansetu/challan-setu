@@ -8,14 +8,14 @@ import { computePricing } from '@/lib/pricing';
 // ─── Constants ────────────────────────────────────────────────────────────────
 // Competitor convenience fees as a % of the challan, derived from their listed
 // pricing on a ₹1,000 challan (Cars24 ≈ ₹1,128, Spinny ≈ ₹1,211). ChallanSetu is
-// a FLAT ₹49 + 18% GST per challan (see lib/pricing) — never a percentage.
+// priced per challan (₹39 base + 2.9%, no GST — see lib/pricing).
 
 const PLATFORM_A_CONVENIENCE_RATE = 0.128; // "cars28"
 const PLATFORM_B_CONVENIENCE_RATE = 0.211; // "stinny"
 const MAX_CHALLAN_AMOUNT          = 500000;
 const DEMO_AMOUNT                 = 1000;
 
-function calcOurPrice(n: number)  { return Math.floor(computePricing([n]).total); } // challan + ₹49 + GST
+function calcOurPrice(n: number)  { return Math.floor(computePricing([n]).total); } // challan + convenience fee
 function calcPlatformA(n: number) { return Math.round(n * (1 + PLATFORM_A_CONVENIENCE_RATE)); }
 function calcPlatformB(n: number) { return Math.round(n * (1 + PLATFORM_B_CONVENIENCE_RATE)); }
 function formatINR(n: number) {
@@ -126,7 +126,7 @@ export function SavingsCalculator() {
                     <div className="min-w-0 flex-1">
                       <p className="text-[13px] sm:text-sm font-bold text-gray-900 leading-none mb-0.5 sm:mb-1 mt-0.5">ChallanSetu</p>
                       <p className="text-[9px] sm:text-[10px] text-amber-600 font-semibold leading-none whitespace-nowrap truncate py-0.5">
-                        Flat ₹49 fee + GST
+                        Flat ₹49 fee
                       </p>
                     </div>
                   </div>
@@ -227,7 +227,7 @@ export function SavingsCalculator() {
               <div className="px-5 py-2.5 bg-gray-50 border-t border-gray-100 flex items-center gap-2">
                 <Info className="w-3 h-3 text-gray-300 flex-shrink-0" />
                 <p className="text-[11px] text-gray-400 flex-1">
-                  ChallanSetu charges a flat ₹49 per challan + 18% GST. Competitor totals are indicative, based on typical platform convenience fees.
+                  ChallanSetu charges a flat ₹49 per challan. Competitor totals are indicative, based on typical platform convenience fees.
                 </p>
               </div>
 

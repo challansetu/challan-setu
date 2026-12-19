@@ -57,7 +57,7 @@ const STEPS = [
 const WHY = [
   { icon: Clock, title: 'Minutes, not hours', text: 'Skip the government portal maze — check and pay in one simple flow.' },
   { icon: ShieldCheck, title: 'Secure payments', text: 'Payments are processed over a 256-bit encrypted, PCI-compliant gateway.' },
-  { icon: FileText, title: 'Clear pricing & invoice', text: 'Full cost breakdown up front, plus a downloadable GST invoice for every payment.' },
+  { icon: FileText, title: 'Clear pricing & invoice', text: 'Full cost breakdown up front, plus a downloadable invoice for every payment.' },
 ];
 
 const FAQS = [

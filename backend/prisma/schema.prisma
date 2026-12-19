@@ -460,6 +460,10 @@ model Payment {
   convenienceFee Int? // our fee (pre-GST)
   gstAmount      Int?
   gatewayFee     Int?
+  // Actual Razorpay commission on the captured payment (paise). `razorpayFee` is
+  // all-in (already includes Razorpay's own GST); net profit = convenienceFee − razorpayFee.
+  razorpayFee    Int?
+  paymentMethod  String? // upi | card | netbanking | wallet — the rail Razorpay charged on
   challansJson   Json? // snapshot of the selected challans at order time
   // Idempotency: the same selection (vehicle + challans + total) reuses the order
   dedupeKey      String? @unique

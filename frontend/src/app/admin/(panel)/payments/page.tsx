@@ -114,10 +114,10 @@ export default function PaymentsPage() {
       {/* Stats */}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
         <StatCard label="Collected today" value={rupees(stats?.todayCollectedPaise)} />
-        <StatCard label="Profit today" value={rupees(stats?.todayProfitPaise)} sub="our fee (₹49/challan)" accent />
-        <StatCard label="This month" value={rupees(stats?.monthCollectedPaise)} sub={`profit ${rupees(stats?.monthProfitPaise)}`} />
+        <StatCard label="Net profit today" value={rupees(stats?.todayNetProfitPaise)} sub={`after Razorpay · gross ${rupees(stats?.todayProfitPaise)}`} accent />
+        <StatCard label="This month" value={rupees(stats?.monthCollectedPaise)} sub={`net profit ${rupees(stats?.monthNetProfitPaise)}`} />
         <StatCard label="Total collected" value={rupees(stats?.totalCollectedPaise)} sub={`${stats?.paidCount ?? 0} successful`} />
-        <StatCard label="Total profit" value={rupees(stats?.totalProfitPaise)} sub="all convenience fees" accent />
+        <StatCard label="Total net profit" value={rupees(stats?.totalNetProfitPaise)} sub={`after ${rupees(stats?.totalGatewayFeePaise)} Razorpay fees`} accent />
         <StatCard label="Refunded" value={rupees(stats?.totalRefundedPaise)} sub={`${stats?.failedCount ?? 0} failed`} />
       </div>
 
@@ -299,7 +299,9 @@ export default function PaymentsPage() {
                           <div className="flex flex-wrap gap-x-5 gap-y-1 pt-1 text-xs text-gray-500">
                             {p.challanAmount != null && <span>Challan total: <b className="text-gray-700">{rupees(p.challanAmount)}</b></span>}
                             {p.convenienceFee != null && <span>Convenience fee: <b className="text-gray-700">{rupees(p.convenienceFee)}</b></span>}
-                            {p.gstAmount != null && <span>GST: <b className="text-gray-700">{rupees(p.gstAmount)}</b></span>}
+                            {p.gstAmount ? <span>GST: <b className="text-gray-700">{rupees(p.gstAmount)}</b></span> : null}
+                            {p.razorpayFee != null && <span>Razorpay{p.paymentMethod ? ` (${p.paymentMethod})` : ''}: <b className="text-gray-700">−{rupees(p.razorpayFee)}</b></span>}
+                            {p.netProfitPaise != null && <span>Net profit: <b className="text-emerald-700">{p.feeEstimated ? '≈' : ''}{rupees(p.netProfitPaise)}</b></span>}
                             <span>Total paid: <b className="text-gray-900">{rupees(p.amount)}</b></span>
                           </div>
                         </div>

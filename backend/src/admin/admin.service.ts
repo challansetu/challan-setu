@@ -1,6 +1,7 @@
 import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../config/prisma.service';
 import { UserLifecycleStatus, AdminRole, Prisma, PaymentStatus } from '@prisma/client';
+import { estimateGatewayFeePaise } from '../payments/challan-pricing';
 
 @Injectable()
 export class AdminService {
@@ -262,6 +263,8 @@ export class AdminService {
           convenienceFee: true,
           gstAmount: true,
           gatewayFee: true,
+          razorpayFee: true,
+          paymentMethod: true,
           challansJson: true,
           refundStatus: true,
           refundedAmount: true,
@@ -302,7 +305,13 @@ export class AdminService {
 
     const itemsWithLead = items.map((p) => {
       const lead = byPhone.get(norm10(p.customerPhone)) || byVehicle.get(normVeh(p.vehicleNumber));
-      return { ...p, leadId: lead?.id ?? null, challanSettled: lead?.challanSettled ?? null };
+      // Net profit = our convenience fee − Razorpay's actual commission (all-in). Only
+      // meaningful once PAID. Older paid rows have no stored fee → estimate at 2.36%.
+      const isPaid = p.status === PaymentStatus.PAID;
+      const feeEstimated = isPaid && p.razorpayFee == null;
+      const gatewayPaise = p.razorpayFee ?? (isPaid ? estimateGatewayFeePaise(p.amount) : 0);
+      const netProfitPaise = isPaid ? (p.convenienceFee ?? 0) - gatewayPaise : null;
+      return { ...p, leadId: lead?.id ?? null, challanSettled: lead?.challanSettled ?? null, netProfitPaise, feeEstimated };
     });
 
     return {
@@ -322,18 +331,30 @@ export class AdminService {
     startOfMonth.setHours(0, 0, 0, 0);
 
     const paid: Prisma.PaymentWhereInput = { status: PaymentStatus.PAID };
-    // Our profit per payment is the convenience fee (the ₹49/challan service
-    // charge, pre-GST) — the challan amount is remitted to the govt, so only the
-    // convenience fee is revenue we keep.
-    const sum = { amount: true, convenienceFee: true } as const;
-    const [paidCount, failedCount, allAgg, todayAgg, monthAgg, refundAgg] = await Promise.all([
+    // Gross revenue per payment is the convenience fee (challan amount is remitted to
+    // govt). NET profit subtracts Razorpay's actual commission (razorpayFee, all-in).
+    // Legacy paid rows have no stored fee → estimate those at 2.36% of their amount.
+    const sum = { amount: true, convenienceFee: true, razorpayFee: true } as const;
+    const legacyFeeSum = { amount: true } as const;
+    const legacy = { ...paid, razorpayFee: null }; // paid rows missing a stored fee
+    const [paidCount, failedCount, allAgg, todayAgg, monthAgg, refundAgg, legacyAll, legacyToday, legacyMonth] = await Promise.all([
       this.prisma.payment.count({ where: paid }),
       this.prisma.payment.count({ where: { status: { in: [PaymentStatus.FAILED, PaymentStatus.VERIFICATION_FAILED] } } }),
       this.prisma.payment.aggregate({ _sum: sum, where: paid }),
       this.prisma.payment.aggregate({ _sum: sum, where: { ...paid, createdAt: { gte: startOfToday } } }),
       this.prisma.payment.aggregate({ _sum: sum, where: { ...paid, createdAt: { gte: startOfMonth } } }),
       this.prisma.payment.aggregate({ _sum: { refundedAmount: true }, where: paid }),
+      this.prisma.payment.aggregate({ _sum: legacyFeeSum, where: legacy }),
+      this.prisma.payment.aggregate({ _sum: legacyFeeSum, where: { ...legacy, createdAt: { gte: startOfToday } } }),
+      this.prisma.payment.aggregate({ _sum: legacyFeeSum, where: { ...legacy, createdAt: { gte: startOfMonth } } }),
     ]);
+
+    // Total gateway cost for a window = stored real fees + estimated fee for legacy rows.
+    const gateway = (agg: typeof allAgg, legacyAgg: typeof legacyAll) =>
+      (agg._sum.razorpayFee ?? 0) + estimateGatewayFeePaise(legacyAgg._sum.amount ?? 0);
+    const allGateway = gateway(allAgg, legacyAll);
+    const todayGateway = gateway(todayAgg, legacyToday);
+    const monthGateway = gateway(monthAgg, legacyMonth);
 
     // Amounts in paise.
     const result = {
@@ -343,10 +364,18 @@ export class AdminService {
       todayCollectedPaise: todayAgg._sum.amount ?? 0,
       monthCollectedPaise: monthAgg._sum.amount ?? 0,
       totalRefundedPaise: refundAgg._sum.refundedAmount ?? 0,
-      // Profit = convenience fee kept by us.
+      // Gross profit = convenience fee kept by us (before Razorpay's cut).
       totalProfitPaise: allAgg._sum.convenienceFee ?? 0,
       todayProfitPaise: todayAgg._sum.convenienceFee ?? 0,
       monthProfitPaise: monthAgg._sum.convenienceFee ?? 0,
+      // Razorpay commission (real + estimated for legacy rows).
+      totalGatewayFeePaise: allGateway,
+      todayGatewayFeePaise: todayGateway,
+      monthGatewayFeePaise: monthGateway,
+      // NET profit = gross − Razorpay commission.
+      totalNetProfitPaise: (allAgg._sum.convenienceFee ?? 0) - allGateway,
+      todayNetProfitPaise: (todayAgg._sum.convenienceFee ?? 0) - todayGateway,
+      monthNetProfitPaise: (monthAgg._sum.convenienceFee ?? 0) - monthGateway,
     };
     this.setCached('payments-stats', result, 15_000);
     return result;

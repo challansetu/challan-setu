@@ -71,6 +71,17 @@ export class PaymentsService {
     return allowed[from]?.includes(to) ?? false;
   }
 
+  // Razorpay's captured payment/order entity carries the real commission:
+  // `fee` is the all-in cut (already includes Razorpay's GST) and `method` the rail.
+  // We persist these on the PAID transition so admin net profit = convenienceFee − fee
+  // is exact rather than estimated. Only set when present (null on authorize/order.paid).
+  private capturedFeeFields(entity: any): Prisma.PaymentUpdateInput {
+    const out: Prisma.PaymentUpdateInput = {};
+    if (typeof entity?.fee === 'number') out.razorpayFee = entity.fee;
+    if (typeof entity?.method === 'string') out.paymentMethod = entity.method;
+    return out;
+  }
+
   private async applyStatus(
     orderId: string,
     current: PaymentStatus,
@@ -177,8 +188,9 @@ export class PaymentsService {
   // ─── Challan settlement order (server-computed, validated, idempotent) ───────────
   // The amount is NEVER taken from the client: we re-fetch the authoritative
   // (cached) challans for the vehicle, verify each selected challan is a real
-  // ONLINE pending one, then compute ₹49/challan + 18% GST (+ optional gateway fee)
-  // server-side. Court challans are rejected. The same selection reuses its order.
+  // ONLINE pending one, then compute the convenience fee (₹39 + 2.9%/challan, no GST,
+  // + optional gateway fee) server-side. Court challans are rejected. The same
+  // selection reuses its order.
   async createChallanOrder(dto: CreateChallanOrderDto) {
     const client = this.getClient();
     const vehicle = dto.vehicleNumber.toUpperCase().replace(/[\s-]/g, '');
@@ -485,6 +497,7 @@ export class PaymentsService {
           razorpayPaymentId: paymentEntity?.id ?? payment.razorpayPaymentId,
           verifiedVia: payment.verifiedVia ?? 'webhook',
           lastSyncedAt: new Date(),
+          ...this.capturedFeeFields(paymentEntity),
         });
         break;
       case 'payment.authorized':
@@ -594,6 +607,7 @@ export class PaymentsService {
         razorpayPaymentId: captured?.id,
         verifiedVia: 'reconciliation',
         lastSyncedAt: new Date(),
+        ...this.capturedFeeFields(captured),
       });
       return 'PAID';
     }
@@ -617,7 +631,7 @@ export class PaymentsService {
   private async resolveFromRazorpayStatus(orderId: string, current: PaymentStatus, rp: any, via: string) {
     switch (rp?.status) {
       case 'captured':
-        await this.applyStatus(orderId, current, 'PAID', { razorpayPaymentId: rp.id, verifiedVia: via, lastSyncedAt: new Date() });
+        await this.applyStatus(orderId, current, 'PAID', { razorpayPaymentId: rp.id, verifiedVia: via, lastSyncedAt: new Date(), ...this.capturedFeeFields(rp) });
         return { success: true, status: 'PAID' as const, orderId };
       case 'authorized':
         await this.applyStatus(orderId, current, 'AUTHORIZED', { razorpayPaymentId: rp.id, lastSyncedAt: new Date() });
