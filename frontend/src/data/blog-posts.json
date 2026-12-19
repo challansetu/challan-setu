@@ -54,5 +54,37 @@
     "date": "2026-06-20",
     "image": "/blog/cover-claim-motor-insurance.svg",
     "category": "Insurance Guide"
+  },
+  {
+    "slug": "how-to-pay-traffic-challan-online",
+    "title": "How to Pay a Traffic Challan Online in India (2026)",
+    "excerpt": "Paying a traffic challan online takes minutes once you know which portal it sits on. Here is how to pay on Parivahan, state portals and Virtual Courts, and when settling costs far less than paying full.",
+    "date": "2026-12-18",
+    "image": "/blog/cover-pay-online.svg",
+    "category": "Challan Guide"
+  },
+  {
+    "slug": "traffic-challan-fine-list-india",
+    "title": "Traffic Challan Fine List in India (2026): Every Violation and Penalty",
+    "excerpt": "How much is the fine for no helmet, overspeeding, drunk driving or no insurance? Here is the complete 2026 traffic challan fine list in India, with amounts and important notes.",
+    "date": "2026-12-17",
+    "image": "/blog/cover-fine-list.svg",
+    "category": "Challan Guide"
+  },
+  {
+    "slug": "check-challan-by-vehicle-number",
+    "title": "How to Check a Challan by Vehicle Number (Free, All India)",
+    "excerpt": "You only need your vehicle number to check pending traffic challans anywhere in India. Here are the free ways that actually work, and what to do if a challan does not show up.",
+    "date": "2026-12-16",
+    "image": "/blog/cover-vehicle-number.svg",
+    "category": "Challan Guide"
+  },
+  {
+    "slug": "how-to-dispute-wrong-challan",
+    "title": "Got a Wrong Traffic Challan? How to Dispute and Remove It",
+    "excerpt": "Camera enforcement is not perfect, and wrong challans do happen. Here is how to dispute an incorrect traffic challan in India, step by step, and get it cancelled.",
+    "date": "2026-12-15",
+    "image": "/blog/cover-dispute-challan.svg",
+    "category": "Challan Guide"
   }
 ]

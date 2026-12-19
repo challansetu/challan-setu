@@ -310,8 +310,11 @@ export class AdminService {
       const isPaid = p.status === PaymentStatus.PAID;
       const feeEstimated = isPaid && p.razorpayFee == null;
       const gatewayPaise = p.razorpayFee ?? (isPaid ? estimateGatewayFeePaise(p.amount) : 0);
+      // Settled to bank = what Razorpay actually credits us = amount − their fee.
+      const settledToBankPaise = isPaid ? p.amount - gatewayPaise : null;
+      // Net profit = settled − challan amount remitted to govt = convenience fee − fee.
       const netProfitPaise = isPaid ? (p.convenienceFee ?? 0) - gatewayPaise : null;
-      return { ...p, leadId: lead?.id ?? null, challanSettled: lead?.challanSettled ?? null, netProfitPaise, feeEstimated };
+      return { ...p, leadId: lead?.id ?? null, challanSettled: lead?.challanSettled ?? null, settledToBankPaise, netProfitPaise, feeEstimated };
     });
 
     return {
@@ -344,9 +347,9 @@ export class AdminService {
       this.prisma.payment.aggregate({ _sum: sum, where: { ...paid, createdAt: { gte: startOfToday } } }),
       this.prisma.payment.aggregate({ _sum: sum, where: { ...paid, createdAt: { gte: startOfMonth } } }),
       this.prisma.payment.aggregate({ _sum: { refundedAmount: true }, where: paid }),
-      this.prisma.payment.aggregate({ _sum: legacyFeeSum, where: legacy }),
-      this.prisma.payment.aggregate({ _sum: legacyFeeSum, where: { ...legacy, createdAt: { gte: startOfToday } } }),
-      this.prisma.payment.aggregate({ _sum: legacyFeeSum, where: { ...legacy, createdAt: { gte: startOfMonth } } }),
+      this.prisma.payment.aggregate({ _sum: legacyFeeSum, _count: true, where: legacy }),
+      this.prisma.payment.aggregate({ _sum: legacyFeeSum, _count: true, where: { ...legacy, createdAt: { gte: startOfToday } } }),
+      this.prisma.payment.aggregate({ _sum: legacyFeeSum, _count: true, where: { ...legacy, createdAt: { gte: startOfMonth } } }),
     ]);
 
     // Total gateway cost for a window = stored real fees + estimated fee for legacy rows.
@@ -372,10 +375,16 @@ export class AdminService {
       totalGatewayFeePaise: allGateway,
       todayGatewayFeePaise: todayGateway,
       monthGatewayFeePaise: monthGateway,
-      // NET profit = gross − Razorpay commission.
+      // Settled to bank = collected − Razorpay commission (what actually lands in the bank).
+      totalSettledToBankPaise: (allAgg._sum.amount ?? 0) - allGateway,
+      todaySettledToBankPaise: (todayAgg._sum.amount ?? 0) - todayGateway,
+      monthSettledToBankPaise: (monthAgg._sum.amount ?? 0) - monthGateway,
+      // NET profit = gross − Razorpay commission (settled − challan paid to govt).
       totalNetProfitPaise: (allAgg._sum.convenienceFee ?? 0) - allGateway,
       todayNetProfitPaise: (todayAgg._sum.convenienceFee ?? 0) - todayGateway,
       monthNetProfitPaise: (monthAgg._sum.convenienceFee ?? 0) - monthGateway,
+      // How many paid rows still use an estimated (not real Razorpay) fee → prompt a backfill.
+      estimatedFeeCount: legacyAll._count ?? undefined,
     };
     this.setCached('payments-stats', result, 15_000);
     return result;

@@ -113,13 +113,19 @@ export default function PaymentsPage() {
 
       {/* Stats */}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
-        <StatCard label="Collected today" value={rupees(stats?.todayCollectedPaise)} />
+        <StatCard label="Collected today" value={rupees(stats?.todayCollectedPaise)} sub={`in bank ${rupees(stats?.todaySettledToBankPaise)}`} />
         <StatCard label="Net profit today" value={rupees(stats?.todayNetProfitPaise)} sub={`after Razorpay · gross ${rupees(stats?.todayProfitPaise)}`} accent />
         <StatCard label="This month" value={rupees(stats?.monthCollectedPaise)} sub={`net profit ${rupees(stats?.monthNetProfitPaise)}`} />
-        <StatCard label="Total collected" value={rupees(stats?.totalCollectedPaise)} sub={`${stats?.paidCount ?? 0} successful`} />
-        <StatCard label="Total net profit" value={rupees(stats?.totalNetProfitPaise)} sub={`after ${rupees(stats?.totalGatewayFeePaise)} Razorpay fees`} accent />
+        <StatCard label="Total settled to bank" value={rupees(stats?.totalSettledToBankPaise)} sub={`after ${rupees(stats?.totalGatewayFeePaise)} Razorpay fees`} />
+        <StatCard label="Total net profit" value={rupees(stats?.totalNetProfitPaise)} sub={`${rupees(stats?.totalCollectedPaise)} collected`} accent />
         <StatCard label="Refunded" value={rupees(stats?.totalRefundedPaise)} sub={`${stats?.failedCount ?? 0} failed`} />
       </div>
+
+      {stats?.estimatedFeeCount ? (
+        <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs text-amber-800">
+          <b>{stats.estimatedFeeCount}</b> older payment{stats.estimatedFeeCount === 1 ? '' : 's'} use an <b>estimated</b> Razorpay fee (≈ 2.36%). Run the fee backfill to replace these with the exact fee Razorpay charged, so profit and settled-to-bank are 100% accurate.
+        </div>
+      ) : null}
 
       {/* Controls */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -300,7 +306,8 @@ export default function PaymentsPage() {
                             {p.challanAmount != null && <span>Challan total: <b className="text-gray-700">{rupees(p.challanAmount)}</b></span>}
                             {p.convenienceFee != null && <span>Convenience fee: <b className="text-gray-700">{rupees(p.convenienceFee)}</b></span>}
                             {p.gstAmount ? <span>GST: <b className="text-gray-700">{rupees(p.gstAmount)}</b></span> : null}
-                            {p.razorpayFee != null && <span>Razorpay{p.paymentMethod ? ` (${p.paymentMethod})` : ''}: <b className="text-gray-700">−{rupees(p.razorpayFee)}</b></span>}
+                            {p.razorpayFee != null && <span>Razorpay{p.paymentMethod ? ` (${p.paymentMethod})` : ''}: <b className="text-gray-700">−{p.feeEstimated ? '≈' : ''}{rupees(p.razorpayFee)}</b></span>}
+                            {p.settledToBankPaise != null && <span>In bank: <b className="text-gray-700">{p.feeEstimated ? '≈' : ''}{rupees(p.settledToBankPaise)}</b></span>}
                             {p.netProfitPaise != null && <span>Net profit: <b className="text-emerald-700">{p.feeEstimated ? '≈' : ''}{rupees(p.netProfitPaise)}</b></span>}
                             <span>Total paid: <b className="text-gray-900">{rupees(p.amount)}</b></span>
                           </div>

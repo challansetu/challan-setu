@@ -1336,6 +1336,354 @@ const POSTS: BlogPost[] = [
     ctaHtml:
       "Make sure you are never caught with a lapsed policy. Check your motor insurance status free on <a href='/motor-insurance' class='font-semibold underline underline-offset-2'>challansetu.com</a>, and if it is expiring, compare renewal quotes from 20+ insurers and find better value.",
   },
+
+  // ─── Post 8: How to pay a challan online ─────────────────────────────────────
+  {
+    slug: "how-to-pay-traffic-challan-online",
+    coverImage: "/blog/cover-pay-online.svg",
+    metaTitle: "How to Pay a Traffic Challan Online in India (2026) | ChallanSetu",
+    metaDescription:
+      "A clear, step-by-step guide to pay your traffic challan online in 2026, on Parivahan, mParivahan, state portals and Virtual Courts, plus when to settle instead of paying full.",
+    title: "How to Pay a Traffic Challan Online in India (2026)",
+    category: "Challan Guide",
+    publishedAt: "2026-12-18",
+    readingTime: 6,
+    excerpt:
+      "Paying a traffic challan online takes minutes once you know which portal it sits on. Here is how to pay on Parivahan, state portals and Virtual Courts, and when settling costs far less than paying full.",
+    sections: [
+      {
+        blocks: [
+          {
+            kind: "p",
+            html: "Paying a traffic challan online in India takes only a few minutes, once you know <strong>where</strong> your challan actually sits. The confusing part is that a single challan can live in one of three places: the central Parivahan e-challan system, your state traffic police portal, or a Virtual Court if it has already been sent to a magistrate. Pay on the wrong one and the challan keeps showing as pending. This guide shows you exactly how to pay on each, and when paying the full amount is not your cheapest option.",
+          },
+        ],
+      },
+      {
+        heading: "Step 1: Find where your challan is",
+        blocks: [
+          {
+            kind: "p",
+            html: "Before paying, check your pending challans against your vehicle number. Most e-challans appear on the national Parivahan portal. If a challan was escalated to court, it will instead show on the Virtual Courts portal. Start with Parivahan, and only move to the court route if the challan does not appear there.",
+          },
+        ],
+      },
+      {
+        heading: "Step 2: Pay on Parivahan (works for most states)",
+        blocks: [
+          {
+            kind: "steps",
+            items: [
+              { title: "Open echallan.parivahan.gov.in", html: "Go to the official e-challan portal on any browser." },
+              { title: "Click Check Challan Status", html: "Choose to search by vehicle number, challan number, or driving licence number." },
+              { title: "Enter your details and the captcha", html: "Your pending challans linked to the vehicle will be listed with amount and offence." },
+              { title: "Click Pay Now on the challan", html: "Pay using UPI, net banking, or debit/credit card." },
+              { title: "Save the payment receipt", html: "Download the receipt. The status can take 24 to 72 hours to update to Paid." },
+            ],
+          },
+        ],
+      },
+      {
+        heading: "State traffic police portals",
+        blocks: [
+          {
+            kind: "p",
+            html: "Some states also run their own payment portals in addition to Parivahan. If your challan does not show on Parivahan, try your state portal:",
+          },
+          {
+            kind: "table",
+            headers: ["State", "Where to pay", "Notes"],
+            rows: [
+              ["Delhi", "Parivahan / Delhi Traffic Police", "Most Delhi e-challans are payable on Parivahan"],
+              ["Maharashtra", "State e-challan portal", "Mumbai and Pune camera challans appear here first"],
+              ["Uttar Pradesh", "Parivahan", "Noida, Ghaziabad and Lucknow challans"],
+              ["Karnataka", "State traffic police portal", "Bengaluru challans may show here before Parivahan"],
+              ["Telangana", "State e-challan portal", "Hyderabad traffic challans"],
+            ],
+          },
+        ],
+      },
+      {
+        heading: "Challans that have gone to a Virtual Court",
+        blocks: [
+          {
+            kind: "p",
+            html: "If an e-challan is ignored for long enough, it can be forwarded to a Virtual Court. These appear on the Virtual Courts portal (vcourts.gov.in), where you search by challan or vehicle number and pay the fine the magistrate has set. A court challan cannot be paid on Parivahan. For a full breakdown, read our guide on <a href='/blog/court-challan-vs-online-challan' class='text-primary-600 underline underline-offset-2 hover:text-primary-700'>court challan vs online challan</a>.",
+          },
+        ],
+      },
+      {
+        heading: "When you should not just pay the full amount",
+        blocks: [
+          {
+            kind: "strong_bullets",
+            items: [
+              { label: "The fine is high", text: "Large challans, such as overspeeding or multiple offences, can sometimes be settled for less through a legal Lok Adalat settlement." },
+              { label: "You believe the challan is wrong", text: "If the challan was issued incorrectly, you can dispute it instead of paying. See our guide on disputing a wrong challan." },
+              { label: "You have several pending challans", text: "Clearing many challans at once is where a settlement can save the most." },
+            ],
+          },
+          {
+            kind: "p",
+            html: "Ignoring a challan is never the answer, it does not expire and only creates problems at RC renewal, insurance claims, and police checkpoints. Read <a href='/blog/what-happens-if-you-dont-pay-challan' class='text-primary-600 underline underline-offset-2 hover:text-primary-700'>what happens if you do not pay a challan</a> for the full picture.",
+          },
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Can I pay a traffic challan online for any state?", a: "Most states route e-challans through the central Parivahan portal, so you can pay there regardless of state. A few states also have their own portals. Challans that have gone to court are paid separately on the Virtual Courts portal." },
+      { q: "Why is my challan not showing when I try to pay?", a: "A challan can take 24 to 72 hours to appear after being issued. If it still does not show after a week, it may be a court challan rather than an e-challan, which is managed on the Virtual Courts portal. ChallanSetu can help you trace it." },
+      { q: "Is there a fee to pay a challan online?", a: "Paying directly on the government Parivahan portal is free apart from the fine itself. A third-party payment platform may add a small convenience fee for the service it provides." },
+      { q: "Can I pay someone else's challan?", a: "Yes. Challans are linked to a vehicle, so anyone with the vehicle number can look up and pay a pending challan for it." },
+    ],
+    ctaHtml:
+      "Not sure whether to pay the full amount or settle? Enter your vehicle number on <a href='/' class='font-semibold underline underline-offset-2'>challansetu.com</a>. We will check your pending challans for free and show you the cheapest legal option, with a real lawyer handling any Lok Adalat settlement on your behalf.",
+  },
+
+  // ─── Post 9: Traffic challan fine list ───────────────────────────────────────
+  {
+    slug: "traffic-challan-fine-list-india",
+    coverImage: "/blog/cover-fine-list.svg",
+    metaTitle: "Traffic Challan Fine List in India 2026: Every Penalty | ChallanSetu",
+    metaDescription:
+      "The full 2026 traffic challan fine list in India under the Motor Vehicles Act, from no helmet and overspeeding to drunk driving and no insurance, with amounts and notes.",
+    title: "Traffic Challan Fine List in India (2026): Every Violation and Penalty",
+    category: "Challan Guide",
+    publishedAt: "2026-12-17",
+    readingTime: 7,
+    excerpt:
+      "How much is the fine for no helmet, overspeeding, drunk driving or no insurance? Here is the complete 2026 traffic challan fine list in India, with amounts and important notes.",
+    sections: [
+      {
+        blocks: [
+          {
+            kind: "p",
+            html: "Traffic fines in India jumped sharply after the Motor Vehicles (Amendment) Act, 2019 came into force, and many violations now cost several thousand rupees in a single challan. The table below lists the common violations and their penalties. Keep one thing in mind: these are the amounts set in the central Act, and each state is allowed to notify its own compounding amounts, so your actual challan may be a little higher or lower.",
+          },
+        ],
+      },
+      {
+        heading: "The 2026 traffic fine list",
+        blocks: [
+          {
+            kind: "table",
+            headers: ["Violation", "Typical penalty", "Notes"],
+            rows: [
+              ["Driving without a valid licence", "Rs 5,000", "Also applies to letting an unlicensed person drive"],
+              ["Driving without insurance", "Rs 2,000 (first), Rs 4,000 (repeat)", "May include community service"],
+              ["No helmet (two-wheeler)", "Rs 1,000", "Up to 3-month licence disqualification"],
+              ["No seatbelt", "Rs 1,000", "Applies to driver and front passenger"],
+              ["Over-speeding", "Rs 1,000 to 2,000 (LMV), Rs 2,000 to 4,000 (heavy)", "Licence may be seized for repeat offences"],
+              ["Using a mobile phone while driving", "Rs 1,000 to 5,000", "Treated as dangerous driving"],
+              ["Drunk driving", "Rs 10,000 and/or up to 6 months jail", "Higher penalty and jail for repeat offences"],
+              ["Jumping a red light / dangerous driving", "Rs 1,000 to 5,000", ""],
+              ["No pollution (PUC) certificate", "Rs 10,000", "Also attracts possible prosecution"],
+              ["Driving without registration (RC)", "Rs 5,000", "Second offence is higher"],
+              ["Over-loading of passengers", "Rs 200 per extra passenger", "Common for autos and cabs"],
+              ["Not giving way to emergency vehicles", "Rs 10,000", "Includes ambulances and fire engines"],
+              ["Driving by a minor", "Rs 25,000 + up to 3 years jail", "Guardian or owner is held liable, RC cancelled for 12 months"],
+            ],
+          },
+          {
+            kind: "p",
+            html: "Figures are based on the Motor Vehicles (Amendment) Act, 2019. States notify their own compounding amounts, so always check the exact amount on your challan.",
+          },
+        ],
+      },
+      {
+        heading: "Why fines feel so much higher now",
+        blocks: [
+          {
+            kind: "p",
+            html: "The 2019 amendment raised penalties many times over to deter repeat violations, and the spread of camera-based enforcement means more violations are now recorded automatically. It is common to find two or three camera challans against a vehicle that the owner never knew about, which is why checking your pending challans regularly matters.",
+          },
+        ],
+      },
+      {
+        heading: "What if the total is more than you can pay at once",
+        blocks: [
+          {
+            kind: "p",
+            html: "If your pending challans add up to a large amount, do not simply ignore them, an unpaid challan does not expire and resurfaces at the worst time. For eligible challans a legal Lok Adalat settlement can reduce the burden. Learn how it works in our guide to <a href='/blog/lok-adalat-challan-settlement' class='text-primary-600 underline underline-offset-2 hover:text-primary-700'>Lok Adalat challan settlement</a>.",
+          },
+        ],
+      },
+    ],
+    faqs: [
+      { q: "How much is the fine for not wearing a helmet?", a: "The penalty for riding without a helmet is typically Rs 1,000, and your driving licence can be disqualified for up to three months. The exact amount can vary by state." },
+      { q: "What is the fine for drunk driving in India?", a: "Drunk driving attracts a fine of Rs 10,000 and/or imprisonment of up to six months for a first offence, with higher penalties and longer jail terms for repeat offences." },
+      { q: "Are traffic fines the same in every state?", a: "No. The Motor Vehicles Act sets base penalties, but each state can notify its own compounding amounts, so the same violation can cost different amounts in different states." },
+      { q: "Can high challan amounts be reduced?", a: "For eligible challans, a legal settlement through Lok Adalat can reduce the amount payable. ChallanSetu can review your challans and tell you if this is possible." },
+    ],
+    ctaHtml:
+      "Want to know the exact amount pending against your vehicle? Enter your number on <a href='/' class='font-semibold underline underline-offset-2'>challansetu.com</a> for a free check, and we will tell you whether a legal settlement can bring the total down.",
+  },
+
+  // ─── Post 10: Check challan by vehicle number ────────────────────────────────
+  {
+    slug: "check-challan-by-vehicle-number",
+    coverImage: "/blog/cover-vehicle-number.svg",
+    metaTitle: "How to Check a Challan by Vehicle Number (Free, All India) | ChallanSetu",
+    metaDescription:
+      "Check pending traffic challans by vehicle number for free, anywhere in India. Step-by-step on Parivahan, mParivahan and ChallanSetu, plus why a challan may not show.",
+    title: "How to Check a Challan by Vehicle Number (Free, All India)",
+    category: "Challan Guide",
+    publishedAt: "2026-12-16",
+    readingTime: 5,
+    excerpt:
+      "You only need your vehicle number to check pending traffic challans anywhere in India. Here are the free ways that actually work, and what to do if a challan does not show up.",
+    sections: [
+      {
+        blocks: [
+          {
+            kind: "p",
+            html: "All you need to check your traffic challans is your vehicle registration number. Camera-based enforcement means challans are often issued without the driver being stopped, so checking regularly is the only way to catch them early, before they pile up or escalate. Here are the free methods that work across India.",
+          },
+        ],
+      },
+      {
+        heading: "Method 1: Parivahan e-challan portal",
+        blocks: [
+          {
+            kind: "steps",
+            items: [
+              { title: "Open echallan.parivahan.gov.in", html: "The official national e-challan portal." },
+              { title: "Click Check Challan Status", html: "Select search by vehicle number." },
+              { title: "Enter your registration number and captcha", html: "All pending challans linked to the vehicle appear, with amount and offence." },
+            ],
+          },
+        ],
+      },
+      {
+        heading: "Method 2: mParivahan app",
+        blocks: [
+          {
+            kind: "p",
+            html: "The mParivahan app from the Ministry of Road Transport gives the same challan data in a cleaner mobile interface. Install it, search your vehicle number, and open the challan tab to see pending challans.",
+          },
+        ],
+      },
+      {
+        heading: "Method 3: Check and settle with ChallanSetu",
+        blocks: [
+          {
+            kind: "p",
+            html: "Enter your vehicle number on ChallanSetu and we fetch your pending challans for you, then tell you whether each one can simply be paid or settled legally for less. It is free to check and there is no court visit. This is also the fastest way to see court challans that may not show on Parivahan.",
+          },
+        ],
+      },
+      {
+        heading: "Why a challan might not show up",
+        blocks: [
+          {
+            kind: "ul",
+            items: [
+              "It was issued recently, challans can take 24 to 72 hours to appear.",
+              "It is a court challan, which is managed on the Virtual Courts portal rather than Parivahan.",
+              "The registration number was entered with a typo, always double-check the exact format.",
+            ],
+          },
+          {
+            kind: "p",
+            html: "For checking in the capital specifically, see our detailed guide on <a href='/blog/how-to-check-pending-challan-delhi' class='text-primary-600 underline underline-offset-2 hover:text-primary-700'>how to check a pending challan in Delhi</a>.",
+          },
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Can I check a challan with only the vehicle number?", a: "Yes. The vehicle registration number alone is enough to look up all pending challans against it on Parivahan, mParivahan or ChallanSetu." },
+      { q: "Is checking a challan free?", a: "Yes. Checking your challan status on Parivahan, mParivahan or ChallanSetu is completely free. You only pay the fine or settlement if you choose to clear the challan." },
+      { q: "Can I check challans for a car I just bought?", a: "Yes, but any challans issued before the transfer are tied to the vehicle, so check the pending challans before completing the purchase so they do not become your liability." },
+      { q: "How often should I check my challans?", a: "Because camera challans are issued silently, checking once a month, and before any RC or insurance renewal, is a good habit." },
+    ],
+    ctaHtml:
+      "Check your pending challans in seconds. Enter your vehicle number on <a href='/' class='font-semibold underline underline-offset-2'>challansetu.com</a> for a free, all-India check, and see whether paying or settling legally is cheaper for you.",
+  },
+
+  // ─── Post 11: Dispute a wrong challan ────────────────────────────────────────
+  {
+    slug: "how-to-dispute-wrong-challan",
+    coverImage: "/blog/cover-dispute-challan.svg",
+    metaTitle: "Got a Wrong Traffic Challan? How to Dispute and Remove It | ChallanSetu",
+    metaDescription:
+      "Received an incorrect traffic challan? Here is how to dispute a wrong e-challan in India, where to file the grievance, what proof helps, and what to do if it has gone to court.",
+    title: "Got a Wrong Traffic Challan? How to Dispute and Remove It",
+    category: "Challan Guide",
+    publishedAt: "2026-12-15",
+    readingTime: 6,
+    excerpt:
+      "Camera enforcement is not perfect, and wrong challans do happen. Here is how to dispute an incorrect traffic challan in India, step by step, and get it cancelled.",
+    sections: [
+      {
+        blocks: [
+          {
+            kind: "p",
+            html: "Automated camera enforcement issues millions of challans, and not all of them are correct. Number plates get misread, a challan meant for another vehicle lands on yours, or you are fined for a lane you were never in. The good news is that a genuinely wrong challan can be disputed and cancelled. Here is how to do it properly.",
+          },
+        ],
+      },
+      {
+        heading: "Common reasons a challan is wrong",
+        blocks: [
+          {
+            kind: "ul",
+            items: [
+              "The number plate was misread by the camera and the challan belongs to a different vehicle.",
+              "You had already sold the vehicle before the date of the violation.",
+              "The vehicle type on the challan does not match your vehicle.",
+              "The location or the offence does not match where you actually were.",
+              "A duplicate challan was issued for the same single offence.",
+            ],
+          },
+        ],
+      },
+      {
+        heading: "How to raise a dispute",
+        blocks: [
+          {
+            kind: "steps",
+            items: [
+              { title: "Gather your evidence first", html: "Photos of your number plate, the vehicle, toll or fuel receipts, GPS history, or anything that proves where the vehicle was." },
+              { title: "Open the challan on the official portal", html: "Find the challan on Parivahan or your state traffic police portal using your vehicle number." },
+              { title: "Use the grievance or dispute option", html: "Many state portals and the Parivahan grievance system let you raise a complaint against a specific challan with supporting documents." },
+              { title: "Submit details clearly", html: "State the challan number, the reason it is wrong, and attach your proof. Keep the reference number you receive." },
+              { title: "Follow up", html: "Track the grievance status. If it is accepted, the challan is cancelled; if rejected, you can escalate to the traffic police office." },
+            ],
+          },
+        ],
+      },
+      {
+        heading: "What proof helps the most",
+        blocks: [
+          {
+            kind: "strong_bullets",
+            items: [
+              { label: "A clear photo of your number plate", text: "This is the single most useful proof when a camera misreads a plate, as it shows the actual registration." },
+              { label: "Proof of location", text: "Toll receipts, fuel bills, or location history that show your vehicle was elsewhere at the time." },
+              { label: "Proof of sale or transfer", text: "If you sold the vehicle before the violation date, the sale or transfer paperwork shifts liability." },
+            ],
+          },
+        ],
+      },
+      {
+        heading: "If the wrong challan has gone to court",
+        blocks: [
+          {
+            kind: "p",
+            html: "If an incorrect challan was escalated to a Virtual Court before you could dispute it, the process changes, you may need to contest it before the magistrate rather than through the grievance portal. A lawyer can represent the case so you do not have to appear in person. To understand the difference, read <a href='/blog/court-challan-vs-online-challan' class='text-primary-600 underline underline-offset-2 hover:text-primary-700'>court challan vs online challan</a>.",
+          },
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Can a wrong traffic challan be cancelled?", a: "Yes. If a challan was issued incorrectly, for example due to a misread number plate or a sold vehicle, you can raise a dispute with supporting proof and have it cancelled through the grievance process." },
+      { q: "Where do I complain about a wrong challan?", a: "Use the grievance or dispute option on the Parivahan portal or your state traffic police portal, attach your evidence, and keep the reference number. If it has gone to court, the matter is contested before the magistrate." },
+      { q: "What if I sold my vehicle but still got the challan?", a: "If the violation date is after you sold the vehicle, submit the sale or transfer documents as proof. Completing the RC transfer promptly after a sale prevents this problem." },
+      { q: "How long does a challan dispute take?", a: "It varies by state and by how clear your evidence is. A well-documented dispute with a clear number-plate photo is resolved fastest. ChallanSetu can guide you on eligible cases." },
+    ],
+    ctaHtml:
+      "Think a challan against your vehicle is wrong? Enter your number on <a href='/' class='font-semibold underline underline-offset-2'>challansetu.com</a>. We will review your pending challans and guide you on whether to dispute, pay, or settle, with lawyer support where it is needed.",
+  },
 ];
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────

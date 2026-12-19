@@ -65,6 +65,7 @@ export interface AdminPayment {
   gatewayFee: number | null; // paise
   razorpayFee: number | null; // paise — Razorpay's actual commission (all-in)
   paymentMethod: string | null; // upi | card | netbanking | wallet
+  settledToBankPaise: number | null; // paise — amount − Razorpay fee (lands in bank)
   netProfitPaise: number | null; // paise — convenienceFee − Razorpay fee (null until PAID)
   feeEstimated: boolean; // true when the Razorpay fee was estimated (legacy row)
   // Snapshot of the exact challans paid for (amounts in rupees).
@@ -97,9 +98,13 @@ export interface PaymentsStats {
   totalGatewayFeePaise: number; // Razorpay commission (real + estimated for legacy)
   todayGatewayFeePaise: number;
   monthGatewayFeePaise: number;
+  totalSettledToBankPaise: number; // collected − Razorpay commission (lands in bank)
+  todaySettledToBankPaise: number;
+  monthSettledToBankPaise: number;
   totalNetProfitPaise: number; // gross − Razorpay commission
   todayNetProfitPaise: number;
   monthNetProfitPaise: number;
+  estimatedFeeCount?: number; // paid rows still using an estimated (not real Razorpay) fee
 }
 
 export const adminApi = {

@@ -1,0 +1,46 @@
+<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4c1d95"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="pill" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ddd6fe"/>
+      <stop offset="100%" stop-color="#fcd34d"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="680" cy="-30" r="200" fill="white" opacity="0.05"/>
+  <circle cx="730" cy="480" r="160" fill="white" opacity="0.04"/>
+  <circle cx="40" cy="380" r="130" fill="white" opacity="0.04"/>
+
+  <pattern id="dp" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1" fill="white" opacity="0.07"/>
+  </pattern>
+  <rect width="800" height="450" fill="url(#dp)"/>
+
+  <rect x="60" y="60" width="130" height="28" rx="14" fill="white" opacity="0.12"/>
+  <text x="125" y="79" text-anchor="middle" font-size="11" font-weight="700" fill="white" letter-spacing="1">CHALLAN GUIDE</text>
+
+  <text x="60" y="148" font-size="40" font-weight="900" fill="white" letter-spacing="-0.5">Got a Wrong</text>
+  <text x="60" y="198" font-size="40" font-weight="900" fill="white" letter-spacing="-0.5">Traffic Challan?</text>
+  <text x="60" y="248" font-size="40" font-weight="900" fill="#ddd6fe" letter-spacing="-0.5">Dispute &amp; Remove It</text>
+
+  <rect x="60" y="270" width="60" height="3" rx="2" fill="url(#pill)"/>
+
+  <rect x="60" y="295" width="110" height="32" rx="8" fill="white" opacity="0.1"/>
+  <text x="115" y="316" text-anchor="middle" font-size="12" fill="white" opacity="0.9">Raise Grievance</text>
+  <rect x="180" y="295" width="90" height="32" rx="8" fill="white" opacity="0.1"/>
+  <text x="225" y="316" text-anchor="middle" font-size="12" fill="white" opacity="0.9">Add Proof</text>
+  <rect x="280" y="295" width="90" height="32" rx="8" fill="white" opacity="0.1"/>
+  <text x="325" y="316" text-anchor="middle" font-size="12" fill="white" opacity="0.9">Cancelled</text>
+
+  <rect x="540" y="120" width="170" height="210" rx="16" fill="white" opacity="0.08"/>
+  <text x="625" y="205" text-anchor="middle" font-size="76" font-weight="900" fill="#fca5a5">!</text>
+  <rect x="560" y="236" width="130" height="34" rx="9" fill="#fcd34d"/>
+  <text x="625" y="259" text-anchor="middle" font-size="13" font-weight="800" fill="#4c1d95">File Dispute</text>
+  <text x="625" y="300" text-anchor="middle" font-size="11" fill="rgba(255,255,255,0.6)">Misread plate?</text>
+
+  <text x="60" y="415" font-size="12" fill="rgba(255,255,255,0.4)">challansetu.com</text>
+</svg>

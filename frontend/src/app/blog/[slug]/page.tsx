@@ -36,11 +36,13 @@ export async function generateMetadata({
       url: `${SITE_URL}/blog/${post.slug}`,
       type: 'article',
       publishedTime: post.publishedAt,
+      images: [{ url: `${SITE_URL}${coverImage}`, width: 800, height: 450, alt: post.title }],
     },
     twitter: {
       card: 'summary_large_image',
       title: post.metaTitle,
       description: post.metaDescription,
+      images: [`${SITE_URL}${coverImage}`],
     },
   };
 }
