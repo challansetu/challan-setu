@@ -104,6 +104,13 @@ export class AdminController {
     return this.adminService.getPaymentsStats();
   }
 
+  @Get('payments/settlements')
+  @AdminRoles(AdminRole.ADMIN, AdminRole.SUPER_ADMIN)
+  @ApiOperation({ summary: 'Actual Razorpay bank settlements (net deposited + UTR)' })
+  async getSettlements() {
+    return this.adminService.getSettlements();
+  }
+
   // ─── Leads ────────────────────────────────────────────────────────────────
 
   @Get('leads')

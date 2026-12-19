@@ -2,6 +2,7 @@ import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../config/prisma.service';
 import { UserLifecycleStatus, AdminRole, Prisma, PaymentStatus } from '@prisma/client';
 import { estimateGatewayFeePaise } from '../payments/challan-pricing';
+import Razorpay = require('razorpay');
 
 @Injectable()
 export class AdminService {
@@ -387,6 +388,63 @@ export class AdminService {
       estimatedFeeCount: legacyAll._count ?? undefined,
     };
     this.setCached('payments-stats', result, 15_000);
+    return result;
+  }
+
+  private rzpClient: any = null;
+  private getRazorpay(): any {
+    if (this.rzpClient) return this.rzpClient;
+    const key_id = process.env.RAZORPAY_KEY_ID;
+    const key_secret = process.env.RAZORPAY_KEY_SECRET;
+    if (!key_id || !key_secret) return null;
+    this.rzpClient = new Razorpay({ key_id, key_secret });
+    return this.rzpClient;
+  }
+
+  /**
+   * Actual bank settlements from Razorpay — the real money credited to the bank
+   * (net), with UTR and date, so admins can reconcile against the bank statement.
+   * Live from the Razorpay Settlements API (cached 60s), not computed from payments.
+   */
+  async getSettlements() {
+    const cached = this.getCached<any>('settlements');
+    if (cached) return cached;
+
+    const rzp = this.getRazorpay();
+    if (!rzp) return { configured: false, items: [], totalNetPaise: 0, totalDeductionPaise: 0 };
+
+    let res: any;
+    try {
+      res = await rzp.settlements.all({ count: 50 });
+    } catch (e: any) {
+      this.logger.error(`Razorpay settlements fetch failed: ${e?.message ?? e}`);
+      return { configured: true, error: true, items: [], totalNetPaise: 0, totalDeductionPaise: 0 };
+    }
+
+    const items = (res?.items ?? []).map((s: any) => {
+      const net = s.amount ?? 0; // net amount credited to bank (paise)
+      const fees = s.fees ?? 0; // platform fee (paise)
+      const tax = s.tax ?? 0; // GST on fee (paise)
+      return {
+        id: s.id,
+        netPaise: net,
+        feesPaise: fees,
+        taxPaise: tax,
+        deductionPaise: fees + tax,
+        grossPaise: net + fees + tax,
+        utr: s.utr ?? null,
+        status: s.status, // created | processed | failed
+        createdAt: s.created_at ? new Date(s.created_at * 1000).toISOString() : null,
+      };
+    });
+
+    const result = {
+      configured: true,
+      items,
+      totalNetPaise: items.reduce((a: number, b: any) => a + b.netPaise, 0),
+      totalDeductionPaise: items.reduce((a: number, b: any) => a + b.deductionPaise, 0),
+    };
+    this.setCached('settlements', result, 60_000);
     return result;
   }
 

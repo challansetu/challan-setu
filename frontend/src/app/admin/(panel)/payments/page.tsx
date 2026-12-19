@@ -93,6 +93,11 @@ export default function PaymentsPage() {
   const { data: stats } = useSWR("admin-payments-stats", () => adminApi.paymentsStats(), {
     refreshInterval: 30_000,
   });
+  const [showSettlements, setShowSettlements] = useState(false);
+  const { data: settlements } = useSWR(
+    showSettlements ? "admin-settlements" : null,
+    () => adminApi.settlements(),
+  );
 
   const items = data?.items ?? [];
 
@@ -126,6 +131,89 @@ export default function PaymentsPage() {
           <b>{stats.estimatedFeeCount}</b> older payment{stats.estimatedFeeCount === 1 ? '' : 's'} use an <b>estimated</b> Razorpay fee (≈ 2.36%). Run the fee backfill to replace these with the exact fee Razorpay charged, so profit and settled-to-bank are 100% accurate.
         </div>
       ) : null}
+
+      {/* Bank settlements — actual money Razorpay deposited (live from Razorpay) */}
+      <div className="rounded-xl border border-gray-200 bg-white">
+        <button
+          onClick={() => setShowSettlements((s) => !s)}
+          className="flex w-full items-center justify-between px-4 py-3 text-left"
+        >
+          <div>
+            <p className="text-sm font-semibold text-gray-900">Bank settlements</p>
+            <p className="text-xs text-gray-400">Actual money Razorpay deposited to your bank account, with UTR</p>
+          </div>
+          <ChevronDown className={`h-4 w-4 text-gray-400 transition-transform ${showSettlements ? "rotate-180" : ""}`} />
+        </button>
+        {showSettlements && (
+          <div className="border-t border-gray-100 px-4 py-3">
+            {!settlements ? (
+              <p className="text-sm text-gray-400">Loading settlements…</p>
+            ) : settlements.configured === false ? (
+              <p className="text-sm text-gray-400">Razorpay keys not configured on the server.</p>
+            ) : settlements.error ? (
+              <p className="text-sm text-red-500">Could not load settlements from Razorpay. Try again shortly.</p>
+            ) : settlements.items.length === 0 ? (
+              <p className="text-sm text-gray-400">No settlements yet.</p>
+            ) : (
+              <>
+                <p className="mb-3 text-xs text-gray-500">
+                  Total deposited to bank: <b className="text-gray-800">{rupees(settlements.totalNetPaise)}</b> · after{" "}
+                  <b className="text-gray-800">{rupees(settlements.totalDeductionPaise)}</b> Razorpay fees
+                </p>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-sm">
+                    <thead>
+                      <tr className="text-left text-xs uppercase tracking-wide text-gray-400">
+                        <th className="py-1 pr-4 font-medium">Deposited to bank</th>
+                        <th className="py-1 pr-4 font-medium">UTR</th>
+                        <th className="py-1 pr-4 font-medium">Date</th>
+                        <th className="py-1 pr-4 font-medium">Status</th>
+                        <th className="py-1 pr-4 font-medium">Gross / fees</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {settlements.items.map((s) => (
+                        <tr key={s.id} className="border-t border-gray-50">
+                          <td className="py-2 pr-4 font-bold text-gray-900">{rupees(s.netPaise)}</td>
+                          <td className="py-2 pr-4">
+                            {s.utr ? (
+                              <button
+                                onClick={() => copyText(s.utr!, s.id)}
+                                className="inline-flex items-center gap-1 font-mono text-xs text-gray-600 hover:text-gray-900"
+                              >
+                                {s.utr} {copied === s.id ? <Check className="h-3 w-3 text-emerald-500" /> : <Copy className="h-3 w-3" />}
+                              </button>
+                            ) : (
+                              <span className="text-gray-300">-</span>
+                            )}
+                          </td>
+                          <td className="py-2 pr-4 text-gray-500">{s.createdAt ? formatDateTime(s.createdAt) : "-"}</td>
+                          <td className="py-2 pr-4">
+                            <span
+                              className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold ${
+                                s.status === "processed"
+                                  ? "bg-emerald-100 text-emerald-700"
+                                  : s.status === "failed"
+                                    ? "bg-red-100 text-red-700"
+                                    : "bg-amber-100 text-amber-700"
+                              }`}
+                            >
+                              {s.status === "processed" ? "Deposited" : s.status === "created" ? "On the way" : s.status}
+                            </span>
+                          </td>
+                          <td className="py-2 pr-4 text-xs text-gray-400">
+                            {rupees(s.grossPaise)} / -{rupees(s.deductionPaise)}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </>
+            )}
+          </div>
+        )}
+      </div>
 
       {/* Controls */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

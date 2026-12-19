@@ -107,6 +107,26 @@ export interface PaymentsStats {
   estimatedFeeCount?: number; // paid rows still using an estimated (not real Razorpay) fee
 }
 
+export interface BankSettlement {
+  id: string;
+  netPaise: number; // actually credited to bank
+  feesPaise: number;
+  taxPaise: number;
+  deductionPaise: number;
+  grossPaise: number;
+  utr: string | null;
+  status: string; // created | processed | failed
+  createdAt: string | null;
+}
+
+export interface SettlementsResponse {
+  configured: boolean;
+  error?: boolean;
+  items: BankSettlement[];
+  totalNetPaise: number;
+  totalDeductionPaise: number;
+}
+
 export const adminApi = {
   login: async (email: string, password: string) => {
     const res = await axiosInstance.post<{
@@ -154,6 +174,11 @@ export const adminApi = {
 
   paymentsStats: async () => {
     const res = await axiosInstance.get<PaymentsStats>("/admin/payments/stats");
+    return res.data;
+  },
+
+  settlements: async () => {
+    const res = await axiosInstance.get<SettlementsResponse>("/admin/payments/settlements");
     return res.data;
   },
 
