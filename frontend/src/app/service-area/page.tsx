@@ -80,7 +80,7 @@ export default function ServiceAreaPage() {
               <MapPin className="w-6 h-6 text-amber-500" />
             </div>
             <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-3">
-              Our Service Area
+              Challan Settlement Service Area in Delhi NCR
             </h1>
             <p className="text-gray-500 text-lg">
               ChallanSetu currently serves <strong>Delhi, Noida, Gurgaon, Ghaziabad, and Faridabad</strong>. We are focused on Delhi NCR and expanding to more cities soon.

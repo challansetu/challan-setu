@@ -38,7 +38,8 @@ export function Navbar({ vehicleNumber }: NavbarProps = {}) {
   }, []);
 
   return (
-    <nav className="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-100/80">
+    <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-100/80">
+      <nav aria-label="Primary">
       <div className="container-app">
         <div className="flex items-center justify-between h-16">
           {/* Logo, or vehicle info on the thank-you page */}
@@ -194,6 +195,7 @@ export function Navbar({ vehicleNumber }: NavbarProps = {}) {
           </div>
         )}
       </div>
-    </nav>
+      </nav>
+    </header>
   );
 }

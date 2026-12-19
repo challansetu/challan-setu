@@ -6,12 +6,12 @@ import { JsonLd, faqSchema, breadcrumbSchema } from '@/components/seo/JsonLd';
 import { ArrowRight, HelpCircle } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Traffic Challan FAQ – Check & Settle Challans Online | ChallanSetu' },
+  title: { absolute: 'Traffic Challan FAQ: Check & Settle Online | ChallanSetu' },
   description:
     'How to check and settle your traffic challan online. Learn how Lok Adalat works, what documents you need, and how ChallanSetu helps you clear your challan hassle-free.',
   alternates: { canonical: '/faq' },
   openGraph: {
-    title: 'Traffic Challan FAQ – Check & Settle Challans Online | ChallanSetu',
+    title: 'Traffic Challan FAQ: Check & Settle Online | ChallanSetu',
     description:
       'How to check and settle your traffic challan online. Learn how Lok Adalat works, what documents you need, and how ChallanSetu helps you clear your challan hassle-free.',
   },

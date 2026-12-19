@@ -1,5 +1,6 @@
-'use client';
-
+// Server component (no client hooks) — the interactive bits live in child islands
+// (HeroForm, Navbar). Keeping this server-rendered ships far less JS on the five
+// high-value /{city}/challan-settlement pages and improves LCP/TTI.
 import Link from 'next/link';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';

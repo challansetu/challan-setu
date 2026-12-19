@@ -19,7 +19,8 @@ export default function robots(): MetadataRoute.Robots {
         disallow: [
           '/api/',
           '/admin/',
-          '/_next/',
+          // NOTE: do NOT block /_next/ — Google needs the render-critical JS/CSS
+          // chunks there to render pages (Google's own guidance).
           '/thank-you',
           '/profile',
         ],

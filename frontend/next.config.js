@@ -97,6 +97,13 @@ const nextConfig = {
     if (isProduction) {
       headers.push(
         {
+          // HSTS — force HTTPS for 2 years incl. subdomains (hardens point 13).
+          source: '/:path*',
+          headers: [
+            { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
+          ],
+        },
+        {
           // Immutable cache for Next.js static chunks (they're content-hashed in production only)
           source: '/_next/static/:path*',
           headers: [

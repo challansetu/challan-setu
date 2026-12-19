@@ -7,7 +7,7 @@ import { JsonLd, breadcrumbSchema, webPageSchema, faqSchema } from '@/components
 import { SITE_URL } from '@/lib/site-url';
 import { TRAFFIC_FINES } from '@/data/traffic-fines';
 
-const TITLE = 'Traffic Fines in India 2026 — Full Challan Amount List | ChallanSetu';
+const TITLE = 'Traffic Fines List in India 2026 (MV Act) | ChallanSetu';
 const DESCRIPTION =
   'Updated list of traffic challan fines in India under the Motor Vehicles Act 2019 — helmet, seat belt, over-speeding, red light, drunk driving, no PUC and more. Check your own pending challans for free.';
 
