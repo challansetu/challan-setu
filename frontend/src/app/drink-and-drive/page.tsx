@@ -578,6 +578,14 @@ export default function DrinkAndDrivePage() {
                     <h4 className="font-bold text-gray-900">Lok Adalat Settlement Guide</h4>
                     <p className="text-sm text-gray-600 mt-1">How court-directed settlement works for traffic violations</p>
                   </Link>
+                  <Link href="/blog/drink-and-drive-challan-settlement" className="p-4 border border-gray-200 rounded-lg hover:shadow-md transition-shadow bg-white">
+                    <h4 className="font-bold text-gray-900">Drink &amp; Drive Challan Settlement</h4>
+                    <p className="text-sm text-gray-600 mt-1">Penalties, Lok Adalat options and legal defence explained</p>
+                  </Link>
+                  <Link href="/blog/license-suspension-appeal-drink-and-drive" className="p-4 border border-gray-200 rounded-lg hover:shadow-md transition-shadow bg-white">
+                    <h4 className="font-bold text-gray-900">License Suspension &amp; Appeal</h4>
+                    <p className="text-sm text-gray-600 mt-1">Appeal options and how to get your licence back</p>
+                  </Link>
                 </div>
               </div>
             </section>

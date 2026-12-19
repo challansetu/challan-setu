@@ -5,7 +5,7 @@ import { JsonLd, breadcrumbSchema } from '@/components/seo/JsonLd';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
-  description: 'ChallanSetu\'s privacy policy - how we collect, use, and protect your personal data.',
+  description: 'ChallanSetu\'s privacy policy: how we collect, use, store and protect your personal data when you check and pay traffic challans online. We never sell your data.',
   alternates: { canonical: '/privacy-policy' },
 };
 

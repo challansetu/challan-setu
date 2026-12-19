@@ -5,7 +5,7 @@ import { JsonLd, breadcrumbSchema } from '@/components/seo/JsonLd';
 
 export const metadata: Metadata = {
   title: 'Terms of Service',
-  description: 'ChallanSetu\'s terms of service - the rules and conditions for using our challan payment platform.',
+  description: 'ChallanSetu\'s terms of service: the rules and conditions for using our traffic challan check, payment and legal settlement platform across Delhi NCR and India.',
   alternates: { canonical: '/terms-of-service' },
 };
 

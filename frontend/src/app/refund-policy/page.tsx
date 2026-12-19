@@ -8,7 +8,7 @@ import { ArrowRight, CheckCircle2 } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'Refund Policy',
   description:
-    'ChallanSetu\'s refund policy for challan payments. Failed payments are refunded automatically. Know your rights.',
+    'ChallanSetu\'s refund policy for traffic challan payments: how refunds work, why failed payments are refunded automatically within 5-7 days, and the convenience fee terms.',
   alternates: { canonical: '/refund-policy' },
 };
 
