@@ -73,6 +73,16 @@ export default function DrinkAndDriveCityPage({ params }: { params: { city: stri
   // Other cities for internal linking
   const otherCities = getAllDrinkDriveCities().filter((c) => c.slug !== city.slug);
 
+  // Direct (non-redirecting) link to this city's challan-settlement page, if one
+  // exists. NCR cities live at /{slug}/challan-settlement, Chandigarh at its pretty
+  // URL; other drink-drive cities have no challan page, so we omit the link.
+  const NCR_SETTLEMENT = ['delhi', 'gurgaon', 'noida', 'ghaziabad', 'faridabad'];
+  const challanSettlementHref = NCR_SETTLEMENT.includes(city.slug)
+    ? `/${city.slug}/challan-settlement`
+    : city.slug === 'chandigarh'
+      ? '/pay-vehicle-challan-in-chandigarh'
+      : null;
+
   return (
     <>
       {/* Structured data */}
@@ -334,10 +344,14 @@ export default function DrinkAndDriveCityPage({ params }: { params: { city: stri
                 </div>
                 <p className="mt-5 text-sm text-gray-500">
                   Also see:{' '}
-                  <Link href={`/pay-vehicle-challan-in-${city.slug}`} className="text-amber-600 hover:text-amber-700 font-medium">
-                    {city.cityName} traffic challan settlement
-                  </Link>
-                  {' '}·{' '}
+                  {challanSettlementHref && (
+                    <>
+                      <Link href={challanSettlementHref} className="text-amber-600 hover:text-amber-700 font-medium">
+                        {city.cityName} traffic challan settlement
+                      </Link>
+                      {' '}·{' '}
+                    </>
+                  )}
                   <Link href="/motor-insurance" className="text-amber-600 hover:text-amber-700 font-medium">
                     Check your motor insurance status
                   </Link>

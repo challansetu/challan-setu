@@ -332,7 +332,7 @@ export default function CityPage({ params }: { params: { city: string } }) {
               {data.relatedCities.map(({ city, slug }) => (
                 <Link
                   key={slug}
-                  href={`/pay-vehicle-challan-in-${slug}`}
+                  href={['delhi', 'gurgaon', 'noida', 'ghaziabad', 'faridabad'].includes(slug) ? `/${slug}/challan-settlement` : `/pay-vehicle-challan-in-${slug}`}
                   className="inline-flex items-center gap-1.5 text-sm font-medium rounded-xl px-4 py-2 border transition-colors hover:opacity-90"
                   style={{ color: BRAND_DARK, background: 'rgba(245,200,66,0.15)', borderColor: 'rgba(245,200,66,0.3)' }}
                 >

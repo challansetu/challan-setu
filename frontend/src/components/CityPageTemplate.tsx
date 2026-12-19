@@ -26,8 +26,27 @@ interface CityPageData {
   serviceArea: string;
 }
 
+// NCR city cluster — used to interlink each city page with its state e-challan
+// page, its drink-and-drive page, and nearby sibling cities (completes the cluster).
+const NCR_CITIES = [
+  { slug: 'delhi', name: 'Delhi' },
+  { slug: 'gurgaon', name: 'Gurgaon' },
+  { slug: 'noida', name: 'Noida' },
+  { slug: 'ghaziabad', name: 'Ghaziabad' },
+  { slug: 'faridabad', name: 'Faridabad' },
+];
+const CITY_STATE: Record<string, { slug: string; name: string }> = {
+  delhi: { slug: 'delhi', name: 'Delhi' },
+  gurgaon: { slug: 'haryana', name: 'Haryana' },
+  noida: { slug: 'uttar-pradesh', name: 'Uttar Pradesh' },
+  ghaziabad: { slug: 'uttar-pradesh', name: 'Uttar Pradesh' },
+  faridabad: { slug: 'haryana', name: 'Haryana' },
+};
+
 export function CityPageTemplate({ city }: { city: CityPageData }) {
   const PAGE_URL = `/${city.slug}/challan-settlement`;
+  const stateLink = CITY_STATE[city.slug];
+  const siblings = NCR_CITIES.filter((c) => c.slug !== city.slug);
 
   return (
     <>
@@ -90,7 +109,11 @@ export function CityPageTemplate({ city }: { city: CityPageData }) {
                 <Link href="/" className="hover:text-gray-700 transition-colors">Home</Link>
               </li>
               <li aria-hidden="true" className="text-gray-300">/</li>
-              <li className="font-medium text-gray-700" aria-current="page">{city.name} Challan Settlement</li>
+              <li>
+                <Link href="/challan-settlement" className="hover:text-gray-700 transition-colors">Challan Settlement</Link>
+              </li>
+              <li aria-hidden="true" className="text-gray-300">/</li>
+              <li className="font-medium text-gray-700" aria-current="page">{city.name}</li>
             </ol>
           </nav>
 
@@ -98,7 +121,7 @@ export function CityPageTemplate({ city }: { city: CityPageData }) {
           <section className="pt-8 pb-8 bg-white" aria-labelledby="local-context">
             <div className="container-app max-w-3xl">
               <h2 id="local-context" className="text-2xl sm:text-3xl font-bold text-gray-900 mb-4">
-                Traffic Challan Settlement in {city.name}
+                About Traffic Challans & Lok Adalat in {city.name}
               </h2>
               <p className="text-gray-600 text-lg leading-relaxed">
                 {city.localContext}
@@ -246,14 +269,38 @@ export function CityPageTemplate({ city }: { city: CityPageData }) {
             <div className="container-app max-w-3xl">
               <h3 id="related" className="text-lg font-bold text-gray-900 mb-6">Related Services & Resources</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {stateLink && (
+                  <Link href={`/e-challan/${stateLink.slug}`} className="p-4 border border-gray-200 rounded-lg hover:shadow-md transition-shadow">
+                    <h4 className="font-bold text-gray-900">{stateLink.name} E-Challan Check</h4>
+                    <p className="text-sm text-gray-600 mt-1">Check pending e-challans across {stateLink.name}</p>
+                  </Link>
+                )}
+                <Link href={`/drink-and-drive/${city.slug}`} className="p-4 border border-gray-200 rounded-lg hover:shadow-md transition-shadow">
+                  <h4 className="font-bold text-gray-900">Drink & Drive in {city.name}</h4>
+                  <p className="text-sm text-gray-600 mt-1">Section 185 settlement help in {city.name}</p>
+                </Link>
                 <Link href="/challan-settlement" className="p-4 border border-gray-200 rounded-lg hover:shadow-md transition-shadow">
                   <h4 className="font-bold text-gray-900">Challan Settlement Overview</h4>
                   <p className="text-sm text-gray-600 mt-1">Learn about settlement options and process</p>
                 </Link>
-                <Link href="/drink-and-drive" className="p-4 border border-gray-200 rounded-lg hover:shadow-md transition-shadow">
-                  <h4 className="font-bold text-gray-900">Drink & Drive Support</h4>
-                  <p className="text-sm text-gray-600 mt-1">Expert guidance for Section 185 cases</p>
+                <Link href="/blog/how-to-pay-traffic-challan-online" className="p-4 border border-gray-200 rounded-lg hover:shadow-md transition-shadow">
+                  <h4 className="font-bold text-gray-900">How to Pay a Challan Online</h4>
+                  <p className="text-sm text-gray-600 mt-1">Step-by-step guide for every state portal</p>
                 </Link>
+              </div>
+
+              {/* Nearby cities — strengthens the NCR sub-cluster */}
+              <h3 className="text-lg font-bold text-gray-900 mt-8 mb-3">Challan Settlement in Nearby Cities</h3>
+              <div className="flex flex-wrap gap-2">
+                {siblings.map((c) => (
+                  <Link
+                    key={c.slug}
+                    href={`/${c.slug}/challan-settlement`}
+                    className="inline-flex items-center rounded-full border border-gray-200 px-3 py-1.5 text-sm text-gray-700 hover:border-amber-400 hover:text-gray-900 transition-colors"
+                  >
+                    {c.name}
+                  </Link>
+                ))}
               </div>
             </div>
           </section>

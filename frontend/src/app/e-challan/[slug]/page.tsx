@@ -276,10 +276,19 @@ export default async function StatePage({ params }: Props) {
   const state = STATES[slug];
   if (!state) notFound();
 
+  // Real per-state data woven into the FAQs so each state page differs materially
+  // (not boilerplate with just the name swapped) — key for avoiding duplicate content.
+  const sm = STATE_META[slug] ?? { capital: '', majorCities: [] as string[], localContent: '' };
+  const topCities = sm.majorCities.slice(0, 3).join(', ');
+
   const faqs = [
     {
       q: `How do I check my e-challan in ${state.name}?`,
-      a: `Enter your ${state.rtoCode}-registered vehicle number on ChallanSetu. We instantly fetch all pending challans linked to your vehicle and show you the offence details, fine amounts, and available options.`,
+      a: `Enter your ${state.rtoCode}-registered vehicle number on ChallanSetu. We instantly fetch all pending challans linked to your vehicle${topCities ? ` across ${topCities} and other ${state.name} cities` : ''}, and show you the offence details, fine amounts, and available options.`,
+    },
+    {
+      q: `Which areas in ${state.name} issue the most challans?`,
+      a: `Camera-based and on-road enforcement in ${state.name} is heaviest in ${topCities || state.name}${sm.capital ? `, with ${sm.capital} seeing the highest volume` : ''}. Most challans are issued by the ${state.authority} for signal jumping, overspeeding, no helmet and no seatbelt. Enter your vehicle number on ChallanSetu to see exactly what is pending against your vehicle.`,
     },
     {
       q: `Can I settle my ${state.name} traffic challan legally?`,
@@ -303,7 +312,7 @@ export default async function StatePage({ params }: Props) {
     },
     {
       q: `What happens if I don't pay my ${state.name} challan?`,
-      a: `Unpaid challans in ${state.name} can result in: (1) Vehicle registration renewal blocked, (2) Detention at police checkpoints, (3) Higher fines over time, (4) Court summons for serious violations. Settle promptly to avoid escalation.`,
+      a: `Unpaid challans in ${state.name} can result in: (1) Vehicle registration renewal blocked, (2) Detention at police checkpoints, (3) Higher fines over time, (4) Court summons for serious violations${sm.capital ? `, typically heard at courts in and around ${sm.capital}` : ''}. The ${state.authority} flags vehicles with multiple pending challans, so settle promptly to avoid escalation.`,
     },
     {
       q: `Can I contest a wrong challan in ${state.name}?`,

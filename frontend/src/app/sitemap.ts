@@ -3,6 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import { getAllCityPages } from '@/data/city-pages';
 import { getAllDrinkDriveCitySlugs } from '@/data/drink-drive-cities';
+import { STATES } from '@/data/e-challan-states';
 import { SITE_URL } from '@/lib/site-url';
 
 interface BlogPost {
@@ -26,16 +27,9 @@ const STANDALONE_POSTS = [
   { slug: 'license-suspension-appeal-drink-and-drive', date: new Date('2026-06-20') },
 ];
 
-const STATE_SLUGS = [
-  'andaman-nicobar', 'andhra-pradesh', 'arunachal-pradesh', 'assam',
-  'bihar', 'chhattisgarh', 'dadra-nagar-haveli', 'daman-diu', 'delhi',
-  'goa', 'gujarat', 'haryana', 'himachal-pradesh', 'jammu-kashmir',
-  'jharkhand', 'karnataka', 'kerala', 'ladakh', 'lakshadweep',
-  'madhya-pradesh', 'maharashtra', 'manipur', 'meghalaya', 'mizoram',
-  'nagaland', 'odisha', 'punjab', 'rajasthan', 'sikkim',
-  'tamil-nadu', 'telangana', 'tripura', 'uttar-pradesh',
-  'uttarakhand', 'west-bengal',
-];
+// Source the state slugs directly from the data layer (same source generateStaticParams
+// uses) so a newly-added state can never be silently missing from the sitemap.
+const STATE_SLUGS = Object.keys(STATES);
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const postsPath = path.join(process.cwd(), 'src/data/blog-posts.json');

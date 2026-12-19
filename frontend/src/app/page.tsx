@@ -249,8 +249,11 @@ export default async function LandingPage() {
                   </a>
                 </div>
 
-                <p className="text-center text-sm text-gray-500 mt-8 font-semibold">
-                  Total Delhi NCR Opportunity: 12,200+ monthly searches = ₹300K+/month potential revenue
+                <p className="text-center text-gray-600 mt-8">
+                  Outside Delhi NCR? Check pending e-challans for{' '}
+                  <a href="/e-challan" className="text-amber-600 font-semibold hover:underline">any state in India</a>
+                  {' '}· or browse{' '}
+                  <a href="/cities" className="text-amber-600 font-semibold hover:underline">all cities we cover</a>.
                 </p>
               </div>
             </section>
