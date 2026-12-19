@@ -122,6 +122,7 @@ export function useChallanCheckout() {
 
         const selected = args.challans.map((c) => ({
           amount: Number(c.amountChallan) || 0,
+          challanNo: c.challanNo,
           challanType: c.challanType,
           dateChallan: c.dateChallan,
           offence: c.detailsViolation?.[0]?.offence,

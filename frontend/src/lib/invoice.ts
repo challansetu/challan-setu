@@ -112,7 +112,7 @@ export function downloadInvoicePdf(inv: InvoiceData) {
   };
   totalRow('Challan amount', rupee(inv.breakdown.challanAmount));
   totalRow(`Convenience fee (x${inv.breakdown.count})`, rupee(inv.breakdown.convenienceFee));
-  totalRow('GST (18%)', rupee(inv.breakdown.gst));
+  if (inv.breakdown.gst > 0) totalRow('GST (18%)', rupee(inv.breakdown.gst));
   if (inv.breakdown.gatewayFee > 0) totalRow('Payment gateway', rupee(inv.breakdown.gatewayFee));
   doc.setDrawColor(229, 231, 235);
   doc.line(labelX, ay - 8, valX, ay - 8);
@@ -142,7 +142,7 @@ export function downloadInvoicePdf(inv: InvoiceData) {
   doc.setFontSize(8);
   doc.setTextColor(156, 163, 175);
   const note =
-    "The challan amount is paid to the respective government authority. The convenience fee is ChallanSetu's service charge (inclusive of 18% GST). If an OTP is required to complete your challan settlement, our team will contact you on your registered mobile number.";
+    "The challan amount is paid to the respective government authority. The convenience fee is ChallanSetu's service charge. If an OTP is required to complete your challan settlement, our team will contact you on your registered mobile number.";
   const lines = doc.splitTextToSize(note, W - 2 * M);
   doc.text(lines, M, ay);
   ay += lines.length * 11 + 10;

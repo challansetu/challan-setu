@@ -1,12 +1,15 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
+import Link from 'next/link';
 import { createPortal } from 'react-dom';
 import { CheckCircle2, Loader2, Calendar, MapPin, ShieldCheck, ArrowRight, X, Hash, ChevronRight, Clock, Lock, AlertTriangle, ChevronUp, Check, Phone, Download, Info } from 'lucide-react';
 import { challansApi, paymentsApi, type ChallanEntry } from '@/lib/api';
 import { downloadInvoicePdf, SUPPORT_PHONE, SUPPORT_PHONE_RAW } from '@/lib/invoice';
-import { computePricing, formatINR, CONVENIENCE_FEE_PER_CHALLAN, GATEWAY_FEE_PERCENT } from '@/lib/pricing';
+import { computePricing, formatINR, CONVENIENCE_FEE_BASE, CONVENIENCE_FEE_PERCENT, GATEWAY_FEE_PERCENT } from '@/lib/pricing';
 import { useChallanCheckout, type CheckoutStatus, type CheckoutResult } from '@/lib/useChallanCheckout';
+import { UrgencyCarousel } from '@/app/motor-insurance/UrgencyCarousel';
+import { RenewalBanner } from '@/app/motor-insurance/components/RenewalBanner';
 
 interface Props {
   vehicleNumber: string;
@@ -255,7 +258,11 @@ function ViolationCard({
         <span className="inline-flex items-center gap-1.5 text-xs text-gray-400">
           <Clock className="h-3.5 w-3.5" />
           {isPaid ? (
-            'Paid'
+            challan.paidViaChallanSetu ? (
+              <span className="font-semibold text-emerald-600">Paid via Challan Setu</span>
+            ) : (
+              'Paid'
+            )
           ) : (
             <>Pending since <span className="font-semibold text-gray-600">{formatDate(challan.dateChallan)}</span></>
           )}
@@ -340,14 +347,53 @@ function ChallanResults({ challans, confirmed, paidCount = 0, vehicleNumber = ''
       );
     }
     return (
-      <div className="rounded-2xl bg-white shadow-sm px-5 py-4 flex items-center gap-3">
-        <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-emerald-100">
-          <CheckCircle2 className="h-5 w-5 text-emerald-500" />
+      <div className="space-y-4">
+        {/* Clean-record celebration */}
+        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-50 to-white px-5 py-7 text-center shadow-sm ring-1 ring-emerald-100">
+          <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 ring-8 ring-emerald-50">
+            <CheckCircle2 className="h-9 w-9 text-emerald-500" />
+          </div>
+          <p className="text-lg font-black text-gray-900">No pending challans 🎉</p>
+          <p className="mx-auto mt-1 max-w-xs text-sm text-gray-500">
+            Good news! {vehicleNumber ? <span className="font-semibold text-gray-700">{vehicleNumber}</span> : 'Your vehicle'} has a clean record with zero dues.
+          </p>
         </div>
-        <div>
-          <p className="text-sm font-bold text-gray-800">No pending challans found</p>
-          <p className="text-xs text-gray-400 mt-0.5">Your vehicle has a clean record.</p>
+
+        {/* Insurance cross-sell */}
+        <div className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-gray-100">
+          <div className="flex items-center gap-2 bg-gradient-to-r from-amber-400 to-amber-300 px-5 py-2.5">
+            <ShieldCheck className="h-4 w-4 text-amber-900" />
+            <span className="text-xs font-black uppercase tracking-wide text-amber-900">Keep it protected</span>
+          </div>
+          <div className="px-5 py-4">
+            <p className="text-sm font-bold text-gray-900">A clean record earns up to 50% off your insurance</p>
+            <p className="mt-1 text-xs leading-relaxed text-gray-500">
+              No claims means a bigger No-Claim Bonus. And driving without valid insurance is a{' '}
+              <span className="font-semibold text-gray-700">₹2,000 fine</span>. Compare renewal quotes from 20+ insurers in minutes.
+            </p>
+            <ul className="mt-3 space-y-1.5">
+              {['Instant VAHAN lookup, no paperwork', 'Compare 20+ insurers for the lowest premium', 'Policy issued within minutes'].map((t) => (
+                <li key={t} className="flex items-center gap-2 text-xs text-gray-600">
+                  <Check className="h-3.5 w-3.5 flex-shrink-0 text-emerald-500" />
+                  {t}
+                </li>
+              ))}
+            </ul>
+            <Link
+              href={`/motor-insurance${vehicleNumber ? `?vehicle=${encodeURIComponent(vehicleNumber)}` : ''}`}
+              className="mt-4 flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#f5c842] py-3 text-sm font-bold text-[#1c1c24] transition-colors hover:bg-amber-300"
+            >
+              Get insurance for {vehicleNumber || 'my vehicle'}
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
         </div>
+
+        {/* PolicyBazaar insurance banner (same as home page) */}
+        <RenewalBanner className="pt-0 pb-0" />
+
+        {/* Why insurance matters: auto-advancing fact carousel */}
+        <UrgencyCarousel />
       </div>
     );
   }
@@ -606,10 +652,14 @@ function PriceBreakdownSheet({ pricing, onClose, onPay }: { pricing: ReturnType<
             />
             <Row
               label="Convenience fee"
-              sub={`₹${CONVENIENCE_FEE_PER_CHALLAN} × ${pricing.count}`}
-              value={formatINR(pricing.convenienceFee)}
+              sub={`₹${CONVENIENCE_FEE_BASE} × ${pricing.count} ${pricing.count === 1 ? 'challan' : 'challans'}`}
+              value={formatINR(pricing.baseFee)}
             />
-            <Row label="GST (18%)" value={formatINR(pricing.gst)} />
+            <Row
+              label="Processing fee"
+              sub={`${CONVENIENCE_FEE_PERCENT}% of challan amount`}
+              value={formatINR(pricing.percentFee)}
+            />
             {pricing.gatewayFee > 0 && (
               <Row label={`Payment gateway (${GATEWAY_FEE_PERCENT}%)`} value={formatINR(pricing.gatewayFee)} />
             )}
@@ -622,7 +672,7 @@ function PriceBreakdownSheet({ pricing, onClose, onPay }: { pricing: ReturnType<
 
           <div className="mt-3 flex items-center justify-center gap-1.5 rounded-xl bg-amber-50 py-2 text-[12px] font-bold text-amber-700">
             <span aria-hidden="true">🇮🇳</span>
-            India&apos;s lowest challan fee · flat ₹49/challan
+            India&apos;s lowest challan fee · flat ₹39/challan
           </div>
 
           <button
@@ -632,7 +682,7 @@ function PriceBreakdownSheet({ pricing, onClose, onPay }: { pricing: ReturnType<
             Proceed to Pay {formatINR(pricing.total)}
           </button>
           <p className="mt-2 text-center text-[11px] text-gray-400">
-            Challan amount is paid to the government. Convenience fee is our service charge (incl. GST).
+            Challan amount is paid to the government. Convenience fee is our service charge.
           </p>
         </div>
       </div>

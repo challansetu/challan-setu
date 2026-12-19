@@ -60,9 +60,14 @@ export interface AdminPayment {
   vehicleNumber: string | null;
   challanCount: number | null;
   challanAmount: number | null; // paise
-  convenienceFee: number | null; // paise
+  convenienceFee: number | null; // paise — our gross fee
   gstAmount: number | null; // paise
   gatewayFee: number | null; // paise
+  razorpayFee: number | null; // paise — Razorpay's actual commission (all-in)
+  paymentMethod: string | null; // upi | card | netbanking | wallet
+  settledToBankPaise: number | null; // paise — amount − Razorpay fee (lands in bank)
+  netProfitPaise: number | null; // paise — convenienceFee − Razorpay fee (null until PAID)
+  feeEstimated: boolean; // true when the Razorpay fee was estimated (legacy row)
   // Snapshot of the exact challans paid for (amounts in rupees).
   challansJson: Array<{ amount?: number; challanType?: string; dateChallan?: string; offence?: string }> | null;
   refundStatus: string | null;
@@ -87,9 +92,19 @@ export interface PaymentsStats {
   todayCollectedPaise: number;
   monthCollectedPaise: number;
   totalRefundedPaise: number;
-  totalProfitPaise: number;
+  totalProfitPaise: number; // gross (convenience fee, before Razorpay cut)
   todayProfitPaise: number;
   monthProfitPaise: number;
+  totalGatewayFeePaise: number; // Razorpay commission (real + estimated for legacy)
+  todayGatewayFeePaise: number;
+  monthGatewayFeePaise: number;
+  totalSettledToBankPaise: number; // collected − Razorpay commission (lands in bank)
+  todaySettledToBankPaise: number;
+  monthSettledToBankPaise: number;
+  totalNetProfitPaise: number; // gross − Razorpay commission
+  todayNetProfitPaise: number;
+  monthNetProfitPaise: number;
+  estimatedFeeCount?: number; // paid rows still using an estimated (not real Razorpay) fee
 }
 
 export const adminApi = {

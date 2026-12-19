@@ -23,6 +23,12 @@ export class SelectedChallanDto {
   @Max(500000)
   amount: number;
 
+  @ApiProperty({ example: 'DL123456789', required: false, description: 'Govt challan number — used to mark it paid-via-Challan-Setu so it is not offered again' })
+  @IsOptional()
+  @IsString()
+  @MaxLength(80)
+  challanNo?: string;
+
   @ApiProperty({ example: 'Online', required: false })
   @IsOptional()
   @IsString()

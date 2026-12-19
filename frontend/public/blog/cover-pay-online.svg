@@ -1,0 +1,48 @@
+<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#064e3b"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="pill" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a7f3d0"/>
+      <stop offset="100%" stop-color="#fcd34d"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="680" cy="-30" r="200" fill="white" opacity="0.05"/>
+  <circle cx="730" cy="480" r="160" fill="white" opacity="0.04"/>
+  <circle cx="40" cy="380" r="130" fill="white" opacity="0.04"/>
+
+  <pattern id="dp" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1" fill="white" opacity="0.07"/>
+  </pattern>
+  <rect width="800" height="450" fill="url(#dp)"/>
+
+  <rect x="60" y="60" width="130" height="28" rx="14" fill="white" opacity="0.12"/>
+  <text x="125" y="79" text-anchor="middle" font-size="11" font-weight="700" fill="white" letter-spacing="1">CHALLAN GUIDE</text>
+
+  <text x="60" y="148" font-size="40" font-weight="900" fill="white" letter-spacing="-0.5">How to Pay a</text>
+  <text x="60" y="198" font-size="40" font-weight="900" fill="white" letter-spacing="-0.5">Traffic Challan</text>
+  <text x="60" y="248" font-size="40" font-weight="900" fill="#a7f3d0" letter-spacing="-0.5">Online in 2026</text>
+
+  <rect x="60" y="270" width="60" height="3" rx="2" fill="url(#pill)"/>
+
+  <rect x="60" y="295" width="88" height="32" rx="8" fill="white" opacity="0.1"/>
+  <text x="104" y="316" text-anchor="middle" font-size="12" fill="white" opacity="0.9">Parivahan</text>
+  <rect x="158" y="295" width="110" height="32" rx="8" fill="white" opacity="0.1"/>
+  <text x="213" y="316" text-anchor="middle" font-size="12" fill="white" opacity="0.9">State Portals</text>
+  <rect x="278" y="295" width="110" height="32" rx="8" fill="white" opacity="0.1"/>
+  <text x="333" y="316" text-anchor="middle" font-size="12" fill="white" opacity="0.9">Virtual Court</text>
+
+  <rect x="540" y="110" width="170" height="230" rx="18" fill="white" opacity="0.08"/>
+  <rect x="560" y="140" width="130" height="30" rx="8" fill="white" opacity="0.14"/>
+  <text x="625" y="160" text-anchor="middle" font-size="12" fill="rgba(255,255,255,0.7)">Amount: Rs 1,049</text>
+  <rect x="560" y="186" width="130" height="30" rx="8" fill="white" opacity="0.1"/>
+  <text x="625" y="206" text-anchor="middle" font-size="11" fill="rgba(255,255,255,0.6)">UPI / Card / NetBanking</text>
+  <rect x="560" y="258" width="130" height="40" rx="10" fill="#fcd34d"/>
+  <text x="625" y="283" text-anchor="middle" font-size="14" font-weight="800" fill="#064e3b">Pay Now</text>
+
+  <text x="60" y="415" font-size="12" fill="rgba(255,255,255,0.4)">challansetu.com</text>
+</svg>
