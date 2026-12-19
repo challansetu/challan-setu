@@ -59,7 +59,10 @@ export class ChallansController {
     });
     try {
       const result = await this.challansService.getPublicCached(vn);
-      return { challans: result.challans, paidCount: result.paidCount };
+      // Overlay challans already paid via Challan Setu (govt feed lags) so they show
+      // as paid and can't be selected/paid again. Done per-request (not cached).
+      const challans = await this.challansService.markPaidViaChallanSetu(vn, result.challans);
+      return { challans, paidCount: result.paidCount };
     } catch (e: any) {
       // An empty list must only ever mean "no challans". When the lookup itself
       // fails, say so — otherwise an outage is indistinguishable from a clean vehicle.

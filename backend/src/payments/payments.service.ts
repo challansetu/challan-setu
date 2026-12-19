@@ -236,6 +236,32 @@ export class PaymentsService {
       available.set(amtMatch[0], amtMatch[1] - 1);
     }
 
+    // 3b. Never let a challan already PAID via Challan Setu be paid again — the govt
+    // feed lags, so a just-paid challan can still show as pending on a stale client.
+    // Count-aware: only reject when the selection asks for more of a given challan
+    // (by amount+date+offence fingerprint) than are actually still unpaid.
+    const paidFp = await this.challansService.getPaidChallanFingerprints(vehicle);
+    if (paidFp.size) {
+      const listedFp = new Map<string, number>();
+      for (const c of fetched) {
+        const fp = this.challansService.fingerprintPublic(c);
+        listedFp.set(fp, (listedFp.get(fp) ?? 0) + 1);
+      }
+      const selFp = new Map<string, number>();
+      for (const c of dto.challans) {
+        const fp = this.challansService.fingerprintSnapshot(c);
+        selFp.set(fp, (selFp.get(fp) ?? 0) + 1);
+      }
+      for (const [fp, sel] of selFp) {
+        const unpaid = Math.max(0, (listedFp.get(fp) ?? 0) - (paidFp.get(fp) ?? 0));
+        if (sel > unpaid) {
+          throw new BadRequestException(
+            'One or more of these challans was already paid via Challan Setu. Please refresh to see the latest status.',
+          );
+        }
+      }
+    }
+
     // 4. Server-authoritative total.
     const amountsPaise = dto.challans.map((c) => Math.round(c.amount * 100));
     const pricing = computeChallanPricing(amountsPaise);

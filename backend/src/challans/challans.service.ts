@@ -5,7 +5,7 @@ import { ChallanProviderService } from './provider/challan-provider.service';
 import { ChallanNormalizer } from './provider/challan-normalizer';
 import { VehiclesService } from '../vehicles/vehicles.service';
 import { SearchChallanDto } from './dto/search-challan.dto';
-import { Prisma, SupportedRegion } from '@prisma/client';
+import { Prisma, SupportedRegion, PaymentStatus } from '@prisma/client';
 import {
   CHALLAN_CACHE_TTL_FOUND_SECONDS,
   CHALLAN_CACHE_TTL_NOT_FOUND_SECONDS,
@@ -536,6 +536,70 @@ export class ChallansService {
       // Any Redis/transport error: fail open, never block a legitimate user.
       this.logger.error(`enforceSearchQuota failed (allowing search): ${(e as Error)?.message}`);
     }
+  }
+
+  /**
+   * Stable identity for a challan built from fields present in BOTH the public
+   * provider feed and our stored payment snapshot. The public feed returns an EMPTY
+   * challanNo, so (amount + date + offence) is the only reliable key we have.
+   */
+  challanFingerprint(amount: unknown, dateChallan?: string | null, offence?: string | null): string {
+    const amt = Math.round(Number(amount) || 0);
+    return `${amt}|${(dateChallan || '').trim()}|${(offence || '').trim().toUpperCase()}`;
+  }
+
+  /** Fingerprint for a public-feed challan entry. */
+  fingerprintPublic(c: any): string {
+    return this.challanFingerprint(c?.amountChallan, c?.dateChallan, c?.detailsViolation?.[0]?.offence);
+  }
+
+  /** Fingerprint for a stored/selected challan snapshot ({ amount, dateChallan, offence }). */
+  fingerprintSnapshot(c: any): string {
+    return this.challanFingerprint(c?.amount, c?.dateChallan, c?.offence);
+  }
+
+  /**
+   * Multiset (fingerprint -> count) of challans already PAID via Challan Setu for a
+   * vehicle. The govt feed lags for days after a payment, so we overlay our own truth.
+   * Counts matter: a vehicle can have two identical challans — only hide as many as paid.
+   */
+  async getPaidChallanFingerprints(vehicleNumber: string): Promise<Map<string, number>> {
+    const vn = this.normalize(vehicleNumber);
+    const paid = await this.prisma.payment.findMany({
+      where: { vehicleNumber: vn, status: PaymentStatus.PAID },
+      select: { challansJson: true },
+    });
+    const counts = new Map<string, number>();
+    for (const p of paid) {
+      const arr = Array.isArray(p.challansJson) ? (p.challansJson as any[]) : [];
+      for (const c of arr) {
+        if (!c) continue;
+        const fp = this.fingerprintSnapshot(c);
+        counts.set(fp, (counts.get(fp) ?? 0) + 1);
+      }
+    }
+    return counts;
+  }
+
+  /**
+   * Overlay our own paid status onto a provider challan list: each challan already
+   * paid via Challan Setu (matched by fingerprint, count-limited) is forced to status
+   * "PAID" (so the existing UI drops it from selection) and flagged paidViaChallanSetu.
+   */
+  async markPaidViaChallanSetu(vehicleNumber: string, challans: any[]): Promise<any[]> {
+    if (!challans?.length) return challans ?? [];
+    const paid = await this.getPaidChallanFingerprints(vehicleNumber);
+    if (!paid.size) return challans;
+    const remaining = new Map(paid);
+    return challans.map((c) => {
+      if ((c?.status ?? '').toUpperCase() === 'PAID') return c; // already paid per govt
+      const left = remaining.get(this.fingerprintPublic(c)) ?? 0;
+      if (left > 0) {
+        remaining.set(this.fingerprintPublic(c), left - 1);
+        return { ...c, status: 'PAID', paidViaChallanSetu: true };
+      }
+      return c;
+    });
   }
 
   async getPublicCached(

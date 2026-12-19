@@ -118,6 +118,9 @@ export interface ChallanEntry {
   challanType?: string;
   /** Provider status message, e.g. "Challan may go to court soon". */
   court_status_desc?: string;
+  /** True when this challan was already paid through Challan Setu (server overlay —
+   *  the govt feed lags, so it may still report the challan as pending). */
+  paidViaChallanSetu?: boolean;
 }
 
 // ─── Leads ──────────────────────────────────────────
@@ -195,7 +198,7 @@ export const paymentsApi = {
     name: string;
     phone: string;
     email?: string;
-    challans: Array<{ amount: number; challanType?: string; dateChallan?: string; offence?: string }>;
+    challans: Array<{ amount: number; challanNo?: string; challanType?: string; dateChallan?: string; offence?: string }>;
   }) =>
     api.post<CreateOrderResponse & { breakdown: ChallanOrderBreakdown }>(
       '/payments/challan-order',
