@@ -32,6 +32,7 @@ const FOOTER_LINKS = {
     { label: 'Service Area', href: '/service-area' },
     { label: 'FAQ', href: '/faq' },
     { label: 'About Us', href: '/about' },
+    { label: 'Contact Us', href: '/contact' },
   ],
   legal: [
     { label: 'Privacy Policy', href: '/privacy-policy' },

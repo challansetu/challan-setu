@@ -126,7 +126,7 @@ export function SavingsCalculator() {
                     <div className="min-w-0 flex-1">
                       <p className="text-[13px] sm:text-sm font-bold text-gray-900 leading-none mb-0.5 sm:mb-1 mt-0.5">ChallanSetu</p>
                       <p className="text-[9px] sm:text-[10px] text-amber-600 font-semibold leading-none whitespace-nowrap truncate py-0.5">
-                        Flat ₹49 fee
+                        Flat ₹39 fee
                       </p>
                     </div>
                   </div>
@@ -227,7 +227,7 @@ export function SavingsCalculator() {
               <div className="px-5 py-2.5 bg-gray-50 border-t border-gray-100 flex items-center gap-2">
                 <Info className="w-3 h-3 text-gray-300 flex-shrink-0" />
                 <p className="text-[11px] text-gray-400 flex-1">
-                  ChallanSetu charges a flat ₹49 per challan. Competitor totals are indicative, based on typical platform convenience fees.
+                  ChallanSetu charges a flat ₹39 per challan. Competitor totals are indicative, based on typical platform convenience fees.
                 </p>
               </div>
 

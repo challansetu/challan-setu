@@ -16,7 +16,7 @@ import { CheckCircle2, ShieldCheck, Clock, FileText } from 'lucide-react';
 
 const TITLE = 'Pay Challan Online at Just ₹39 Fee | ChallanSetu';
 const DESCRIPTION =
-  'Pay your traffic challan online at a flat ₹49 convenience fee — among the lowest in India. Enter your vehicle number to check all pending e-challans across Delhi NCR and India, then settle legally and hassle-free, no court visit required.';
+  'Pay your traffic challan online at a flat ₹39 convenience fee, among the lowest in India. Enter your vehicle number to check all pending e-challans across Delhi NCR and India, then settle legally and hassle-free, no court visit required.';
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
