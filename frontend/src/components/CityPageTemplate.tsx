@@ -39,6 +39,12 @@ const ALL_CITIES = [
   { slug: 'pune', name: 'Pune' },
   { slug: 'bangalore', name: 'Bangalore' },
   { slug: 'hyderabad', name: 'Hyderabad' },
+  { slug: 'chennai', name: 'Chennai' },
+  { slug: 'kolkata', name: 'Kolkata' },
+  { slug: 'ahmedabad', name: 'Ahmedabad' },
+  { slug: 'jaipur', name: 'Jaipur' },
+  { slug: 'surat', name: 'Surat' },
+  { slug: 'lucknow', name: 'Lucknow' },
 ];
 const CITY_STATE: Record<string, { slug: string; name: string }> = {
   delhi: { slug: 'delhi', name: 'Delhi' },
@@ -50,6 +56,12 @@ const CITY_STATE: Record<string, { slug: string; name: string }> = {
   pune: { slug: 'maharashtra', name: 'Maharashtra' },
   bangalore: { slug: 'karnataka', name: 'Karnataka' },
   hyderabad: { slug: 'telangana', name: 'Telangana' },
+  chennai: { slug: 'tamil-nadu', name: 'Tamil Nadu' },
+  kolkata: { slug: 'west-bengal', name: 'West Bengal' },
+  ahmedabad: { slug: 'gujarat', name: 'Gujarat' },
+  jaipur: { slug: 'rajasthan', name: 'Rajasthan' },
+  surat: { slug: 'gujarat', name: 'Gujarat' },
+  lucknow: { slug: 'uttar-pradesh', name: 'Uttar Pradesh' },
 };
 
 export function CityPageTemplate({ city }: { city: CityPageData }) {
