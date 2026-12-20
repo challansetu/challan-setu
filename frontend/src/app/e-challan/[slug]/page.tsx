@@ -502,6 +502,43 @@ export default async function StatePage({ params }: Props) {
               </section>
             )}
 
+            {/* Lok Adalat — targets high-demand "lok adalat {state} traffic challan" /
+                "digital traffic lok adalat {state}" searches. */}
+            <section className="py-6 bg-white border-t border-gray-100">
+              <div className="container-app max-w-4xl">
+                <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3">
+                  Lok Adalat for Traffic Challans in {state.name} (2026–2027)
+                </h2>
+                <p className="text-gray-600 text-sm sm:text-base leading-relaxed">
+                  The <strong>National Lok Adalat</strong> is a government-backed settlement forum held
+                  across {state.name} roughly four times a year — usually on the second Saturday of the
+                  quarter — under the National Legal Services Authority (NALSA) and the {state.name} State
+                  Legal Services Authority. In 2026 the National Lok Adalat dates were 14 March, 9 May,
+                  12 September and 12 December; the next 2027 dates are announced by the {state.name} State
+                  Legal Services Authority a few weeks in advance.
+                </p>
+                <p className="text-gray-600 text-sm sm:text-base leading-relaxed mt-3">
+                  At a Lok Adalat, eligible pending traffic challans in {state.name} can be settled in a
+                  single hearing — often with a large reduction or full waiver of the fine — and the
+                  settlement is legally binding with no further court visits. ChallanSetu checks whether
+                  your {state.rtoCode} challans are eligible and handles the entire filing and representation
+                  for you.
+                </p>
+                <div className="grid sm:grid-cols-3 gap-3 mt-4">
+                  {[
+                    'Held quarterly across ' + state.name,
+                    'Legally binding settlement',
+                    'No court visit required',
+                  ].map((t) => (
+                    <div key={t} className="flex items-center gap-2 p-3 bg-emerald-50 border border-emerald-100 rounded-xl">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+                      <span className="text-xs sm:text-sm text-gray-700">{t}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+
             {/* What happens if unpaid */}
             <section className="py-6 bg-white border-t border-gray-100">
               <div className="container-app max-w-4xl">

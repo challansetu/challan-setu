@@ -32,7 +32,10 @@ export function generateMetadata({ params }: { params: { city: string } }): Meta
   if (!city) return {};
   const url = `${SITE_URL}/drink-and-drive/${city.slug}`;
   return {
-    title: { absolute: `${city.metaTitle} | ChallanSetu` },
+    // Title built from what users actually search ("drink and drive fine/challan
+    // in {city}") — the old title omitted "fine"/"challan", tanking CTR despite
+    // page-1 rankings. OG keeps the friendlier metaTitle.
+    title: { absolute: `Drink & Drive Fine & Challan in ${city.cityName} (2026) | ChallanSetu` },
     description: city.metaDescription,
     alternates: { canonical: url },
     openGraph: {
