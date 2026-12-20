@@ -65,6 +65,15 @@ const nextConfig = {
       { source: '/pay-vehicle-challan-in-pune', destination: '/pay-challan-online', permanent: true },
       { source: '/pay-vehicle-challan-in-bangalore', destination: '/pay-challan-online', permanent: true },
       { source: '/pay-vehicle-challan-in-mumbai', destination: '/pay-challan-online', permanent: true },
+      // Legacy /city-pages/{ncr} URLs 404 (only chandigarh is generated) yet some
+      // were indexed and even ranked (cannibalising /{city}/challan-settlement).
+      // Consolidate them onto the canonical city page. NOTE: do NOT redirect
+      // /city-pages/chandigarh — that is the live rewrite target.
+      { source: '/city-pages/delhi', destination: '/delhi/challan-settlement', permanent: true },
+      { source: '/city-pages/gurgaon', destination: '/gurgaon/challan-settlement', permanent: true },
+      { source: '/city-pages/noida', destination: '/noida/challan-settlement', permanent: true },
+      { source: '/city-pages/ghaziabad', destination: '/ghaziabad/challan-settlement', permanent: true },
+      { source: '/city-pages/faridabad', destination: '/faridabad/challan-settlement', permanent: true },
     ];
 
     return [...wwwRedirect, ...cityConsolidationRedirects];
