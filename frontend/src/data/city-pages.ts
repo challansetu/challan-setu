@@ -392,9 +392,9 @@ const CITIES: CityPageData[] = [
     heroSubheading:
       'Enter your vehicle number to check settlement eligibility before paying your Chandigarh challan.',
     aboutParagraphs: [
-      'ChallanSetu helps Chandigarh vehicle owners start a challan settlement eligibility check before payment. This is useful for pending traffic challans, e-challans, and cases that may need court-related support.',
-      'Chandigarh challans may involve overspeeding, signal violations, parking issues, helmet violations, seatbelt violations, and camera-based enforcement on key roads and highways.',
-      'If your Chandigarh challan requires legal review or court support, ChallanSetu helps you understand the available settlement path before payment.',
+      'In Chandigarh, traffic challans are issued by the Chandigarh Traffic Police, which combines on-road checking using handheld e-challan devices with CCTV and Automatic Number Plate Recognition (ANPR) cameras installed at major roundabouts and junctions across the city sectors. Busy corridors such as Madhya Marg, Dakshin Marg, Himalaya Marg and Jan Marg see regular enforcement for overspeeding, red-light jumping, wrong parking, and riding without a helmet. Pending challans and e-challans can be checked and paid online through the Parivahan portal or the Chandigarh Traffic Police website.',
+      'When a Chandigarh challan is forwarded for adjudication, it is heard at the District Court in Sector 43, under the jurisdiction of the Punjab and Haryana High Court. Motorists who prefer to avoid repeated court visits can settle eligible, compoundable challans through Lok Adalat. The Chandigarh State Legal Services Authority and the District Legal Services Authority organise National Lok Adalats and special traffic-challan Lok Adalats at the Sector 43 court complex, where cases are settled in a single sitting, often with large reductions in the penalty.',
+      'The National Lok Adalat is held roughly quarterly (the 2026 dates were 14 March, 9 May, 12 September and 12 December), giving Chandigarh vehicle owners a regular, official route to clear old fines. ChallanSetu helps you check your pending Chandigarh challans for free, review whether a legal Lok Adalat settlement is possible, and handle the process, so you can settle legally and hassle-free before paying the full amount.',
     ],
     settlementParagraphs: [
       'Some Chandigarh challans may qualify for settlement support through legal review, Lok Adalat, or court-related resolution, depending on the case.',
