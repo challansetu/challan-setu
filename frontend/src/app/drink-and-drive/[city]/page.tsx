@@ -79,8 +79,8 @@ export default function DrinkAndDriveCityPage({ params }: { params: { city: stri
   // Direct (non-redirecting) link to this city's challan-settlement page, if one
   // exists. NCR cities live at /{slug}/challan-settlement, Chandigarh at its pretty
   // URL; other drink-drive cities have no challan page, so we omit the link.
-  const NCR_SETTLEMENT = ['delhi', 'gurgaon', 'noida', 'ghaziabad', 'faridabad'];
-  const challanSettlementHref = NCR_SETTLEMENT.includes(city.slug)
+  const CITIES_WITH_SETTLEMENT = ['delhi', 'gurgaon', 'noida', 'ghaziabad', 'faridabad', 'mumbai', 'pune', 'bangalore', 'hyderabad'];
+  const challanSettlementHref = CITIES_WITH_SETTLEMENT.includes(city.slug)
     ? `/${city.slug}/challan-settlement`
     : city.slug === 'chandigarh'
       ? '/pay-vehicle-challan-in-chandigarh'

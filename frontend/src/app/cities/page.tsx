@@ -61,6 +61,38 @@ const CITIES = [
     desc: 'Traffic challan support for CH-registered vehicles in Chandigarh, including camera-based enforcement on key roads and highways.',
     highlight: 'Covers Chandigarh city & highway corridors',
   },
+  {
+    name: 'Mumbai',
+    href: '/mumbai/challan-settlement',
+    state: 'Maharashtra (MH)',
+    authority: 'Mumbai Traffic Police',
+    desc: 'Echallan and court challan support for MH-registered vehicles in Mumbai - Western & Eastern Express Highways, Bandra-Worli Sea Link, and ITMS cameras.',
+    highlight: 'Covers Western & Eastern Express Highways',
+  },
+  {
+    name: 'Pune',
+    href: '/pune/challan-settlement',
+    state: 'Maharashtra (MH)',
+    authority: 'Pune Traffic Police',
+    desc: 'Echallan and court challan support for MH-registered vehicles in Pune - University Road, Nagar Road, Pune-Satara Road, and the Shivajinagar control centre.',
+    highlight: 'Covers Pune ITMS ANPR corridors',
+  },
+  {
+    name: 'Bangalore',
+    href: '/bangalore/challan-settlement',
+    state: 'Karnataka (KA)',
+    authority: 'Bengaluru Traffic Police',
+    desc: 'Echallan and court challan support for KA-registered vehicles in Bengaluru - Outer Ring Road, Hosur Road, Old Airport Road, and 250+ ANPR cameras.',
+    highlight: 'Covers Outer Ring Road & major junctions',
+  },
+  {
+    name: 'Hyderabad',
+    href: '/hyderabad/challan-settlement',
+    state: 'Telangana (TS)',
+    authority: 'Hyderabad Traffic Police',
+    desc: 'Echallan and court challan support for TS-registered vehicles in Hyderabad - PV Narasimha Rao Expressway, Hitec City, and the Nampally command centre.',
+    highlight: 'Covers Hyderabad CCTV command-centre zones',
+  },
 ];
 
 export default function CitiesPage() {

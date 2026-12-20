@@ -154,8 +154,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     })),
 
-    // ── Delhi NCR city challan settlement pages ───────────────────────────────
-    ...['delhi', 'gurgaon', 'noida', 'ghaziabad', 'faridabad'].map((city) => ({
+    // ── City challan settlement pages (NCR + metros) ──────────────────────────
+    ...['delhi', 'gurgaon', 'noida', 'ghaziabad', 'faridabad', 'mumbai', 'pune', 'bangalore', 'hyderabad'].map((city) => ({
       url: `${SITE_URL}/${city}/challan-settlement`,
       lastModified: CITY_DATE,
       changeFrequency: 'monthly' as const,

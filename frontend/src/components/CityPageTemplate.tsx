@@ -27,14 +27,18 @@ interface CityPageData {
   serviceArea: string;
 }
 
-// NCR city cluster — used to interlink each city page with its state e-challan
-// page, its drink-and-drive page, and nearby sibling cities (completes the cluster).
-const NCR_CITIES = [
+// City cluster — used to interlink each city page with its state e-challan page,
+// its drink-and-drive page, and other city pages (completes the cluster).
+const ALL_CITIES = [
   { slug: 'delhi', name: 'Delhi' },
   { slug: 'gurgaon', name: 'Gurgaon' },
   { slug: 'noida', name: 'Noida' },
   { slug: 'ghaziabad', name: 'Ghaziabad' },
   { slug: 'faridabad', name: 'Faridabad' },
+  { slug: 'mumbai', name: 'Mumbai' },
+  { slug: 'pune', name: 'Pune' },
+  { slug: 'bangalore', name: 'Bangalore' },
+  { slug: 'hyderabad', name: 'Hyderabad' },
 ];
 const CITY_STATE: Record<string, { slug: string; name: string }> = {
   delhi: { slug: 'delhi', name: 'Delhi' },
@@ -42,12 +46,16 @@ const CITY_STATE: Record<string, { slug: string; name: string }> = {
   noida: { slug: 'uttar-pradesh', name: 'Uttar Pradesh' },
   ghaziabad: { slug: 'uttar-pradesh', name: 'Uttar Pradesh' },
   faridabad: { slug: 'haryana', name: 'Haryana' },
+  mumbai: { slug: 'maharashtra', name: 'Maharashtra' },
+  pune: { slug: 'maharashtra', name: 'Maharashtra' },
+  bangalore: { slug: 'karnataka', name: 'Karnataka' },
+  hyderabad: { slug: 'telangana', name: 'Telangana' },
 };
 
 export function CityPageTemplate({ city }: { city: CityPageData }) {
   const PAGE_URL = `/${city.slug}/challan-settlement`;
   const stateLink = CITY_STATE[city.slug];
-  const siblings = NCR_CITIES.filter((c) => c.slug !== city.slug);
+  const siblings = ALL_CITIES.filter((c) => c.slug !== city.slug);
 
   return (
     <>
@@ -291,7 +299,7 @@ export function CityPageTemplate({ city }: { city: CityPageData }) {
               </div>
 
               {/* Nearby cities — strengthens the NCR sub-cluster */}
-              <h3 className="text-lg font-bold text-gray-900 mt-8 mb-3">Challan Settlement in Nearby Cities</h3>
+              <h3 className="text-lg font-bold text-gray-900 mt-8 mb-3">Challan Settlement in Other Cities</h3>
               <div className="flex flex-wrap gap-2">
                 {siblings.map((c) => (
                   <Link
