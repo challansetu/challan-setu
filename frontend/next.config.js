@@ -55,6 +55,9 @@ const nextConfig = {
       { source: '/pay-vehicle-challan-in-noida', destination: '/noida/challan-settlement', permanent: true },
       { source: '/pay-vehicle-challan-in-ghaziabad', destination: '/ghaziabad/challan-settlement', permanent: true },
       { source: '/pay-vehicle-challan-in-faridabad', destination: '/faridabad/challan-settlement', permanent: true },
+      // Chandigarh has no /chandigarh/challan-settlement route (it lives at the pretty
+      // URL below), but Google crawled that pattern and 404s. Redirect it to the real page.
+      { source: '/chandigarh/challan-settlement', destination: '/pay-vehicle-challan-in-chandigarh', permanent: true },
     ];
 
     return [...wwwRedirect, ...cityConsolidationRedirects];
