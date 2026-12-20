@@ -58,6 +58,13 @@ const nextConfig = {
       // Chandigarh has no /chandigarh/challan-settlement route (it lives at the pretty
       // URL below), but Google crawled that pattern and 404s. Redirect it to the real page.
       { source: '/chandigarh/challan-settlement', destination: '/pay-vehicle-challan-in-chandigarh', permanent: true },
+      // These metros have no city challan page (only drink-and-drive), so the
+      // /pay-vehicle-challan-in-:city rewrite lands on a 404. Redirect the known
+      // ones to the main pay-challan page until dedicated city pages exist.
+      { source: '/pay-vehicle-challan-in-hyderabad', destination: '/pay-challan-online', permanent: true },
+      { source: '/pay-vehicle-challan-in-pune', destination: '/pay-challan-online', permanent: true },
+      { source: '/pay-vehicle-challan-in-bangalore', destination: '/pay-challan-online', permanent: true },
+      { source: '/pay-vehicle-challan-in-mumbai', destination: '/pay-challan-online', permanent: true },
     ];
 
     return [...wwwRedirect, ...cityConsolidationRedirects];
