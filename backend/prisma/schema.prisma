@@ -475,6 +475,10 @@ model Payment {
   flagReason    String?
   // Last time we synced this payment's status from the Razorpay API
   lastSyncedAt  DateTime?
+  // When the payment actually became PAID (money captured). Used to bucket
+  // collected/profit stats by real payment date, not order-creation date —
+  // so a late-captured payment counts on the day it was actually paid.
+  paidAt        DateTime?
 
   // Refund tracking (refunds are issued manually via the Razorpay dashboard;
   // we only record what the refund webhooks tell us).

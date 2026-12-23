@@ -344,16 +344,22 @@ export class AdminService {
     const sum = { amount: true, convenienceFee: true, razorpayFee: true } as const;
     const legacyFeeSum = { amount: true } as const;
     const legacy = { ...paid, razorpayFee: null }; // paid rows missing a stored fee
+    // Bucket a PAID payment by when it was actually paid (paidAt), falling back to
+    // createdAt for older rows that predate the paidAt column. So money that arrives
+    // today is counted today, even if the order was created on an earlier date.
+    const paidWindow = (start: Date): Prisma.PaymentWhereInput => ({
+      OR: [{ paidAt: { gte: start } }, { AND: [{ paidAt: null }, { createdAt: { gte: start } }] }],
+    });
     const [paidCount, failedCount, allAgg, todayAgg, monthAgg, refundAgg, legacyAll, legacyToday, legacyMonth] = await Promise.all([
       this.prisma.payment.count({ where: paid }),
       this.prisma.payment.count({ where: { status: { in: [PaymentStatus.FAILED, PaymentStatus.VERIFICATION_FAILED] } } }),
       this.prisma.payment.aggregate({ _sum: sum, where: paid }),
-      this.prisma.payment.aggregate({ _sum: sum, where: { ...paid, createdAt: { gte: startOfToday } } }),
-      this.prisma.payment.aggregate({ _sum: sum, where: { ...paid, createdAt: { gte: startOfMonth } } }),
+      this.prisma.payment.aggregate({ _sum: sum, where: { ...paid, ...paidWindow(startOfToday) } }),
+      this.prisma.payment.aggregate({ _sum: sum, where: { ...paid, ...paidWindow(startOfMonth) } }),
       this.prisma.payment.aggregate({ _sum: { refundedAmount: true }, where: paid }),
       this.prisma.payment.aggregate({ _sum: legacyFeeSum, _count: true, where: legacy }),
-      this.prisma.payment.aggregate({ _sum: legacyFeeSum, _count: true, where: { ...legacy, createdAt: { gte: startOfToday } } }),
-      this.prisma.payment.aggregate({ _sum: legacyFeeSum, _count: true, where: { ...legacy, createdAt: { gte: startOfMonth } } }),
+      this.prisma.payment.aggregate({ _sum: legacyFeeSum, _count: true, where: { ...legacy, ...paidWindow(startOfToday) } }),
+      this.prisma.payment.aggregate({ _sum: legacyFeeSum, _count: true, where: { ...legacy, ...paidWindow(startOfMonth) } }),
     ]);
 
     // Total gateway cost for a window = stored real fees + estimated fee for legacy rows.

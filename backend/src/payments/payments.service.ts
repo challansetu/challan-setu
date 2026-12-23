@@ -92,7 +92,12 @@ export class PaymentsService {
       this.logger.log(`Skip transition ${current} → ${to} for order ${orderId} (not allowed / no-op)`);
       return false;
     }
-    await this.prisma.payment.update({ where: { razorpayOrderId: orderId }, data: { status: to, ...extra } });
+    await this.prisma.payment.update({
+      where: { razorpayOrderId: orderId },
+      // Stamp the real paid time on the PAID transition so stats bucket by when the
+      // money actually came in (handles late/delayed Razorpay captures correctly).
+      data: { status: to, ...extra, ...(to === 'PAID' ? { paidAt: new Date() } : {}) },
+    });
     this.logger.log(`Order ${orderId}: ${current} → ${to}`);
     // When a payment succeeds, reflect it on the matching CRM lead so the admin
     // Leads panel shows "Payment Done" automatically. Best-effort — a failure
