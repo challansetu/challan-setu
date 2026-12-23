@@ -133,6 +133,12 @@ export class AdminController {
     return this.adminService.getLeadsStats();
   }
 
+  @Get('leads/daily')
+  @ApiOperation({ summary: 'Per-day unique-vehicle lead counts for the current month (IST)' })
+  async getLeadsDaily() {
+    return this.adminService.getLeadsDaily();
+  }
+
   @Get('leads/:id')
   @LawyerAllowed()
   @ApiOperation({ summary: 'Get single lead detail' })

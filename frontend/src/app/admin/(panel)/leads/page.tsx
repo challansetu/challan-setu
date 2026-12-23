@@ -647,6 +647,45 @@ function LeadDrawer({ lead, onClose, onUpdate, readOnly }: { lead: Lead; onClose
   );
 }
 
+function LeadsMonthChart({ days }: { days: { date: string; count: number }[] }) {
+  const max = Math.max(1, ...days.map((d) => d.count));
+  const monthLabel = days[0]
+    ? new Date(days[0].date + "T00:00:00").toLocaleDateString("en-IN", { month: "long", year: "numeric" })
+    : "";
+  return (
+    <div className="bg-white rounded-xl shadow-sm p-4">
+      <div className="flex items-center justify-between mb-4">
+        <div>
+          <p className="text-sm font-bold text-gray-900">Daily leads — {monthLabel}</p>
+          <p className="text-xs text-gray-400">Unique vehicles per day (IST, 12am to 12am)</p>
+        </div>
+        <p className="text-xs text-gray-500">Peak: <b className="text-gray-800">{max}</b></p>
+      </div>
+      <div className="flex items-end gap-[3px] h-40">
+        {days.map((d) => {
+          const pct = (d.count / max) * 100;
+          const dayNum = Number(d.date.slice(-2));
+          const showLabel = dayNum === 1 || dayNum % 5 === 0;
+          return (
+            <div
+              key={d.date}
+              className="group relative flex-1 flex flex-col items-center justify-end h-full"
+              title={`${d.date}: ${d.count} unique ${d.count === 1 ? "lead" : "leads"}`}
+            >
+              <span className="text-[9px] font-semibold text-gray-600 mb-0.5 opacity-0 group-hover:opacity-100 transition-opacity">{d.count}</span>
+              <div
+                className="w-full rounded-t bg-indigo-500/80 group-hover:bg-indigo-600 transition-colors"
+                style={{ height: `${d.count > 0 ? Math.max(pct, 4) : 0}%` }}
+              />
+              <span className="text-[8px] text-gray-400 mt-1 h-3">{showLabel ? dayNum : ""}</span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 export default function LeadsPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -665,6 +704,7 @@ export default function LeadsPage() {
   const params = getParams();
 
   const { data: stats } = useSWR(isLawyer ? null : "admin-leads-stats", adminApi.leadsStats);
+  const { data: daily } = useSWR(isLawyer ? null : "admin-leads-daily", adminApi.leadsDaily, { refreshInterval: 60_000 });
 
   const { data, isLoading, error, mutate } = useSWR<LeadsResponse>(
     ["admin-leads", JSON.stringify(params)],
@@ -735,6 +775,23 @@ export default function LeadsPage() {
           </div>
         ))}
       </div>
+      )}
+
+      {/* Daily unique-vehicle leads + monthly graph (internal — hidden for lawyers) */}
+      {!isLawyer && daily && (
+        <div className="space-y-3">
+          <div className="grid grid-cols-2 gap-3 sm:max-w-md">
+            <div className="bg-white rounded-xl shadow-sm px-4 py-3 border-l-4 border-indigo-500">
+              <p className="text-2xl font-black text-indigo-600">{daily.todayCount}</p>
+              <p className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider mt-0.5">Today&apos;s Leads (unique vehicles)</p>
+            </div>
+            <div className="bg-white rounded-xl shadow-sm px-4 py-3">
+              <p className="text-2xl font-black text-gray-900">{daily.monthUniqueTotal}</p>
+              <p className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider mt-0.5">This Month (unique vehicles)</p>
+            </div>
+          </div>
+          <LeadsMonthChart days={daily.days} />
+        </div>
       )}
 
       <div className="bg-white rounded-xl shadow-sm p-4">

@@ -162,6 +162,15 @@ export const adminApi = {
     return res.data;
   },
 
+  leadsDaily: async () => {
+    const res = await axiosInstance.get<{
+      todayCount: number;
+      monthUniqueTotal: number;
+      days: { date: string; count: number }[];
+    }>('/admin/leads/daily');
+    return res.data;
+  },
+
   leadDetail: async (id: string) => {
     const res = await axiosInstance.get<import("@/types/admin").Lead>(`/admin/leads/${id}`);
     return res.data;

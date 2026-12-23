@@ -214,6 +214,55 @@ export class AdminService {
     return result;
   }
 
+  /**
+   * Per-day unique-vehicle lead counts for the current month, bucketed by IST
+   * calendar day (midnight to midnight, Asia/Kolkata). Duplicate vehicle numbers
+   * within the same day are counted once (normalised: uppercase, non-alphanumerics
+   * stripped), so each day shows the exact count of distinct vehicles. Drives the
+   * Leads page daily counter + monthly graph.
+   */
+  async getLeadsDaily() {
+    const cached = this.getCached<any>('leads-daily');
+    if (cached) return cached;
+
+    // createdAt is stored as UTC (timestamp without tz); interpret as UTC then
+    // convert to IST so the day boundary is local midnight, not 05:30 IST.
+    const IST = `("createdAt" AT TIME ZONE 'UTC' AT TIME ZONE 'Asia/Kolkata')`;
+    const UNIQ = `COUNT(DISTINCT UPPER(REGEXP_REPLACE("vehicleNumber", '[^A-Za-z0-9]', '', 'g')))::int`;
+    const monthFilter = `"vehicleNumber" IS NOT NULL AND "vehicleNumber" <> '' AND ${IST} >= date_trunc('month', (now() AT TIME ZONE 'Asia/Kolkata'))`;
+
+    const [dailyRaw, monthTotalRows] = await Promise.all([
+      this.prisma.$queryRawUnsafe<Array<{ day: string; count: number }>>(
+        `SELECT (${IST}::date)::text AS day, ${UNIQ} AS count FROM leads WHERE ${monthFilter} GROUP BY day ORDER BY day`,
+      ),
+      this.prisma.$queryRawUnsafe<Array<{ count: number }>>(
+        `SELECT ${UNIQ} AS count FROM leads WHERE ${monthFilter}`,
+      ),
+    ]);
+
+    // Fill every day from the 1st of the IST month to IST today (gaps = 0) so the
+    // graph is continuous. India is always UTC+5:30 (no DST), so a +5.5h shift
+    // read in UTC gives the IST wall-clock date exactly.
+    const countByDay = new Map(dailyRaw.map((r) => [r.day, Number(r.count)]));
+    const istNow = new Date(Date.now() + 5.5 * 3600 * 1000);
+    const y = istNow.getUTCFullYear();
+    const m = istNow.getUTCMonth();
+    const today = istNow.getUTCDate();
+    const days: Array<{ date: string; count: number }> = [];
+    for (let d = 1; d <= today; d++) {
+      const key = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      days.push({ date: key, count: countByDay.get(key) ?? 0 });
+    }
+
+    const result = {
+      todayCount: days.length ? days[days.length - 1].count : 0,
+      monthUniqueTotal: Number(monthTotalRows[0]?.count ?? 0),
+      days,
+    };
+    this.setCached('leads-daily', result, 60_000);
+    return result;
+  }
+
   // ─── Payments (actual Razorpay transactions) ────────────────────────────────
 
   async getPayments(params: {
