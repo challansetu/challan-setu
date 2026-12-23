@@ -245,7 +245,10 @@ export class AdminService {
       this.prisma.payment.count({ where }),
       this.prisma.payment.findMany({
         where,
-        orderBy: { createdAt: 'desc' },
+        // Sort by last activity (updatedAt), not order-creation time, so a payment
+        // that was pending and gets PAID later (Razorpay delayed capture) jumps to
+        // the top and is not missed — instead of staying buried on its old date.
+        orderBy: { updatedAt: 'desc' },
         skip: (page - 1) * limit,
         take: limit,
         select: {
